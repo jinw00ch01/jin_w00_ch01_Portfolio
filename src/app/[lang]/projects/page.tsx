@@ -4,10 +4,21 @@ import { ProjectDatabase } from "@/components/project-database";
 import { getDictionary } from "@/i18n/dictionaries";
 import { requireLocale } from "@/i18n/server";
 import { formatPeriod, getActiveSectors, getProjects } from "@/lib/content";
+import { pageMetadata } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/projects">): Promise<Metadata> {
-  const dict = getDictionary(await requireLocale(params));
-  return { title: dict.projects.title, description: dict.projects.description };
+  const locale = await requireLocale(params);
+  const dict = getDictionary(locale);
+  return {
+    title: dict.projects.title,
+    ...pageMetadata({
+      locale,
+      path: "/projects",
+      title: dict.projects.title,
+      description: dict.projects.description,
+      siteName: dict.site.title,
+    }),
+  };
 }
 
 export default async function ProjectsPage({ params }: PageProps<"/[lang]/projects">) {
