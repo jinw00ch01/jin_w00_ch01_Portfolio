@@ -7,6 +7,7 @@ import { locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { requireLocale } from "@/i18n/server";
 import { formatPeriod, getProject, getProjectSlugs, hasStar } from "@/lib/content";
+import { pageMetadata } from "@/lib/site";
 
 type Props = PageProps<"/[lang]/projects/[slug]">;
 
@@ -18,7 +19,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await requireLocale(params);
   const project = getProject(locale, (await params).slug);
   if (!project) return {};
-  return { title: project.title, description: project.summary };
+  return {
+    title: project.title,
+    ...pageMetadata({
+      locale,
+      path: `/projects/${project.slug}`,
+      title: project.title,
+      description: project.summary,
+      siteName: getDictionary(locale).site.title,
+      type: "article",
+    }),
+  };
 }
 
 function Property({ label, children }: { label: string; children: React.ReactNode }) {

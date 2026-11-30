@@ -4,6 +4,7 @@ import { htmlLang, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { requireLocale } from "@/i18n/server";
 import { getProfile } from "@/lib/content";
+import { getSiteUrl, pageMetadata } from "@/lib/site";
 import "../globals.css";
 
 /** 저장된 테마가 있으면 그것을, 없으면 기기 설정을 첫 화면이 그려지기 전에 적용한다. */
@@ -20,20 +21,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const locale = await requireLocale(params);
   const dict = getDictionary(locale);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
   return {
-    metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+    metadataBase: new URL(getSiteUrl()),
     title: { default: dict.site.title, template: `%s | ${dict.site.title}` },
-    description: dict.site.description,
-    alternates: {
-      languages: Object.fromEntries(locales.map((lang) => [htmlLang[lang], `/${lang}`])),
-    },
-    openGraph: {
+    // 홈의 값이다. 하위 페이지는 각자 pageMetadata 로 자기 주소와 문구를 다시 채운다.
+    ...pageMetadata({
+      locale,
       title: dict.site.title,
       description: dict.site.description,
-      type: "website",
-      locale: htmlLang[locale],
-    },
+      siteName: dict.site.title,
+      type: "profile",
+    }),
   };
 }
 

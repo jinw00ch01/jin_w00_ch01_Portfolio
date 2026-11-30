@@ -4,10 +4,21 @@ import { Tag } from "@/components/tag";
 import { getDictionary } from "@/i18n/dictionaries";
 import { requireLocale } from "@/i18n/server";
 import { getProfile } from "@/lib/content";
+import { pageMetadata } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/skills">): Promise<Metadata> {
-  const dict = getDictionary(await requireLocale(params));
-  return { title: dict.skills.title, description: dict.skills.description };
+  const locale = await requireLocale(params);
+  const dict = getDictionary(locale);
+  return {
+    title: dict.skills.title,
+    ...pageMetadata({
+      locale,
+      path: "/skills",
+      title: dict.skills.title,
+      description: dict.skills.description,
+      siteName: dict.site.title,
+    }),
+  };
 }
 
 export default async function SkillsPage({ params }: PageProps<"/[lang]/skills">) {

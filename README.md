@@ -112,10 +112,42 @@ Notion 페이지처럼 보이게 하는 기준입니다.
 
 ## 문의 양식
 
-`ContactForm` 이 `POST /api/contact` 로 `{ name, email, message }` 를 JSON 으로 보냅니다. 성공은 2xx, 입력 오류는 400 입니다. 지금은 구현 전이라 501 을 돌려주고, 화면에는 이메일로 보내 달라는 안내가 나옵니다.
+`ContactForm` 이 `POST /api/contact` 로 `{ name, email, message }` 를 JSON 으로 보내면, `src/app/api/contact/route.ts` 가 [Resend](https://resend.com) 로 사이트 주인의 메일함에 전달합니다. 답장을 누르면 문의한 사람에게 바로 갑니다.
+
+| 응답 | 뜻 |
+| --- | --- |
+| 200 | 전송 성공 |
+| 400 | 입력 오류 (빈 칸, 길이 초과, 이메일 형식) |
+| 403 | 다른 사이트에서 보낸 요청 |
+| 429 | 같은 주소에서 짧은 시간에 너무 많이 보냄 |
+| 501 | 환경 변수가 없어 준비 중 |
+| 502 | 메일 서비스 오류 |
+
+- 스팸 대책: 사람에게 보이지 않는 함정 칸(`topic`), 출처 확인, 주소별 횟수 제한을 둡니다.
+- `RESEND_API_KEY` 와 `CONTACT_TO_EMAIL` 이 없으면 연락처 페이지에 양식 대신 이메일로 보내 달라는 안내가 나옵니다. 양식이 보일지는 빌드할 때 정해지므로, 값을 넣은 뒤에는 다시 배포해야 합니다.
+- 키와 주소는 리포지토리에 올리지 않습니다. 이름만 `.env.example` 에 있습니다.
+
+## 검색과 공유 미리보기
+
+- 페이지마다 대표 주소(canonical)와 네 언어의 대체 주소(hreflang)를 넣습니다. `src/lib/site.ts` 의 `pageMetadata` 가 한 번에 만듭니다. 페이지를 새로 만들면 `generateMetadata` 에서 이 함수를 씁니다.
+- `/sitemap.xml` 과 `/robots.txt` 는 `src/app/sitemap.ts`, `src/app/robots.ts` 가 만듭니다. 프로젝트를 추가하면 사이트맵에 자동으로 들어갑니다. 최상위 페이지를 새로 만들면 `sitemap.ts` 의 `paths` 에 더합니다.
+- 공유 미리보기의 제목과 설명은 페이지 언어를 따릅니다. 미리보기 이미지는 `src/app/[lang]/opengraph-image.tsx` 가 만들며, 이미지 안의 글자는 네 언어 모두 영어입니다.
+
+## 배포
+
+Vercel 에 배포합니다. 리포지토리를 Vercel 프로젝트에 연결해 두면 기본 브랜치에 올라간 내용이 운영 주소에 자동으로 배포되고, PR 마다 미리보기 주소가 생깁니다.
+
+- `vercel.json`: 프레임워크(Next.js), 서버 함수 지역(서울 `icn1`), 보안 응답 헤더.
+- 처음 연결할 때: Vercel 에서 **Add New → Project** 로 이 리포지토리를 가져오고, 설정은 그대로 둔 채 **Deploy** 를 누릅니다.
+- 커스텀 도메인: Vercel 의 **Project Settings → Domains** 에서 도메인을 추가하고, 안내에 나오는 DNS 레코드를 도메인 구입처에 넣습니다. 그다음 `NEXT_PUBLIC_SITE_URL` 을 새 주소로 바꾸고 다시 배포합니다.
 
 ## 환경 변수
 
+Vercel 의 **Project Settings → Environment Variables** 에 넣습니다. 로컬에서는 `.env.example` 을 `.env.local` 로 복사해 채웁니다.
+
 | 이름 | 용도 |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | 배포 주소. 공유 미리보기와 언어별 대체 주소를 절대 경로로 만드는 데 씁니다. 없어도 빌드됩니다. |
+| `NEXT_PUBLIC_SITE_URL` | 사이트 공개 주소. 공유 미리보기, 언어별 대체 주소, 사이트맵을 절대 주소로 만드는 데 씁니다. Vercel 에서는 비워 두면 운영 주소가 자동으로 쓰입니다. 커스텀 도메인을 붙이면 그 주소를 넣습니다. |
+| `RESEND_API_KEY` | 문의 메일 전송용 Resend 키. |
+| `CONTACT_TO_EMAIL` | 문의를 받을 주소. 도메인 인증 전에는 Resend 에 가입한 주소만 받을 수 있습니다. |
+| `CONTACT_FROM_EMAIL` | (선택) 보내는 주소. 비워 두면 Resend 의 시험용 주소로 보냅니다. |

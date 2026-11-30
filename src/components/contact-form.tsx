@@ -18,6 +18,8 @@ type Status = "idle" | "sending" | "success" | "error" | "unavailable";
 /**
  * 문의 양식. POST /api/contact 로 { name, email, message } 를 JSON 으로 보낸다.
  * 서버가 501 을 돌려주면 아직 준비 중이라는 안내를 보여 준다.
+ *
+ * topic 은 사람에게 보이지 않는 함정 칸이다. 자동 프로그램이 채우면 서버가 그 문의를 버린다.
  */
 export function ContactForm({ labels }: { labels: Labels }) {
   const [status, setStatus] = useState<Status>("idle");
@@ -49,6 +51,9 @@ export function ContactForm({ labels }: { labels: Labels }) {
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-4">
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <input name="topic" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-muted">{labels.name}</span>
         <input name="name" required maxLength={100} autoComplete="name" className={fieldClass} />
