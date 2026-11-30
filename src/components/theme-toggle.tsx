@@ -1,16 +1,12 @@
 "use client";
 
+import { setTheme } from "@/lib/theme";
+
 /** 밝은 테마와 어두운 테마를 바꾸고 선택을 브라우저에 기억한다. */
 export function ThemeToggle({ label }: { label: string }) {
   function toggle() {
-    const root = document.documentElement;
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // 저장소를 쓸 수 없으면 이번 방문에만 적용한다.
-    }
+    const current = document.documentElement.getAttribute("data-theme");
+    setTheme(current === "dark" ? "light" : "dark");
   }
 
   return (
