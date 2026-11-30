@@ -16,14 +16,14 @@ export function getSiteUrl(): string {
   return "http://localhost:3000";
 }
 
-/** "/projects" 같은 언어 없는 경로를 "/ko/projects" 로 만든다. 홈은 "" 를 넘긴다. */
+/** "/projects" 같은 언어 없는 경로를 "/en/projects" 로 만든다. 홈은 "" 를 넘긴다. */
 export function localePath(locale: Locale, path = ""): string {
   return `/${locale}${path}`;
 }
 
 /**
  * 같은 페이지의 언어별 주소. 검색 엔진에 알려 주는 hreflang 값이 된다.
- * x-default 는 언어 접두사가 없는 주소로, 방문자의 브라우저 언어에 맞춰 이동시킨다.
+ * x-default 는 언어 접두사가 없는 주소로, 기본 언어(영어) 주소로 이동시킨다.
  */
 export function languageAlternates(path = ""): Record<string, string> {
   return {

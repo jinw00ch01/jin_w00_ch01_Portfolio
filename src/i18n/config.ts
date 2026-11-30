@@ -1,47 +1,31 @@
-export const locales = ["ko", "en", "zh", "ja"] as const;
+/** 지원 언어. 이 순서가 언어 전환기와 사이트맵의 순서가 된다. */
+export const locales = ["en", "ko", "zh", "ja"] as const;
 
 export type Locale = (typeof locales)[number];
 
-/** 번역이 없을 때 기준이 되는 언어. content/*.json 원본도 이 언어로 쓴다. */
-export const defaultLocale = "ko" satisfies Locale;
+/** 방문자에게 처음 보여 주는 언어. 언어 없는 주소는 이 언어의 주소로 보낸다. */
+export const defaultLocale = "en" satisfies Locale;
+
+/** content/*.json 원본을 쓰는 언어. 번역이 없는 필드는 이 언어의 원문이 나온다. */
+export const sourceLocale = "ko" satisfies Locale;
 
 export const localeNames: Record<Locale, string> = {
-  ko: "한국어",
   en: "English",
+  ko: "한국어",
   zh: "中文",
   ja: "日本語",
 };
 
 /** <html lang> 값. 중국어는 간체를 기준으로 한다. */
 export const htmlLang: Record<Locale, string> = {
-  ko: "ko",
   en: "en",
+  ko: "ko",
   zh: "zh-Hans",
   ja: "ja",
 };
 
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
-}
-
-/** Accept-Language 헤더에서 지원 언어를 고른다. 없으면 기본 언어. */
-export function matchLocale(acceptLanguage: string | null): Locale {
-  if (!acceptLanguage) return defaultLocale;
-  const ranked = acceptLanguage
-    .split(",")
-    .map((part) => {
-      const [tag, ...params] = part.trim().split(";");
-      const q = params.find((p) => p.trim().startsWith("q="));
-      const weight = q ? Number(q.trim().slice(2)) : 1;
-      return { tag: tag.toLowerCase(), weight: Number.isNaN(weight) ? 0 : weight };
-    })
-    .filter((entry) => entry.tag && entry.weight > 0)
-    .sort((a, b) => b.weight - a.weight);
-  for (const { tag } of ranked) {
-    const base = tag.split("-")[0];
-    if (isLocale(base)) return base;
-  }
-  return defaultLocale;
 }
 
 /** 경로의 언어 접두사를 다른 언어로 바꾼다. */
