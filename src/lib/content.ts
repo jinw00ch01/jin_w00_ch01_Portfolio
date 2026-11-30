@@ -1,4 +1,4 @@
-import { defaultLocale, type Locale } from "@/i18n/config";
+import { sourceLocale, type Locale } from "@/i18n/config";
 import {
   sectorIds,
   translatableProjectKeys,
@@ -18,7 +18,7 @@ import profileEn from "../../content/translations/en/profile.json";
 import profileZh from "../../content/translations/zh/profile.json";
 import profileJa from "../../content/translations/ja/profile.json";
 
-type TranslatedLocale = Exclude<Locale, typeof defaultLocale>;
+type TranslatedLocale = Exclude<Locale, typeof sourceLocale>;
 
 const projectTranslations: Record<
   TranslatedLocale,
@@ -82,7 +82,7 @@ function hasValue(value: unknown): boolean {
 
 /** 번역이 있는 필드만 덮어쓰고, 없는 필드는 한국어 원문을 그대로 쓴다. */
 function localizeProject(project: Project, locale: Locale): Project {
-  if (locale === defaultLocale) return project;
+  if (locale === sourceLocale) return project;
   const translation = projectTranslations[locale][project.slug];
   if (!translation) return project;
   const overrides: ProjectTranslation = {};
@@ -116,7 +116,7 @@ export function getActiveSectors(): SectorId[] {
 }
 
 export function getProfile(locale: Locale): Profile {
-  if (locale === defaultLocale) return profile;
+  if (locale === sourceLocale) return profile;
   const { skills, ...fields } = profileTranslations[locale];
   const overrides = Object.fromEntries(
     Object.entries(fields).filter(([, value]) => hasValue(value)),

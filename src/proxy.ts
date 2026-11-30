@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { locales, matchLocale } from "@/i18n/config";
+import { defaultLocale, locales } from "@/i18n/config";
 
-/** 언어 접두사가 없는 주소를 방문자의 브라우저 언어에 맞는 주소로 보낸다. */
+/** 언어 접두사가 없는 주소를 기본 언어(영어) 주소로 보낸다. */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const hasLocale = locales.some(
@@ -10,9 +10,8 @@ export function proxy(request: NextRequest) {
   );
   if (hasLocale) return;
 
-  const locale = matchLocale(request.headers.get("accept-language"));
   const url = request.nextUrl.clone();
-  url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+  url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(url);
 }
 
