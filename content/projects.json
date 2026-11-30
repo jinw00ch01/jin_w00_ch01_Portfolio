@@ -777,6 +777,52 @@
   },
   {
     "no": 16,
+    "slug": "weather-app",
+    "sector": "web",
+    "icon": "🌦️",
+    "category": "한성대학교 팀 프로젝트",
+    "role": "",
+    "title": "날씨 조회 웹 앱",
+    "summary": "도시별 날씨 조회에 AI 조언, 지도, 검색 기록, 네트워크 패킷 그래프를 더해 한 화면에서 보여 주는 팀 프로젝트 웹 앱입니다.",
+    "periodStart": "2024-10",
+    "periodEnd": "2024-11",
+    "softSkills": [
+      "협업"
+    ],
+    "hardSkills": [
+      "Python",
+      "Flask",
+      "OpenWeatherMap API",
+      "OpenAI API",
+      "Scapy",
+      "RapidFuzz",
+      "HTML/CSS/JavaScript"
+    ],
+    "competencies": [
+      "날씨 조회",
+      "도시명 유사 검색",
+      "LLM 날씨 조언",
+      "지도 표시",
+      "검색 기록",
+      "네트워크 패킷 수 시각화"
+    ],
+    "situation": "날씨 조회 웹 앱을 팀 과제로 만들면서, 단순 조회를 넘어 조언과 지도, 네트워크 트래픽까지 한 화면에서 보여 줘야 했습니다.",
+    "task": "도시별 날씨 조회에 AI 조언, 지도, 검색 기록, 패킷 그래프를 더한 웹 앱을 구현하는 것이 과제였습니다.",
+    "actions": [
+      "날씨 API로 기온, 습도, 풍속, 강수 정보 조회",
+      "잘못 입력한 도시명에 대해 유사한 도시 제안",
+      "LLM으로 날씨에 맞는 활동과 옷차림 조언 생성",
+      "좌표로 지도에 위치를 표시하고 화면 스타일링과 검색 기록 구현",
+      "Scapy로 초당 패킷 수를 측정해 그래프로 표시"
+    ],
+    "results": [
+      "날씨 조회, AI 조언, 지도, 패킷 그래프가 한 화면에서 동작하는 웹 앱 완성"
+    ],
+    "competency": "Flask로 외부 API를 묶는 방법과 네트워크 패킷 캡처의 기초를 익혔습니다.",
+    "links": {}
+  },
+  {
+    "no": 17,
     "slug": "mars-rover-isaac-sim",
     "sector": "physical-ai",
     "icon": "🛰️",
@@ -832,7 +878,7 @@
     }
   },
   {
-    "no": 17,
+    "no": 18,
     "slug": "stock-emotional-analysis",
     "sector": "data-ml",
     "icon": "📈",
@@ -889,7 +935,7 @@
     }
   },
   {
-    "no": 18,
+    "no": 19,
     "slug": "dr-pendant-studio",
     "sector": "physical-ai",
     "icon": "🎛️",
@@ -933,7 +979,7 @@
     }
   },
   {
-    "no": 19,
+    "no": 20,
     "slug": "ai-text-detection",
     "sector": "data-ml",
     "icon": "🕵️",
@@ -980,7 +1026,7 @@
     }
   },
   {
-    "no": 20,
+    "no": 21,
     "slug": "robot-sw-practical-python",
     "sector": "physical-ai",
     "icon": "📐",
@@ -1026,7 +1072,7 @@
     }
   },
   {
-    "no": 21,
+    "no": 22,
     "slug": "hidden-letters",
     "sector": "data-ml",
     "icon": "🔤",
@@ -1069,7 +1115,7 @@
     }
   },
   {
-    "no": 22,
+    "no": 23,
     "slug": "turtlebot-guide-kiosk",
     "sector": "physical-ai",
     "icon": "🗺️",
@@ -1118,7 +1164,7 @@
     }
   },
   {
-    "no": 23,
+    "no": 24,
     "slug": "dl-computer-vision",
     "sector": "data-ml",
     "icon": "👁️",
@@ -1163,7 +1209,7 @@
     }
   },
   {
-    "no": 24,
+    "no": 25,
     "slug": "turtlebot4-mini-project",
     "sector": "physical-ai",
     "icon": "🐢",
@@ -1212,7 +1258,7 @@
     }
   },
   {
-    "no": 25,
+    "no": 26,
     "slug": "deep-learning-basic",
     "sector": "data-ml",
     "icon": "🧩",
@@ -1255,7 +1301,7 @@
     }
   },
   {
-    "no": 26,
+    "no": 27,
     "slug": "ml-basic",
     "sector": "data-ml",
     "icon": "📓",
