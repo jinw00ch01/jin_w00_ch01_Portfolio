@@ -1,0 +1,106 @@
+{
+  "site": {
+    "title": "jinw00ch01 Portfolio",
+    "description": "Project portfolio of jinw00ch01, a Physical AI engineer who brings intelligence to robots"
+  },
+  "nav": {
+    "pages": "Pages",
+    "home": "Home",
+    "projects": "Projects",
+    "skills": "Tech Stack",
+    "contact": "Contact",
+    "language": "Language",
+    "theme": "Toggle theme",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "home": {
+    "about": "About",
+    "featured": "Featured projects",
+    "sectors": "Areas",
+    "viewAll": "View all projects",
+    "education": "Education"
+  },
+  "projects": {
+    "title": "Projects",
+    "description": "A project database built from my repositories. Filter by area or switch to the table view.",
+    "gallery": "Gallery",
+    "table": "Table",
+    "all": "All",
+    "empty": "No projects in this area yet.",
+    "columns": {
+      "title": "Project",
+      "sector": "Area",
+      "role": "Role",
+      "period": "Period",
+      "stack": "Stack"
+    }
+  },
+  "project": {
+    "back": "All projects",
+    "ongoing": "Ongoing",
+    "pending": "The detailed write-up is being prepared.",
+    "properties": {
+      "sector": "Area",
+      "category": "Type",
+      "role": "Role",
+      "period": "Period",
+      "hardSkills": "Hard skills",
+      "softSkills": "Soft skills",
+      "competencies": "Competencies",
+      "links": "Links"
+    },
+    "sections": {
+      "situation": "Situation",
+      "task": "Task",
+      "action": "Action",
+      "result": "Result",
+      "competency": "What I gained"
+    },
+    "links": {
+      "repo": "GitHub repository",
+      "demo": "Demo",
+      "video": "Demo video"
+    }
+  },
+  "skills": {
+    "title": "Tech Stack",
+    "description": "Technologies I have actually used in projects, grouped by area."
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "For hiring or collaboration, use the form below or send an email.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "sending": "Sending",
+    "success": "Your message was sent. I will reply as soon as I can.",
+    "error": "Sending failed. Please try again later or send an email.",
+    "unavailable": "The contact form is not ready yet. Please send an email for now.",
+    "direct": "Reach me directly"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The address has changed or the page does not exist.",
+    "home": "Back to home"
+  },
+  "sectors": {
+    "physical-ai": {
+      "name": "Physical AI · Robotics",
+      "description": "Robot pipelines from perception to decision to control"
+    },
+    "ai-llm": {
+      "name": "AI · LLM Services",
+      "description": "Services built on LLMs, RAG, and generative AI"
+    },
+    "web": {
+      "name": "Full-Stack Web",
+      "description": "Web services from frontend to backend to deployment"
+    },
+    "data-ml": {
+      "name": "Data · ML",
+      "description": "Data analysis, machine learning modeling, and competitions"
+    }
+  }
+}

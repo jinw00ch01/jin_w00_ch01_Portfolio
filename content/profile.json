@@ -1,0 +1,69 @@
+{
+  "name": "jinw00ch01",
+  "handle": "jinw00ch01",
+  "avatar": "https://avatars.githubusercontent.com/u/170920500",
+  "icon": "🤖",
+  "headline": "Physical AI Engineer",
+  "tagline": "로봇에 지능을 입히는 Physical AI 공학자",
+  "about": [
+    "로봇과 AI를 결합하는 Physical AI 공학자를 지향합니다.",
+    "인식에서 판단, 제어로 이어지는 로봇 파이프라인과 그 위에 올라가는 AI 서비스를 함께 만듭니다.",
+    "두산로보틱스 ROKEY 부트캠프 7기에서 Doosan 협동로봇과 ROS 2, AI 기반 자동화를 다뤘습니다.",
+    "협동로봇 공정 자동화부터 AI 여행 플래너, 뉴스·투자 감정분석까지 폭넓게 구현했습니다."
+  ],
+  "education": ["한성대학교 컴퓨터공학과"],
+  "links": {
+    "github": "https://github.com/jinw00ch01",
+    "email": "herofactorycjw1998@gmail.com"
+  },
+  "skills": [
+    {
+      "id": "robotics",
+      "icon": "🦿",
+      "title": "로보틱스 · 시뮬레이션",
+      "items": ["ROS 2", "Nav2", "NVIDIA Isaac Sim", "Doosan M0609", "Intel RealSense"]
+    },
+    {
+      "id": "ai",
+      "icon": "🧠",
+      "title": "AI 모델 · API",
+      "items": ["Whisper", "YOLO", "PPO 강화학습", "Google Gemini", "OpenAI", "Hugging Face", "AWS Bedrock"]
+    },
+    {
+      "id": "ml",
+      "icon": "📊",
+      "title": "ML · 데이터",
+      "items": ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn"]
+    },
+    {
+      "id": "languages",
+      "icon": "💬",
+      "title": "언어",
+      "items": ["Python", "C++", "Java", "JavaScript", "TypeScript"]
+    },
+    {
+      "id": "frontend",
+      "icon": "🎨",
+      "title": "프론트엔드",
+      "items": ["React", "Vite", "Tailwind CSS", "HTML", "CSS"]
+    },
+    {
+      "id": "backend",
+      "icon": "⚙️",
+      "title": "백엔드 · API",
+      "items": ["Node.js", "Express", "FastAPI", "Django"]
+    },
+    {
+      "id": "database",
+      "icon": "🗄️",
+      "title": "데이터베이스",
+      "items": ["MySQL", "PostgreSQL", "SQLite", "Supabase"]
+    },
+    {
+      "id": "devops",
+      "icon": "☁️",
+      "title": "클라우드 · 도구",
+      "items": ["AWS", "Firebase", "Git", "GitHub Actions", "Linux"]
+    }
+  ]
+}

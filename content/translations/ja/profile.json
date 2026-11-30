@@ -1,0 +1,20 @@
+{
+  "tagline": "ロボットに知能を与える Physical AI エンジニア",
+  "about": [
+    "ロボットと AI を組み合わせる Physical AI エンジニアを目指しています。",
+    "認識から判断、制御へとつながるロボットパイプラインと、その上で動く AI サービスの両方を作っています。",
+    "斗山ロボティクス ROKEY ブートキャンプ 7 期で、Doosan 協働ロボットと ROS 2、AI ベースの自動化に取り組みました。",
+    "協働ロボットによる工程自動化から、AI 旅行プランナー、ニュース・投資の感情分析まで幅広く実装してきました。"
+  ],
+  "education": ["漢城大学 コンピュータ工学科"],
+  "skills": {
+    "robotics": { "title": "ロボティクス · シミュレーション" },
+    "ai": { "title": "AI モデル · API", "items": ["Whisper", "YOLO", "PPO 強化学習", "Google Gemini", "OpenAI", "Hugging Face", "AWS Bedrock"] },
+    "ml": { "title": "ML · データ" },
+    "languages": { "title": "言語" },
+    "frontend": { "title": "フロントエンド" },
+    "backend": { "title": "バックエンド · API" },
+    "database": { "title": "データベース" },
+    "devops": { "title": "クラウド · ツール" }
+  }
+}

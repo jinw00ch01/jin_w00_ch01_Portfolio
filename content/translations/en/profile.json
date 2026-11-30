@@ -1,0 +1,20 @@
+{
+  "tagline": "A Physical AI engineer who brings intelligence to robots",
+  "about": [
+    "I aim to be a Physical AI engineer who combines robots and AI.",
+    "I build robot pipelines that run from perception to decision to control, along with the AI services that sit on top of them.",
+    "At the Doosan Robotics ROKEY Bootcamp (7th cohort), I worked with Doosan collaborative robots, ROS 2, and AI-based automation.",
+    "My work ranges from cobot process automation to an AI travel planner and sentiment analysis of news and investment data."
+  ],
+  "education": ["Hansung University, Computer Engineering"],
+  "skills": {
+    "robotics": { "title": "Robotics · Simulation" },
+    "ai": { "title": "AI Models · APIs", "items": ["Whisper", "YOLO", "PPO reinforcement learning", "Google Gemini", "OpenAI", "Hugging Face", "AWS Bedrock"] },
+    "ml": { "title": "ML · Data" },
+    "languages": { "title": "Languages" },
+    "frontend": { "title": "Frontend" },
+    "backend": { "title": "Backend · APIs" },
+    "database": { "title": "Databases" },
+    "devops": { "title": "Cloud · Tools" }
+  }
+}

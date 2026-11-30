@@ -1,0 +1,55 @@
+{
+  "autonomous-mart-service": {
+    "category": "Extracurricular activity",
+    "title": "Autonomous Mart Service Robot",
+    "summary": "An autonomous mart service robot that recognizes a specific customer and follows them while avoiding obstacles.",
+    "situation": "Control based only on predefined routes could not track a specific customer and serve them.",
+    "task": "Reliably build a feature that recognizes a specific customer and follows them while avoiding obstacles.",
+    "actions": [
+      "Combined a depth camera with YOLO, MediaPipe, and a Re-ID model to recognize and register a customer.",
+      "Built cmd_vel driving logic that follows the registered customer using LiDAR sensor data.",
+      "Tuned the DWB and MPPI planners in Nav2 to detect obstacles and generate safe paths.",
+      "Implemented fine position alignment within ±1 cm at the checkout and parking zones using ArUco markers."
+    ],
+    "results": [
+      "Reached 95% of the target.",
+      "Achieved stable person tracking and obstacle avoidance.",
+      "Intermittent delays in localization remained."
+    ],
+    "competency": "Deepened my expertise in ROS 2 and sensor data fusion, and gained confidence in real-time control."
+  },
+  "cobot-pancake-automation": {
+    "title": "Cobot Pancake Process Automation",
+    "summary": "Automated the cooking process from batter to toppings with a Doosan M0609 collaborative robot, with remote control from the web."
+  },
+  "cobot2-voice-pick-and-place": {
+    "title": "Voice-Driven Cobot Pick and Place (cobot2)",
+    "summary": "A ROS 2 collaborative robot system that takes orders by voice, recognizes objects, and picks and places them."
+  },
+  "wind-road-ai-travel-platform": {
+    "title": "Wind Road — AI Personalized Travel Planner",
+    "summary": "A serverless platform that generates personalized itineraries with Gemini AI and integrates flight, lodging, and map services."
+  },
+  "blackbox-rag-chatbot": {
+    "title": "BlackBox — Road Traffic Rules RAG Chatbot",
+    "summary": "A RAG chatbot for road traffic rules that answers with evidence retrieved from a knowledge base."
+  },
+  "py-sms-student-management": {
+    "title": "Py-SMS — Student Management System",
+    "summary": "A student management system with JWT authentication, built with Django REST and React (TypeScript)."
+  },
+  "stock-emotional-analysis": {
+    "title": "Investment Insights from News and Social Media",
+    "summary": "Combined sentiment analysis of news and tweets with stock price time series to derive indirect investment insights.",
+    "hardSkills": [
+      "Python",
+      "FinBERT",
+      "VADER",
+      "Time series analysis"
+    ]
+  },
+  "hidden-letters-prediction": {
+    "title": "Hidden Letters — Dacon Image Classification",
+    "summary": "A Dacon competition project that classifies hidden letters with a CNN and cross-validation, with optimized GPU training."
+  }
+}

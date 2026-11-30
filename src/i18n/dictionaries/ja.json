@@ -1,0 +1,106 @@
+{
+  "site": {
+    "title": "jinw00ch01 ポートフォリオ",
+    "description": "ロボットに知能を与える Physical AI エンジニア jinw00ch01 のプロジェクトポートフォリオ"
+  },
+  "nav": {
+    "pages": "ページ",
+    "home": "ホーム",
+    "projects": "プロジェクト",
+    "skills": "技術スタック",
+    "contact": "連絡先",
+    "language": "言語",
+    "theme": "テーマ切り替え",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる"
+  },
+  "home": {
+    "about": "自己紹介",
+    "featured": "主なプロジェクト",
+    "sectors": "分野",
+    "viewAll": "すべてのプロジェクトを見る",
+    "education": "学歴"
+  },
+  "projects": {
+    "title": "プロジェクト",
+    "description": "リポジトリをもとに整理したプロジェクトデータベースです。分野で絞り込んだり、表に切り替えたりできます。",
+    "gallery": "ギャラリー",
+    "table": "表",
+    "all": "すべて",
+    "empty": "この分野にはまだプロジェクトがありません。",
+    "columns": {
+      "title": "プロジェクト名",
+      "sector": "分野",
+      "role": "役割",
+      "period": "期間",
+      "stack": "技術"
+    }
+  },
+  "project": {
+    "back": "プロジェクト一覧",
+    "ongoing": "進行中",
+    "pending": "詳細は準備中です。",
+    "properties": {
+      "sector": "分野",
+      "category": "区分",
+      "role": "役割",
+      "period": "期間",
+      "hardSkills": "ハードスキル",
+      "softSkills": "ソフトスキル",
+      "competencies": "詳細な能力",
+      "links": "リンク"
+    },
+    "sections": {
+      "situation": "状況",
+      "task": "目標 · 問題 · 課題",
+      "action": "行動",
+      "result": "結果",
+      "competency": "得られた力"
+    },
+    "links": {
+      "repo": "GitHub リポジトリ",
+      "demo": "デモ",
+      "video": "デモ動画"
+    }
+  },
+  "skills": {
+    "title": "技術スタック",
+    "description": "プロジェクトで実際に使った技術を領域ごとに整理しました。"
+  },
+  "contact": {
+    "title": "連絡先",
+    "description": "採用や協業のお問い合わせは、下のフォームまたはメールでお送りください。",
+    "name": "お名前",
+    "email": "メールアドレス",
+    "message": "内容",
+    "send": "送信",
+    "sending": "送信中",
+    "success": "メッセージを送信しました。確認しだい返信します。",
+    "error": "送信に失敗しました。しばらくしてからもう一度試すか、メールでお送りください。",
+    "unavailable": "お問い合わせフォームは準備中です。今はメールでお送りください。",
+    "direct": "直接連絡"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "description": "アドレスが変わったか、存在しないページです。",
+    "home": "ホームに戻る"
+  },
+  "sectors": {
+    "physical-ai": {
+      "name": "Physical AI · ロボティクス",
+      "description": "認識から判断、制御へとつながるロボットパイプライン"
+    },
+    "ai-llm": {
+      "name": "AI · LLM サービス",
+      "description": "LLM と RAG、生成 AI を組み込んだサービス"
+    },
+    "web": {
+      "name": "フルスタック Web",
+      "description": "フロントエンドからバックエンド、デプロイまで扱った Web サービス"
+    },
+    "data-ml": {
+      "name": "データ · ML",
+      "description": "データ分析と機械学習モデリング、コンペティション"
+    }
+  }
+}

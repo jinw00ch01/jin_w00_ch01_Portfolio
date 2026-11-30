@@ -1,0 +1,106 @@
+{
+  "site": {
+    "title": "jinw00ch01 作品集",
+    "description": "为机器人赋予智能的 Physical AI 工程师 jinw00ch01 的项目作品集"
+  },
+  "nav": {
+    "pages": "页面",
+    "home": "首页",
+    "projects": "项目",
+    "skills": "技术栈",
+    "contact": "联系方式",
+    "language": "语言",
+    "theme": "切换主题",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单"
+  },
+  "home": {
+    "about": "简介",
+    "featured": "重点项目",
+    "sectors": "领域",
+    "viewAll": "查看全部项目",
+    "education": "学历"
+  },
+  "projects": {
+    "title": "项目",
+    "description": "根据代码仓库整理的项目数据库，可按领域筛选，也可切换为表格视图。",
+    "gallery": "画廊",
+    "table": "表格",
+    "all": "全部",
+    "empty": "该领域暂无项目。",
+    "columns": {
+      "title": "项目名称",
+      "sector": "领域",
+      "role": "角色",
+      "period": "时间",
+      "stack": "技术"
+    }
+  },
+  "project": {
+    "back": "项目列表",
+    "ongoing": "进行中",
+    "pending": "详细内容正在整理中。",
+    "properties": {
+      "sector": "领域",
+      "category": "类别",
+      "role": "角色",
+      "period": "时间",
+      "hardSkills": "硬技能",
+      "softSkills": "软技能",
+      "competencies": "具体能力",
+      "links": "链接"
+    },
+    "sections": {
+      "situation": "背景",
+      "task": "目标 · 问题 · 任务",
+      "action": "行动",
+      "result": "结果",
+      "competency": "收获的能力"
+    },
+    "links": {
+      "repo": "GitHub 仓库",
+      "demo": "演示",
+      "video": "演示视频"
+    }
+  },
+  "skills": {
+    "title": "技术栈",
+    "description": "按领域整理了在项目中实际使用过的技术。"
+  },
+  "contact": {
+    "title": "联系方式",
+    "description": "如有招聘或合作意向，请通过下方表单或电子邮件联系我。",
+    "name": "姓名",
+    "email": "电子邮件",
+    "message": "内容",
+    "send": "发送",
+    "sending": "发送中",
+    "success": "消息已发送，我会尽快回复。",
+    "error": "发送失败，请稍后重试或直接发送电子邮件。",
+    "unavailable": "联系表单正在准备中，请先通过电子邮件联系。",
+    "direct": "直接联系"
+  },
+  "notFound": {
+    "title": "找不到页面",
+    "description": "地址已更改或页面不存在。",
+    "home": "返回首页"
+  },
+  "sectors": {
+    "physical-ai": {
+      "name": "Physical AI · 机器人",
+      "description": "从感知到决策再到控制的机器人流程"
+    },
+    "ai-llm": {
+      "name": "AI · LLM 服务",
+      "description": "结合 LLM、RAG 与生成式 AI 的服务"
+    },
+    "web": {
+      "name": "全栈 Web",
+      "description": "涵盖前端、后端与部署的 Web 服务"
+    },
+    "data-ml": {
+      "name": "数据 · 机器学习",
+      "description": "数据分析、机器学习建模与竞赛"
+    }
+  }
+}

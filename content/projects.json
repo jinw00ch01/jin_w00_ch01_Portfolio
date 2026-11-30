@@ -1,0 +1,249 @@
+[
+  {
+    "no": 1,
+    "slug": "autonomous-mart-service",
+    "sector": "physical-ai",
+    "featured": true,
+    "icon": "🛒",
+    "category": "교외 활동",
+    "role": "",
+    "title": "자율 운영 마트 서비스 개발",
+    "summary": "특정 손님을 인식해 장애물을 피하며 따라가는 자율 주행 마트 서비스 로봇.",
+    "periodStart": null,
+    "periodEnd": null,
+    "softSkills": [],
+    "hardSkills": [
+      "ROS 2",
+      "Nav2",
+      "YOLO",
+      "MediaPipe",
+      "Re-ID",
+      "LiDAR",
+      "ArUco"
+    ],
+    "competencies": [],
+    "situation": "경로 설정을 통한 제어만으로 특정 고객을 추적하여 서비스를 제공하는 것이 불가능함.",
+    "task": "특정 손님을 인식하고 장애물을 회피하며 추적하는 기능을 안정적으로 개발.",
+    "actions": [
+      "Depth 카메라와 YOLO, MediaPipe, Re-ID 모델을 결합해 손님을 인식 및 등록.",
+      "라이다 센서 데이터를 활용해 특정 손님을 추적하는 cmd_vel 주행 로직 개발.",
+      "Nav2 패키지의 dwb 및 mppi 플래너를 최적화하여 장애물 감지와 안전한 경로 생성 구현.",
+      "ArUco 마커를 기반으로 계산대와 주차구역에서 ±1cm의 정밀 위치 조정 구현."
+    ],
+    "results": [
+      "목표 대비 95% 달성.",
+      "안정적인 사람 추적 및 장애물 회피 구현.",
+      "간헐적인 위치 인식 지연 문제 발생."
+    ],
+    "competency": "ROS2와 센서 데이터 융합 기술에 대한 전문성을 심화하고, 실시간 제어 기술에 자신감 확보.",
+    "links": {}
+  },
+  {
+    "no": 2,
+    "slug": "cobot-pancake-automation",
+    "sector": "physical-ai",
+    "featured": true,
+    "icon": "🥞",
+    "category": "",
+    "role": "",
+    "title": "협동로봇 팬케이크 공정 자동화",
+    "summary": "Doosan M0609 협동로봇으로 반죽부터 토핑까지 조리 공정을 자동화하고, 웹에서 원격 제어.",
+    "periodStart": null,
+    "periodEnd": null,
+    "softSkills": [],
+    "hardSkills": [
+      "ROS 2 Humble",
+      "Python",
+      "Doosan M0609",
+      "Firebase"
+    ],
+    "competencies": [],
+    "situation": "",
+    "task": "",
+    "actions": [],
+    "results": [],
+    "competency": "",
+    "links": {
+      "repo": "https://github.com/jinw00ch01/ROKEY7_FIRST_PROJECT"
+    }
+  },
+  {
+    "no": 3,
+    "slug": "cobot2-voice-pick-and-place",
+    "sector": "physical-ai",
+    "featured": false,
+    "icon": "🥜",
+    "category": "",
+    "role": "",
+    "title": "음성 기반 협동로봇 픽앤플레이스 (cobot2)",
+    "summary": "음성으로 주문을 받아 물체를 인식하고 집어 담는 ROS 2 협동로봇 시스템.",
+    "periodStart": null,
+    "periodEnd": null,
+    "softSkills": [],
+    "hardSkills": [
+      "ROS 2",
+      "Whisper",
+      "YOLO",
+      "RealSense",
+      "Supabase",
+      "React",
+      "Three.js"
+    ],
+    "competencies": [],
+    "situation": "",
+    "task": "",
+    "actions": [],
+    "results": [],
+    "competency": "",
+    "links": {
+      "repo": "https://github.com/jinw00ch01/ROKEY7_SECOND_PROJECT"
+    }
+  },
+  {
+    "no": 4,
+    "slug": "wind-road-ai-travel-platform",
+    "sector": "ai-llm",
+    "featured": true,
+    "icon": "🌏",
+    "category": "",
+    "role": "",
+    "title": "Wind Road — AI 맞춤형 여행 일정 플랫폼",
+    "summary": "Gemini AI로 맞춤 여행 일정을 만들고 항공·숙소·지도 서비스를 연동한 서버리스 플랫폼.",
+    "periodStart": null,
+    "periodEnd": null,
+    "softSkills": [],
+    "hardSkills": [
+      "Google Gemini",
+      "AWS Serverless",
+      "Amadeus API",
+      "Mapbox",
+      "React"
+    ],
+    "competencies": [],
+    "situation": "",
+    "task": "",
+    "actions": [],
+    "results": [],
+    "competency": "",
+    "links": {
+      "repo": "https://github.com/jinw00ch01/TravelAIPlatform",
+      "video": "https://youtu.be/RzQJm9uAX0c"
+    }
+  },
+  {
+    "no": 5,
+    "slug": "blackbox-rag-chatbot",
+    "sector": "ai-llm",
+    "featured": false,
+    "icon": "🚗",
+    "category": "",
+    "role": "",
+    "title": "BlackBox — 도로교통 규정 RAG 챗봇",
+    "summary": "Knowledge Base 검색 근거와 함께 답하는 도로교통 규정 RAG 챗봇.",
+    "periodStart": null,
+    "periodEnd": null,
+    "softSkills": [],
+    "hardSkills": [
+      "FastAPI",
+      "AWS Bedrock",
+      "RAG",
+      "React"
+    ],
+    "competencies": [],
+    "situation": "",
+    "task": "",
+    "actions": [],
+    "results": [],
+    "competency": "",
+    "links": {
+      "repo": "https://github.com/jinw00ch01/BlackBox"
+    }
+  },
+  {
+    "no": 6,
+    "slug": "py-sms-student-management",
+    "sector": "web",
+    "featured": true,
+    "icon": "🎓",
+    "category": "",
+    "role": "",
+    "title": "Py-SMS — 학생 관리 시스템",
+    "summary": "Django REST와 React(TypeScript)로 만든 JWT 인증 기반 학생 관리 시스템.",
+    "periodStart": null,
+    "periodEnd": null,
+    "softSkills": [],
+    "hardSkills": [
+      "Django REST Framework",
+      "React",
+      "TypeScript",
+      "JWT"
+    ],
+    "competencies": [],
+    "situation": "",
+    "task": "",
+    "actions": [],
+    "results": [],
+    "competency": "",
+    "links": {
+      "repo": "https://github.com/jinw00ch01/ROKEY_python_pro_miniproject_01"
+    }
+  },
+  {
+    "no": 7,
+    "slug": "stock-emotional-analysis",
+    "sector": "data-ml",
+    "featured": true,
+    "icon": "📈",
+    "category": "",
+    "role": "",
+    "title": "뉴스·SNS 기반 투자 인사이트",
+    "summary": "뉴스와 트윗의 감정분석 결과를 주가 시계열과 엮어 간접 투자 인사이트를 도출.",
+    "periodStart": null,
+    "periodEnd": null,
+    "softSkills": [],
+    "hardSkills": [
+      "Python",
+      "FinBERT",
+      "VADER",
+      "시계열 분석"
+    ],
+    "competencies": [],
+    "situation": "",
+    "task": "",
+    "actions": [],
+    "results": [],
+    "competency": "",
+    "links": {
+      "repo": "https://github.com/jinw00ch01/Stock_Emotional_Analysis"
+    }
+  },
+  {
+    "no": 8,
+    "slug": "hidden-letters-prediction",
+    "sector": "data-ml",
+    "featured": false,
+    "icon": "🔤",
+    "category": "",
+    "role": "",
+    "title": "Hidden Letters — Dacon 이미지 분류",
+    "summary": "CNN과 교차 검증으로 숨은 글자를 분류하고 GPU 학습을 최적화한 Dacon 경진대회 프로젝트.",
+    "periodStart": null,
+    "periodEnd": null,
+    "softSkills": [],
+    "hardSkills": [
+      "Python",
+      "TensorFlow",
+      "CNN",
+      "Mixed Precision"
+    ],
+    "competencies": [],
+    "situation": "",
+    "task": "",
+    "actions": [],
+    "results": [],
+    "competency": "",
+    "links": {
+      "repo": "https://github.com/jinw00ch01/hidden_letters_prediction"
+    }
+  }
+]

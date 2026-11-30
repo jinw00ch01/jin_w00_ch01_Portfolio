@@ -1,0 +1,20 @@
+{
+  "tagline": "为机器人赋予智能的 Physical AI 工程师",
+  "about": [
+    "我的目标是成为将机器人与 AI 结合的 Physical AI 工程师。",
+    "我既构建从感知到决策再到控制的机器人流程，也开发运行在其之上的 AI 服务。",
+    "在斗山机器人 ROKEY 训练营第 7 期中，我学习并实践了 Doosan 协作机器人、ROS 2 以及基于 AI 的自动化。",
+    "从协作机器人工序自动化，到 AI 旅行规划、新闻与投资情感分析，我做过范围广泛的项目。"
+  ],
+  "education": ["汉城大学 计算机工程系"],
+  "skills": {
+    "robotics": { "title": "机器人 · 仿真" },
+    "ai": { "title": "AI 模型 · API", "items": ["Whisper", "YOLO", "PPO 强化学习", "Google Gemini", "OpenAI", "Hugging Face", "AWS Bedrock"] },
+    "ml": { "title": "机器学习 · 数据" },
+    "languages": { "title": "编程语言" },
+    "frontend": { "title": "前端" },
+    "backend": { "title": "后端 · API" },
+    "database": { "title": "数据库" },
+    "devops": { "title": "云 · 工具" }
+  }
+}

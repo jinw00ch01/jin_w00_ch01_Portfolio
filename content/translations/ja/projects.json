@@ -1,0 +1,55 @@
+{
+  "autonomous-mart-service": {
+    "category": "学外活動",
+    "title": "自律運営マートサービスの開発",
+    "summary": "特定の顧客を認識し、障害物を避けながら追従する自律走行マートサービスロボット。",
+    "situation": "経路設定による制御だけでは、特定の顧客を追跡してサービスを提供することができなかった。",
+    "task": "特定の顧客を認識し、障害物を回避しながら追跡する機能を安定して開発する。",
+    "actions": [
+      "Depth カメラと YOLO、MediaPipe、Re-ID モデルを組み合わせ、顧客を認識して登録。",
+      "LiDAR センサーのデータを使い、特定の顧客を追跡する cmd_vel 走行ロジックを開発。",
+      "Nav2 の DWB と MPPI プランナーを最適化し、障害物検知と安全な経路生成を実装。",
+      "ArUco マーカーをもとに、レジと駐車エリアで ±1cm の精密な位置調整を実装。"
+    ],
+    "results": [
+      "目標に対して 95% を達成。",
+      "安定した人物追跡と障害物回避を実現。",
+      "断続的な位置認識の遅延が発生。"
+    ],
+    "competency": "ROS 2 とセンサーデータ融合技術の専門性を深め、リアルタイム制御技術に自信をつけた。"
+  },
+  "cobot-pancake-automation": {
+    "title": "協働ロボットによるパンケーキ工程の自動化",
+    "summary": "Doosan M0609 協働ロボットで生地からトッピングまでの調理工程を自動化し、Web から遠隔操作。"
+  },
+  "cobot2-voice-pick-and-place": {
+    "title": "音声ベースの協働ロボット ピック&プレース (cobot2)",
+    "summary": "音声で注文を受け、物体を認識してつかんで収める ROS 2 協働ロボットシステム。"
+  },
+  "wind-road-ai-travel-platform": {
+    "title": "Wind Road — AI パーソナライズ旅行日程プラットフォーム",
+    "summary": "Gemini AI でパーソナライズした旅行日程を作成し、航空券・宿泊・地図サービスと連携したサーバーレスプラットフォーム。"
+  },
+  "blackbox-rag-chatbot": {
+    "title": "BlackBox — 道路交通規則 RAG チャットボット",
+    "summary": "ナレッジベースの検索根拠とともに回答する、道路交通規則の RAG チャットボット。"
+  },
+  "py-sms-student-management": {
+    "title": "Py-SMS — 学生管理システム",
+    "summary": "Django REST と React (TypeScript) で作った、JWT 認証ベースの学生管理システム。"
+  },
+  "stock-emotional-analysis": {
+    "title": "ニュース・SNS にもとづく投資インサイト",
+    "summary": "ニュースとツイートの感情分析結果を株価の時系列と組み合わせ、間接的な投資インサイトを導出。",
+    "hardSkills": [
+      "Python",
+      "FinBERT",
+      "VADER",
+      "時系列分析"
+    ]
+  },
+  "hidden-letters-prediction": {
+    "title": "Hidden Letters — Dacon 画像分類",
+    "summary": "CNN と交差検証で隠れた文字を分類し、GPU 学習を最適化した Dacon コンペティションのプロジェクト。"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "autonomous-mart-service": {
+    "category": "校外活动",
+    "title": "自主运营超市服务开发",
+    "summary": "能够识别特定顾客并在避开障碍物的同时跟随其移动的自主行驶超市服务机器人。",
+    "situation": "仅靠预设路径的控制无法跟踪特定顾客并为其提供服务。",
+    "task": "稳定地开发出识别特定顾客、避开障碍物并进行跟踪的功能。",
+    "actions": [
+      "结合深度相机与 YOLO、MediaPipe、Re-ID 模型，实现顾客的识别与登记。",
+      "利用激光雷达传感器数据，开发跟踪特定顾客的 cmd_vel 行驶逻辑。",
+      "优化 Nav2 中的 DWB 与 MPPI 规划器，实现障碍物检测与安全路径生成。",
+      "基于 ArUco 标记，在收银台和停车区实现 ±1cm 的精确位置调整。"
+    ],
+    "results": [
+      "达成目标的 95%。",
+      "实现了稳定的人员跟踪与避障。",
+      "出现了间歇性的定位延迟问题。"
+    ],
+    "competency": "加深了对 ROS 2 与传感器数据融合技术的专业理解，并对实时控制技术建立了信心。"
+  },
+  "cobot-pancake-automation": {
+    "title": "协作机器人松饼工序自动化",
+    "summary": "使用 Doosan M0609 协作机器人将从面糊到配料的烹饪工序自动化，并可通过网页远程控制。"
+  },
+  "cobot2-voice-pick-and-place": {
+    "title": "基于语音的协作机器人抓取放置 (cobot2)",
+    "summary": "通过语音接收订单、识别物体并完成抓取放置的 ROS 2 协作机器人系统。"
+  },
+  "wind-road-ai-travel-platform": {
+    "title": "Wind Road — AI 定制旅行行程平台",
+    "summary": "利用 Gemini AI 生成定制旅行行程，并对接机票、住宿与地图服务的无服务器平台。"
+  },
+  "blackbox-rag-chatbot": {
+    "title": "BlackBox — 道路交通法规 RAG 聊天机器人",
+    "summary": "结合知识库检索依据作答的道路交通法规 RAG 聊天机器人。"
+  },
+  "py-sms-student-management": {
+    "title": "Py-SMS — 学生管理系统",
+    "summary": "使用 Django REST 与 React (TypeScript) 构建的、基于 JWT 认证的学生管理系统。"
+  },
+  "stock-emotional-analysis": {
+    "title": "基于新闻与社交媒体的投资洞察",
+    "summary": "将新闻与推文的情感分析结果与股价时间序列相结合，得出间接的投资洞察。",
+    "hardSkills": [
+      "Python",
+      "FinBERT",
+      "VADER",
+      "时间序列分析"
+    ]
+  },
+  "hidden-letters-prediction": {
+    "title": "Hidden Letters — Dacon 图像分类",
+    "summary": "使用 CNN 与交叉验证对隐藏字母进行分类，并优化 GPU 训练的 Dacon 竞赛项目。"
+  }
+}
