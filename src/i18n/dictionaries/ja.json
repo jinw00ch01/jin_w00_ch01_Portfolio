@@ -19,7 +19,8 @@
     "featured": "主なプロジェクト",
     "sectors": "分野",
     "viewAll": "すべてのプロジェクトを見る",
-    "education": "学歴"
+    "education": "学歴",
+    "viewSector": "この分野のプロジェクトをすべて見る"
   },
   "projects": {
     "title": "プロジェクト",
@@ -38,6 +39,8 @@
   },
   "project": {
     "back": "プロジェクト一覧",
+    "previous": "前のプロジェクト",
+    "next": "次のプロジェクト",
     "ongoing": "進行中",
     "pending": "詳細は準備中です。",
     "properties": {

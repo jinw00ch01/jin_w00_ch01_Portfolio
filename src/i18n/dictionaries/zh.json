@@ -19,7 +19,8 @@
     "featured": "重点项目",
     "sectors": "领域",
     "viewAll": "查看全部项目",
-    "education": "学历"
+    "education": "学历",
+    "viewSector": "查看该领域的全部项目"
   },
   "projects": {
     "title": "项目",
@@ -38,6 +39,8 @@
   },
   "project": {
     "back": "项目列表",
+    "previous": "上一个项目",
+    "next": "下一个项目",
     "ongoing": "进行中",
     "pending": "详细内容正在整理中。",
     "properties": {

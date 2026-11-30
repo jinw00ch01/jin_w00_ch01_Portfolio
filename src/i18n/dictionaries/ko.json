@@ -19,7 +19,8 @@
     "featured": "주요 프로젝트",
     "sectors": "분야",
     "viewAll": "전체 프로젝트 보기",
-    "education": "학력"
+    "education": "학력",
+    "viewSector": "이 분야 프로젝트 모두 보기"
   },
   "projects": {
     "title": "프로젝트",
@@ -38,6 +39,8 @@
   },
   "project": {
     "back": "프로젝트 목록",
+    "previous": "이전 프로젝트",
+    "next": "다음 프로젝트",
     "ongoing": "진행 중",
     "pending": "상세 내용을 정리하는 중입니다.",
     "properties": {
