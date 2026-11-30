@@ -1,55 +1,838 @@
 {
-  "autonomous-mart-service": {
-    "category": "Extracurricular activity",
-    "title": "Autonomous Mart Service Robot",
-    "summary": "An autonomous mart service robot that recognizes a specific customer and follows them while avoiding obstacles.",
-    "situation": "Control based only on predefined routes could not track a specific customer and serve them.",
-    "task": "Reliably build a feature that recognizes a specific customer and follows them while avoiding obstacles.",
+  "superdoge": {
+    "category": "Personal project",
+    "role": "Solo continuation of a team project",
+    "title": "SuperDOGE: Autonomous Mission Stack for Mars Resource-Collecting Rovers",
+    "summary": "An autonomous mission stack in which several rovers start without a map on Mars terrain, find and pick up minerals, and return to base, replacing the demo shortcuts of a team project with real physics and sensor-based behavior.",
+    "softSkills": [
+      "Self-direction",
+      "Measurement-based judgment",
+      "Documentation"
+    ],
+    "competencies": [
+      "PPO from scratch and policy evaluation",
+      "Friction-only grasping",
+      "Sensor-based mapping and A* replanning",
+      "Multi-rover coordination",
+      "Simulator performance tuning"
+    ],
+    "situation": "The original team project relied on shortcuts made for the demo, such as a ground-truth obstacle map, minerals that teleported onto the gripper, and Earth gravity.",
+    "task": "The goal was to port the stack to an up-to-date environment, replace the shortcuts with behavior grounded in real physics and sensors, and verify the improvement by measuring again under the same conditions as the original.",
     "actions": [
-      "Combined a depth camera with YOLO, MediaPipe, and a Re-ID model to recognize and register a customer.",
-      "Built cmd_vel driving logic that follows the registered customer using LiDAR sensor data.",
-      "Tuned the DWB and MPPI planners in Nav2 to detect obstacles and generate safe paths.",
-      "Implemented fine position alignment within ±1 cm at the checkout and parking zones using ArUco markers."
+      "Ported the stack to a current Ubuntu, ROS 2 Jazzy, and Isaac Sim setup, and applied Mars gravity and per-zone friction",
+      "Changed navigation to build a hazard map from the depth camera while driving and to replan when the path is blocked",
+      "Implemented grasping that lifts by gripper friction alone, without an attachment joint, plus position correction from a wrist camera",
+      "Implemented PPO in PyTorch without an external RL library, trained and evaluated several policies, and rejected the ones that did not beat the baseline",
+      "Built mineral sharing and target de-duplication between rovers, and a Web HUD that can be reached remotely",
+      "Reduced the main-thread bottleneck in the simulator to speed up execution"
     ],
     "results": [
-      "Reached 95% of the target.",
-      "Achieved stable person tracking and obstacle avoidance.",
-      "Intermittent delays in localization remained."
+      "Greatly reduced the mineral position estimation error compared with the original",
+      "The fall-recovery policy reached a high success rate in evaluation",
+      "Improved execution speed when several rovers run at once",
+      "Rovers arrive at the picking position reliably without losing the mineral on approach"
     ],
-    "competency": "Deepened my expertise in ROS 2 and sensor data fusion, and gained confidence in real-time control."
+    "competency": "I built the habit of proving an improvement by re-measuring under identical conditions, and the ability to decide whether to adopt an RL policy by comparing it against a strong baseline."
   },
-  "cobot-pancake-automation": {
-    "title": "Cobot Pancake Process Automation",
-    "summary": "Automated the cooking process from batter to toppings with a Doosan M0609 collaborative robot, with remote control from the web."
+  "microstructure-hardness": {
+    "category": "Competition",
+    "role": "Solo entrant · direction, AI agent orchestration, submission decisions",
+    "title": "Hardness Prediction from Synthetic Microstructure Images (Hackathon)",
+    "summary": "A regression competition that predicts hardness from a single synthetic microstructure image, where I ran experiments against trustworthy validation with little data and a limited number of submissions.",
+    "softSkills": [
+      "Decision making",
+      "Risk management",
+      "Perseverance",
+      "Retrospection"
+    ],
+    "competencies": [
+      "Image regression",
+      "Feature engineering",
+      "Nested cross-validation",
+      "Blending",
+      "Error source analysis"
+    ],
+    "situation": "The competition asked for a hardness value from a single grayscale synthetic microstructure image. Training data was scarce, and in a large share of the images the noise was so heavy that the grain boundaries were not visible. Daily submissions were capped, and the only GPU available was a single laptop.",
+    "task": "The task was to build a model that generalizes, with little data and limited submissions, aiming to beat a target score I had set for myself.",
+    "actions": [
+      "Ran several tracks in parallel: data analysis, hand-crafted features with GBM, pretrained embeddings, CNNs, and ensembles",
+      "Set an experiment protocol so that every model uses the same cross-validation split and the same output format",
+      "Set a rule of splitting each day's submissions between a safe file and a bold one",
+      "Used nested cross-validation as the basis for decisions and analyzed where the remaining error comes from"
+    ],
+    "results": [
+      "Finished in the upper ranks among the participating teams",
+      "Reached the target score on the public leaderboard",
+      "Confirmed through analysis that most of the remaining error comes from the limits of the information in the images"
+    ],
+    "competency": "I learned that designing a validation score you can trust matters more than chasing the leaderboard, and gained the ability to run a portfolio of experiments under limited resources."
   },
-  "cobot2-voice-pick-and-place": {
-    "title": "Voice-Driven Cobot Pick and Place (cobot2)",
-    "summary": "A ROS 2 collaborative robot system that takes orders by voice, recognizes objects, and picks and places them."
+  "wind-road": {
+    "category": "Hansung University team project",
+    "title": "Wind Road: AI-Powered Personalized Travel Itinerary Platform",
+    "summary": "A serverless platform where you enter your travel style, dates, party size, flights, and lodging, and AI builds an itinerary that accounts for real places and travel time, which you can then save, edit, and share.",
+    "softSkills": [
+      "Collaboration",
+      "Continuous improvement",
+      "User-centered design"
+    ],
+    "competencies": [
+      "LLM-based itinerary generation",
+      "Serverless architecture",
+      "Flight and lodging search integration",
+      "Map visualization",
+      "Authentication and user sync",
+      "Saving, managing, and sharing itineraries",
+      "Mobile app integration"
+    ],
+    "situation": "Planning a trip meant finding flights, lodging, and routes separately across several services and fitting them together, and an AI-generated itinerary was useless if the places and travel times did not match reality.",
+    "task": "The goal was a platform, on web and mobile, that builds an itinerary accounting for real places and travel time from the travel style, dates, party size, flights, and lodging, and lets users save, edit, and share it.",
+    "actions": [
+      "Generated personalized itineraries with Gemini, and handled long-running generation requests asynchronously with WebSocket and SQS",
+      "Integrated Amadeus flight search and Booking.com hotel search through Lambda, with support for multiple flights, multiple stays, and date synchronization",
+      "Displayed itineraries and lodging on a map with Mapbox",
+      "Implemented Cognito authentication and user sync, and saving, loading, and sharing itineraries in DynamoDB",
+      "Built the React screens, including home, travel planner, itinerary management, cart, and my page, and modularized the components",
+      "Developed a mobile app on the same backend in a separate repository"
+    ],
+    "results": [
+      "Completed a working service with itinerary generation, flight and lodging integration, map visualization, and per-account saving and sharing",
+      "Published a demo video"
+    ],
+    "competency": "I experienced the whole flow that connects a frontend, Lambda, and external APIs in a serverless architecture, and developed a feel for refactoring components as they grow."
   },
-  "wind-road-ai-travel-platform": {
-    "title": "Wind Road — AI Personalized Travel Planner",
-    "summary": "A serverless platform that generates personalized itineraries with Gemini AI and integrates flight, lodging, and map services."
+  "py-sms": {
+    "category": "Doosan Robotics ROKEY Bootcamp",
+    "role": "Solo developer",
+    "title": "Py-SMS: Student Management System",
+    "summary": "A system that manages students, courses, enrollments, and grades and provides a dashboard and analytics APIs, which I implemented on my own through authentication and deployment.",
+    "softSkills": [
+      "Self-direction",
+      "Design documentation"
+    ],
+    "competencies": [
+      "REST API design",
+      "Custom user model",
+      "JWT authentication",
+      "Grade statistics and analytics APIs",
+      "Deployment"
+    ],
+    "situation": "When student, course, enrollment, and grade data are managed separately, lookups and statistics become tedious.",
+    "task": "The goal was a system that manages students, courses, enrollments, and grades and provides a dashboard and analytics APIs, implemented through authentication and deployment.",
+    "actions": [
+      "Implemented a custom user model and JWT authentication",
+      "Implemented CRUD, search, and sorting APIs for students, courses, enrollments, and grades",
+      "Implemented analytics APIs such as grade distribution and per-student and per-course statistics",
+      "Built the screens with React and TypeScript and set up deployment on Render"
+    ],
+    "results": [
+      "Completed a student management system with authenticated APIs and a dashboard",
+      "Documented the API endpoints and the database models"
+    ],
+    "competency": "I gained experience designing authentication and a domain model with Django REST Framework and connecting them to a frontend."
+  },
+  "voice-nut-pick-and-place": {
+    "category": "Doosan Robotics ROKEY Bootcamp",
+    "title": "Voice-Ordered Nut Pick & Place with a Collaborative Robot",
+    "summary": "A single ROS 2 system that runs from voice conversation to perception and robot control: you order by voice, and a collaborative robot picks nuts by type, sends them out on a conveyor, and announces completion.",
+    "softSkills": [
+      "Root-cause analysis",
+      "Collaboration",
+      "Interface coordination"
+    ],
+    "competencies": [
+      "Oriented box detection and multi-frame fusion",
+      "Hand-eye based 3D coordinate transform",
+      "Motion sequences and workspace guard",
+      "Pushing clusters apart and recount-and-refill",
+      "Voice conversation pipeline (wake word, STT, LLM, TTS)",
+      "Real-time database session and stock deduction",
+      "Conveyor integration"
+    ],
+    "situation": "Nuts are small, look alike, point in every direction, and often touch each other, so axis-aligned boxes could not tell the grasp direction. Coordinates computed from frames captured while the robot was moving were off, and there were silent failures in which a nut dropped in transit still ended as a success. Orders spoken freely also had to be turned into quantities the robot could execute.",
+    "task": "The goal was to implement the whole flow as one ROS 2 system: take an order by voice conversation, pick nuts by type and count, send them out on a conveyor, and announce completion.",
+    "actions": [
+      "Collected images tagged with the TCP pose, trained YOLOv8-OBB, and fused detections across frames to stabilize center, size, and angle",
+      "Computed base-frame coordinates from the median depth inside the oriented box, pinhole back-projection, and the hand-eye matrix, and redesigned perception as request and response so that only frames after the request are used",
+      "Implemented the motion sequence from approach to return, Modbus TCP gripper control, and a workspace check before each motion",
+      "Implemented a task policy that picks the largest area first, pushes touching nuts apart with the gripper closed, and compares counts before and after to refill any shortfall",
+      "Built the voice conversation in the browser, from wake word and recording to transcription, LLM analysis, and speech synthesis, along with a 3D web view, and validated model output against an allowlist",
+      "Implemented a real-time session in which the web and the robot read and write the same Supabase row, and an RPC for stock deduction",
+      "Drove the Arduino stepper conveyor through a topic, and set up launch files, shared configuration, mock and real switching, and a Docker runtime",
+      "Documented how problems such as an executor deadlock, a QoS mismatch, and frames captured in motion were solved"
+    ],
+    "results": [
+      "The detection model reached high accuracy on the test set",
+      "Demonstrated the full flow on the real robot, from voice order to picking, conveyor, and completion display",
+      "Most unit tests, the web type check, and the build pass"
+    ],
+    "competency": "I learned that synchronizing the moment of perception with the robot pose decides accuracy, and gained the ability to analyze ROS 2 executor and QoS problems down to their cause."
+  },
+  "dacon-robot-world-model": {
+    "category": "Competition",
+    "role": "Solo entrant · direction, AI agent orchestration, submission decisions",
+    "title": "DACON Inha AI Challenge: Generating Future Robot Action Video (World Model)",
+    "summary": "A world model competition that generates the future video from the first frame and the robot joint actions, where I fine-tuned a pretrained video generation model on a single laptop GPU and screened submission candidates with my own scorer.",
+    "softSkills": [
+      "Decision making",
+      "Working under resource constraints",
+      "Experiment management"
+    ],
+    "competencies": [
+      "Action-conditioned video generation",
+      "Training on cached latents",
+      "In-house scorer based on an inverse dynamics model",
+      "Holdout design",
+      "Pre-registered experiments"
+    ],
+    "situation": "The competition asked for the future video given the first frame and the robot joint actions, and the evaluation scenes did not appear in the training data. The only GPU available was a single laptop with little memory.",
+    "task": "The task was to fine-tune a pretrained video generation model within limited GPU memory, and to lower the leaderboard score by screening submission candidates with my own scorer.",
+    "actions": [
+      "Ran AI agents split into a lead role and a validation and data role, and made the main decisions and submissions myself",
+      "Built a holdout split by uploader and an in-house scorer based on an inverse dynamics model",
+      "Converted the Cosmos-Predict2.5 action-conditioned model and trained it with a joint action embedder and LoRA",
+      "Wrote down the pass criteria before each submission and submitted only the candidates that cleared them"
+    ],
+    "results": [
+      "Scored better than the baseline that repeats the first frame",
+      "Fell short of the target score I had set, and wrote up the causes and limits"
+    ],
+    "competency": "I learned how to handle a large generative model under GPU constraints, and built the habit of judging experiments against criteria fixed in advance."
+  },
+  "rokey-news": {
+    "category": "Doosan Robotics ROKEY Bootcamp",
+    "role": "Solo developer",
+    "title": "Rokey News: News Summary and Sentiment Analysis Web Service",
+    "summary": "A service that collects news, adds LLM summaries and positive or negative sentiment, and lets you search and filter on the web, which I connected on my own from backend to deployment.",
+    "softSkills": [
+      "Self-direction",
+      "Fast execution"
+    ],
+    "competencies": [
+      "News collection pipeline",
+      "LLM summarization and sentiment analysis",
+      "Database migrations",
+      "CI/CD",
+      "Cloud deployment"
+    ],
+    "situation": "It was hard to read a flood of news one article at a time and grasp the tone of each.",
+    "task": "The goal was to finish, through deployment, a service that collects news, adds summaries and positive or negative analysis, and lets users search, filter, and read on the web.",
+    "actions": [
+      "Implemented a FastAPI backend that collects articles from a news API and summarizes and analyzes sentiment with Gemini",
+      "Managed the PostgreSQL schema and migrations with SQLAlchemy and Alembic",
+      "Built the search and filter screens with React and TypeScript",
+      "Set up CI/CD that runs tests and lint with GitHub Actions, and deployed the backend, static site, and database on Render"
+    ],
+    "results": [
+      "Completed a service that runs from collection to analysis, reading, and deployment within a short time",
+      "Documented the environment variables and the deployment procedure"
+    ],
+    "competency": "I gained full-stack experience connecting backend, frontend, database, CI/CD, and deployment end to end on my own."
+  },
+  "library-management": {
+    "category": "Hansung University course project",
+    "role": "Solo developer",
+    "title": "Library Management System",
+    "summary": "A library management system used separately by patrons and staff, for which I designed a relational data model spanning many entities and built it through to the screens.",
+    "softSkills": [
+      "Requirements analysis",
+      "Attention to detail"
+    ],
+    "competencies": [
+      "Relational database design",
+      "CRUD",
+      "Loans, returns, and overdue handling",
+      "Role-specific screens"
+    ],
+    "situation": "The data behind running a library, such as books, members, loans, content, and suppliers, is tied together across many entities.",
+    "task": "The goal was a library management system used separately by patrons and staff, built from database design through to the screens.",
+    "actions": [
+      "Designed the MySQL schema and implemented the Express API",
+      "Implemented sign-up and login for patrons and staff, and editing of member information",
+      "Implemented book registration and search, loan and return processing, and overdue management",
+      "Built management screens for content and video materials, reviews, departments, and suppliers"
+    ],
+    "results": [
+      "Completed a working system for managing members, books, loans and returns, content, reviews, and suppliers"
+    ],
+    "competency": "I gained experience designing a relational data model that ties many entities together and connecting it through to the screens."
+  },
+  "fairy-pancake-workshop": {
+    "category": "Doosan Robotics ROKEY Bootcamp",
+    "title": "Fairy Pancake Workshop: Pancake Process Automation with a Collaborative Robot",
+    "summary": "A cooking automation system in which one collaborative robot swaps tools on its own from placing the dough to adding toppings, with ordering and stop-and-recover handled from a customer kiosk and an admin dashboard.",
+    "softSkills": [
+      "Problem solving",
+      "Collaboration",
+      "Structuring",
+      "Documentation"
+    ],
+    "competencies": [
+      "Force and compliance control",
+      "Spline, arc, spiral, and periodic motion",
+      "Gripper-based tool changing",
+      "Protective and emergency stop detection and recovery",
+      "Customer kiosk and admin dashboard",
+      "Central coordinate management and per-step standalone tools"
+    ],
+    "situation": "The cooking steps of gripping, pressing, flipping, squeezing, and sprinkling are all different motions, which a single end effector could hardly cover. The dough is soft and takes a different shape every time, so position control alone was not enough. Because the robot works next to people it needed a procedure for resuming after a stop, and customers and staff needed screens for ordering and watching without touching the robot.",
+    "task": "The goal was a system in which one robot changes between several tools to run the whole process from placing the dough to adding toppings, with ordering, progress tracking, and stop recovery available from a customer kiosk and an admin dashboard.",
+    "actions": [
+      "Implemented a tool-changing structure in which the robot picks up, uses, and returns the tongs, press, spatula, sauce bottle, and powder shaker directly through combinations of gripper width presets",
+      "Made the press push with a target force, and made the flip stay in contact with the grill surface at low stiffness and then turn the pancake with a fast swing and a spline sweep",
+      "Dispensed sauce by squeezing the bottle with the gripper along a spiral path, and sprinkled powder by turning the shaker over with a periodic shaking motion",
+      "Merged the per-step standalone scripts, refactored them into helpers, managers, and tasks layers, and managed coordinates in one place",
+      "Built the Firebase backend that links the web and the robot, a customer kiosk with topping selection, progress animation, and voice guidance, and an admin dashboard for ordering, pausing, and releasing stops",
+      "Detected protective and emergency stops by polling the robot state, and implemented staged recovery, gripper state restoration, and motion retry",
+      "Wrote development tools such as standalone step runners, automatic Tool/TCP verification, and a robot monitor GUI"
+    ],
+    "results": [
+      "Demonstrated the whole process on the real robot, from web order to completion",
+      "Pause and resume, and recovery after real contact and emergency stops, work on the real robot",
+      "Documented requirements, architecture, process flow, safety and recovery, testing, and a retrospective",
+      "Recorded the limits, such as the lack of unit tests and CI, the dependence on taught coordinates, and the lack of web authentication"
+    ],
+    "competency": "I gained experience designing force control and safety recovery for a collaborative robot, and learned first-hand that gathering robot calls in one place makes exception handling easier to extend."
+  },
+  "dacon-afda-dashcam": {
+    "category": "Competition",
+    "role": "Solo entrant · direction, AI agent orchestration, submission decisions",
+    "title": "DACON AFDA Challenge: AI for Analyzing Staged Accidents in Dashcam Video",
+    "summary": "A competition in which I built inference code that extracts whether a dashcam video was re-recorded, when the collision and cut-in happened, and how the ego vehicle was driving, and raised the score by changing one thing at a time under a tight submission limit.",
+    "softSkills": [
+      "Decision making",
+      "Experiment management",
+      "Retrospection"
+    ],
+    "competencies": [
+      "Video classification",
+      "Accident time estimation",
+      "Combining rules with trained models",
+      "Offline code submission",
+      "Running AI agents as collaborators"
+    ],
+    "situation": "The task was to extract from dashcam video whether it was re-recorded, the time and direction of the collision and cut-in, and the driving state of the ego vehicle. The submission was code and weights that had to run within a time limit on a server without internet access, and daily submissions were capped.",
+    "task": "The task was to build inference code that solves all three sub-tasks and to raise the overall score within the limited number of submissions.",
+    "actions": [
+      "Ran AI coding agents on several laptops with the work divided between them, and handled direction, submissions, and some of the labeling and recording myself",
+      "Added a separate head for detecting a stopped vehicle to the driving state classifier",
+      "Replaced the trained model for collision time with a rule that finds the moment when on-screen motion changes abruptly",
+      "Rolled back changes that lowered the score, and found and fixed the cause of longer run time through comparison experiments"
+    ],
+    "results": [
+      "Raised the overall score on the public leaderboard from where it started",
+      "Cut the inference run time substantially",
+      "Documented the limitation that my own validation did not represent the real evaluation"
+    ],
+    "competency": "I learned to run experiments by changing one thing at a time and rolling back when submissions are scarce, and to delegate work to AI agents and verify what they produce."
   },
   "blackbox-rag-chatbot": {
-    "title": "BlackBox — Road Traffic Rules RAG Chatbot",
-    "summary": "A RAG chatbot for road traffic rules that answers with evidence retrieved from a knowledge base."
+    "category": "Team project",
+    "title": "BlackBox: RAG Chatbot for Road Traffic Regulations",
+    "summary": "A RAG chatbot that answers questions about road traffic regulations together with the retrieved sources, with Knowledge Base search, a chat screen, and a move to serverless all built in a short time.",
+    "softSkills": [
+      "Collaboration",
+      "Rapid prototyping"
+    ],
+    "competencies": [
+      "RAG",
+      "Showing retrieved sources",
+      "Chat UI",
+      "Moving an API server to serverless"
+    ],
+    "situation": "Road traffic regulations are long and their wording is hard to read, so a general chatbot could answer without grounds or give a wrong answer.",
+    "task": "The goal was to build, within a short time, a chatbot that answers together with sources retrieved from the regulation documents, including the backend and the chat screen.",
+    "actions": [
+      "Set up the regulation documents as a Bedrock Knowledge Base",
+      "Implemented a chat API that takes a question, searches the Knowledge Base, and returns the LLM answer together with the search results",
+      "Built the chat screen with React and Tailwind CSS and connected it to the API",
+      "Moved the FastAPI server to an AWS Lambda function to go serverless"
+    ],
+    "results": [
+      "The chatbot answers questions together with the retrieved sources"
+    ],
+    "competency": "I experienced how to set up RAG with a managed Knowledge Base and how to move an API server to serverless."
   },
-  "py-sms-student-management": {
-    "title": "Py-SMS — Student Management System",
-    "summary": "A student management system with JWT authentication, built with Django REST and React (TypeScript)."
+  "spring-product-management": {
+    "category": "Hansung University course project",
+    "role": "Individual",
+    "title": "Spring Boot Product Management (Web Framework Course Final Assignment)",
+    "summary": "A product management web application with sign-up, login, and role-based access control, implemented with Spring Boot, Spring Security, and JPA.",
+    "softSkills": [
+      "Diligence"
+    ],
+    "competencies": [
+      "Role-based access control",
+      "Sign-up",
+      "Entity and repository design"
+    ],
+    "situation": "The final assignment of a web framework course required a web application with authentication and authorization.",
+    "task": "The task was to implement sign-up, login, product management that depends on permissions, and an admin screen.",
+    "actions": [
+      "Designed the User, Role, and Product entities and their JPA repositories",
+      "Implemented login, role-based access control, and access-denied handling with Spring Security",
+      "Built the product create and edit screens and a user list screen for administrators"
+    ],
+    "results": [
+      "Completed a product management web application in which access is divided by permission"
+    ],
+    "competency": "I learned the basics of handling authentication, authorization, and JPA in the Spring ecosystem."
+  },
+  "alfred-subway-escort": {
+    "category": "Doosan Robotics ROKEY Bootcamp",
+    "title": "ALFRED: Autonomous Escort Robot for Subway Stations",
+    "summary": "A multi-robot escort system that guides passengers to their destination in a subway station, running from kiosk requests to relay escorts between floors, hazard detection, and staff monitoring.",
+    "softSkills": [
+      "Collaboration",
+      "User-centered design",
+      "Contract-first integration"
+    ],
+    "competencies": [
+      "Multi-robot relay escort scenario",
+      "Patrol with escort interrupts",
+      "ArUco-based walking pace following",
+      "Hazard detection and response handlers",
+      "Custom message interfaces and state bridge",
+      "Kiosk UI and voice input",
+      "Monitoring server and video streaming"
+    ],
+    "situation": "Guiding a passenger to a destination inside a subway station means a different robot has to take over on each floor, the robot has to move at the person's walking pace, and visually impaired passengers have to be able to use it. If a robot on patrol finds a fire, an injured person, or a hazardous object, staff have to be told.",
+    "task": "The goal was an escort robot system that runs from kiosk requests to multi-robot relay escorts, hazard detection, and staff monitoring.",
+    "actions": [
+      "Navigation: implemented with Nav2 a patrol waypoint loop, escort interrupts, and a relay scenario in which the next robot takes over at the elevator",
+      "Tracked the user with an ArUco marker and adjusted the speed limit by marker size so that the robot follows the walking pace",
+      "Vision: detected fires, injured people, hazardous objects, and lost items with YOLO, and implemented per-type response handlers and video streaming",
+      "Interfaces and bridge: defined request, state, mission, and event messages, and implemented a bridge that publishes robot state over WebSocket",
+      "Interaction: implemented a kiosk whose screens follow the robot state, voice input, a current-position marker on the map, and a mock robot demo",
+      "Monitoring: implemented a monitor server that collects ROS 2 topics, a REST API, event history storage, and a staff dashboard"
+    ],
+    "results": [
+      "Both a single-floor escort and a relay escort handed over between floors work",
+      "Completed a structure in which detection events reach the staff dashboard as alerts"
+    ],
+    "competency": "I learned to fix the contract between robot state and screens first and then align both sides, and how to design a bridge between ROS 2 and the web."
+  },
+  "vessel-identification": {
+    "category": "Competition",
+    "role": "Solo entrant",
+    "title": "DACON Vessel Identification Challenge",
+    "summary": "A competition that matches port entry records written in inconsistent ways to the same vessel in an official catalog, for which I implemented a pipeline that separates candidate retrieval from ranking in a code-submission format.",
+    "softSkills": [
+      "Analytical thinking",
+      "Validation design"
+    ],
+    "competencies": [
+      "Entity matching",
+      "Candidate retrieval and ranking",
+      "Korean-to-English phonetic key conversion",
+      "Group cross-validation",
+      "Diagnostic submission design"
+    ],
+    "situation": "Each port entry record had to be matched to one vessel in the official catalog, but the names were written as Korean transliterations, abbreviations, or with typos, and the tonnage standards also differed.",
+    "task": "The task was to implement, in a code-submission format, a retrieval and ranking pipeline that matches inconsistently written records to the catalog accurately.",
+    "actions": [
+      "Retrieved candidates for Latin-script names by normalizing them and then using edit distance, shared words, and tonnage",
+      "Matched Korean names by generating phonetic keys shared with the English names under several reading rules",
+      "Scored compatibility features for name, tonnage, vessel type, and flag with LightGBM LambdaRank and selected the top candidate",
+      "Backed out accuracy by record type through diagnostic submissions that keep only certain rows",
+      "Stress-tested with inputs such as empty names, wrong tonnage, and decomposed Unicode"
+    ],
+    "results": [
+      "Completed a submission package in which training and inference share the same code",
+      "Worked out accuracy by record type through the diagnostic submissions"
+    ],
+    "competency": "I learned an entity matching approach that separates retrieval from ranking, and a way of validating that uses the submission itself as a diagnostic tool."
+  },
+  "reaction-ai": {
+    "category": "Hansung University course project",
+    "title": "ReactionAI: AI That Analyzes an Emotion Diary",
+    "summary": "A web service with user accounts where you write about the day's feelings and AI returns an analysis and also generates an image from the entry.",
+    "softSkills": [
+      "Empathy",
+      "User-centered design"
+    ],
+    "competencies": [
+      "Emotion diary analysis",
+      "Image generation",
+      "Access and refresh token authentication",
+      "Account deletion",
+      "Diary history management"
+    ],
+    "situation": "Even after writing down the day's feelings, it is not easy to look back on them and sort them out by yourself.",
+    "task": "The goal was a web service, with user accounts, in which AI analyzes an emotion diary entry and returns the result.",
+    "actions": [
+      "Implemented sign-up, login, token refresh, account deletion, and JWT authentication middleware",
+      "Implemented the APIs and screens for writing an entry and viewing recent entries and history",
+      "Generated the emotion analysis response with an LLM, and implemented image generation from the diary content",
+      "Stored user and diary data in SQLite",
+      "Documented installation, running, and troubleshooting"
+    ],
+    "results": [
+      "Completed a working service that runs from sign-up to writing an entry, AI analysis, and viewing history"
+    ],
+    "competency": "I experienced how to put an LLM API into a service flow and how to implement token-based authentication."
+  },
+  "weather-app": {
+    "category": "Hansung University team project",
+    "title": "Weather Lookup Web App",
+    "summary": "A team project web app that adds AI advice, a map, search history, and a network packet graph to city weather lookup and shows them on one screen.",
+    "softSkills": [
+      "Collaboration"
+    ],
+    "competencies": [
+      "Weather lookup",
+      "Fuzzy city name search",
+      "LLM weather advice",
+      "Map display",
+      "Search history",
+      "Network packet count visualization"
+    ],
+    "situation": "A weather lookup web app was built as a team assignment, and it had to go beyond simple lookup to show advice, a map, and even network traffic on one screen.",
+    "task": "The task was to implement a web app that adds AI advice, a map, search history, and a packet graph to city weather lookup.",
+    "actions": [
+      "Looked up temperature, humidity, wind speed, and precipitation through a weather API",
+      "Suggested similar cities when a city name is mistyped",
+      "Generated advice on activities and clothing suited to the weather with an LLM",
+      "Showed the location on a map from its coordinates, and implemented screen styling and search history",
+      "Measured packets per second with Scapy and displayed them as a graph"
+    ],
+    "results": [
+      "Completed a web app in which weather lookup, AI advice, the map, and the packet graph work on one screen"
+    ],
+    "competency": "I learned how to bring external APIs together with Flask and the basics of network packet capture."
+  },
+  "mars-rover-isaac-sim": {
+    "category": "Doosan Robotics ROKEY Bootcamp",
+    "title": "Mars Exploration Rover Resource Collection in Isaac Sim",
+    "summary": "A simulation team project in which several rovers on procedurally generated Mars terrain autonomously explore, collect minerals, and return to base, and which later became the starting point for SuperDOGE.",
+    "softSkills": [
+      "Collaboration",
+      "Interface coordination",
+      "On-schedule integration"
+    ],
+    "competencies": [
+      "Procedural terrain and rover model build",
+      "Mars physics setup",
+      "Mineral detection and depth back-projection",
+      "DLS-IK arm control",
+      "Coverage exploration and A* path planning",
+      "Mission state machine and rover coordination",
+      "Localization with EKF, terrain-relative navigation, and sun heading",
+      "Real-time Web HUD"
+    ],
+    "situation": "This was a team project in which wheeled rovers on procedurally generated Mars terrain had to detect, approach, and collect minerals and then return, with the environment, perception and manipulation, navigation, integration, and localization tracks developed in parallel.",
+    "task": "The goal was to complete a simulation in which several rovers autonomously carry out a mission running from terrain generation to exploration, mineral collection, and return to base.",
+    "actions": [
+      "Environment: built the procedural terrain, the base camp, and a rover model with an embedded action graph, and set up a Mars gravity test environment",
+      "Perception and manipulation: trained a YOLOv8 mineral detection model, estimated coordinates by depth back-projection, and implemented pick & place with DLS-IK based arm control",
+      "Navigation: implemented area-partitioned coverage exploration, A* obstacle avoidance and replanning, and minimap publishing",
+      "Integration: implemented the mission state machine, coordination between rovers, the battery monitor, message and action interfaces, launch files, and a real-time Web HUD",
+      "Localization: implemented wheel odometry, terrain-relative navigation, sun heading, and an EKF fusion node",
+      "Ran several rovers on one map and integrated explore, approach, collect, load, and return into a single loop"
+    ],
+    "results": [
+      "Completed the presentation demo in which several rovers run from exploration to returning to base",
+      "A Web HUD showing cameras, the coverage map, and status works",
+      "Localization accuracy and the demo-oriented shortcuts remained open and were later improved in SuperDOGE"
+    ],
+    "competency": "I built a pipeline that connects perception and manipulation in simulation, and gained experience agreeing on interfaces between tracks and integrating them."
   },
   "stock-emotional-analysis": {
-    "title": "Investment Insights from News and Social Media",
-    "summary": "Combined sentiment analysis of news and tweets with stock price time series to derive indirect investment insights.",
-    "hardSkills": [
-      "Python",
-      "FinBERT",
-      "VADER",
-      "Time series analysis"
-    ]
+    "category": "Hansung University team project",
+    "title": "News and Social Media Driven Investment Insight System",
+    "summary": "A team project that applies sentiment analysis to news and to tweets by influential figures, links it with stock price time series to classify price direction, and shows investment insight on the web.",
+    "softSkills": [
+      "Collaboration",
+      "Data-driven thinking",
+      "Clear explanation"
+    ],
+    "competencies": [
+      "News and tweet collection",
+      "Financial text sentiment analysis",
+      "Technical indicators and time-series windowing",
+      "Labeling and imbalance handling",
+      "Model comparison experiments",
+      "Company name to ticker conversion",
+      "Real-time investment advice web app"
+    ],
+    "situation": "News and statements by influential figures move stock prices, but it was hard for individual investors to read those signals systematically.",
+    "task": "The goal was a system that links sentiment analysis of news and tweets with stock price time series to classify price direction, and shows indirect investment insight on the web.",
+    "actions": [
+      "Collected financial news, tweets by influential figures, hourly stock prices, and technical indicators",
+      "Applied FinBERT to news and VADER to tweets, and generated up, flat, and down labels from the price movement after each item appeared",
+      "Trained a hybrid model that combines an LSTM path over the price series with an MLP path over the sentiment scores",
+      "Compared it with Random Forest, SVM, XGBoost, and others, and handled class imbalance with SMOTE",
+      "Built a Flask web app that converts a company name to a ticker, collects and analyzes the latest news, and shows a pie chart and rule-based advice",
+      "Documented the process in notebook explanations and a README, and organized the results into a public repository"
+    ],
+    "results": [
+      "The hybrid model was more accurate than the traditional models it was compared with",
+      "Completed a web page that shows news sentiment and investment advice for a company name"
+    ],
+    "competency": "I worked through the preprocessing and labeling needed to combine text sentiment analysis with time-series data, and built the habit of organizing results so that others can read them."
   },
-  "hidden-letters-prediction": {
-    "title": "Hidden Letters — Dacon Image Classification",
-    "summary": "A Dacon competition project that classifies hidden letters with a CNN and cross-validation, with optimized GPU training."
+  "dr-pendant-studio": {
+    "category": "Personal project",
+    "role": "Solo developer",
+    "title": "DR Pendant Studio: Robot Teach Pendant UI Demo",
+    "summary": "A teach pendant UI modeled on the operating flow of industrial robot controllers, covering operation modes, safety interlocks, jogging, and I/O monitoring on one screen.",
+    "softSkills": [
+      "Understanding of the role",
+      "User-centered design"
+    ],
+    "competencies": [
+      "Operation mode switching",
+      "Safety interlocks",
+      "Jog operation",
+      "Digital I/O monitoring",
+      "Custom 2D viewport"
+    ],
+    "situation": "While preparing for a robot engineer role centered on process review and POC work, I needed to implement the operating flow of an industrial robot controller myself.",
+    "task": "The goal was a desktop teach pendant UI in which the operating state and the safety conditions are visible at a glance.",
+    "actions": [
+      "Implemented MANUAL, AUTO, and REMOTE mode switching, Servo ON/OFF, and the emergency stop and reset interlocks",
+      "Implemented BASE, TOOL, and WORLD frame selection, jog step selection, per-axis jogging, and TCP coordinate updates",
+      "Implemented program sequence execution with highlighting of the current command, and an event log",
+      "Wrote a custom 2D viewport that draws the robot arm and the work coordinates"
+    ],
+    "results": [
+      "Completed a teach pendant UI demo that builds without external packages",
+      "Confirmed that controls are restricted according to the servo and emergency stop conditions"
+    ],
+    "competency": "I came to understand the operation modes and safety interlock flow of industrial robots from the UI side."
+  },
+  "ai-text-detection": {
+    "category": "Competition",
+    "role": "Solo entrant",
+    "title": "Generative AI Text Detection Challenge",
+    "summary": "A Korean-language competition that decides whether a paragraph was written by a person or by generative AI, approached with hierarchical document and paragraph modeling, Korean-specific features, and ensembles.",
+    "softSkills": [
+      "Problem framing",
+      "Hypothesis testing"
+    ],
+    "competencies": [
+      "Korean text classification",
+      "Hierarchical document and paragraph modeling",
+      "Korean-specific feature engineering",
+      "Ensembling",
+      "Class imbalance handling"
+    ],
+    "situation": "The training data was labeled only at the level of whole documents while evaluation was per paragraph, so the unit of the labels and the unit of evaluation did not match. Most of the data was in Korean.",
+    "task": "The task was to build a model that predicts the probability that a paragraph was written by AI, and to raise the evaluation metric.",
+    "actions": [
+      "Ran the baseline, then made a first submission with a RoBERTa-based classifier",
+      "Applied class weights for the imbalance, and stabilized training with learning rate tuning and gradient clipping",
+      "Added hierarchical document and paragraph modeling and Korean-specific features",
+      "Built an ensemble of transformer and boosting models with a post-processing pipeline"
+    ],
+    "results": [
+      "Secured a reference score with the first submission based on a pretrained language model",
+      "Completed the pipeline design for a second approach that accounts for the difference in label units"
+    ],
+    "competency": "I learned to solve a problem whose label unit and evaluation unit differ by modeling it hierarchically, and gained experience fine-tuning Korean pretrained models."
+  },
+  "robot-sw-practical-python": {
+    "category": "Certification prep · Self-study",
+    "role": "Author (solo)",
+    "title": "Robot Software Developer Practical Exam: Python Examples Explained",
+    "summary": "A study guide that walks through the practical exam examples in the order of concept, equations, hand calculation, and code, organized with figures and flowcharts I drew myself.",
+    "softSkills": [
+      "Self-directed learning",
+      "Clear explanation",
+      "Documentation"
+    ],
+    "competencies": [
+      "Motion profiles",
+      "Coordinate transforms",
+      "Forward and inverse kinematics",
+      "Jacobian",
+      "Quaternions"
+    ],
+    "situation": "I was preparing for the Robot Software Developer practical exam, and the comments in the public examples were mostly symbols, which made them hard to follow for a first-time reader.",
+    "task": "The goal was to rewrite all of the public Python examples in the order of concept, equations, hand calculation, and code explanation, so that they work as self-study material.",
+    "actions": [
+      "Wrote an explanation for each episode covering the concept, equations, hand calculation, code walkthrough, and common mistakes",
+      "Produced concept figures, result plots, and flowcharts from my own calculations",
+      "Wrote a Korean-commented version without changing the original code",
+      "Wrote a mapping table that links practice problems to the explanations by exam criterion"
+    ],
+    "results": [
+      "Published the explanations, figures, and flowcharts for every episode",
+      "Completed the mapping table for the practice problems"
+    ],
+    "competency": "I worked back through the basic theory of robot software, from motion profiles to kinematics and orientation representation, by hand calculation and code."
+  },
+  "hidden-letters": {
+    "category": "Competition (practice)",
+    "role": "Individual",
+    "title": "Dacon Hidden Letters: Classifying Letters Hidden in Images",
+    "summary": "For a practice problem that classifies letters hidden in small images, I built a model with a CNN and K-fold cross-validation and tuned the training pipeline for a high-end GPU.",
+    "softSkills": [
+      "Self-directed learning",
+      "Performance optimization"
+    ],
+    "competencies": [
+      "Image classification",
+      "Stratified K-fold",
+      "Mixed precision",
+      "XLA",
+      "tf.data pipeline"
+    ],
+    "situation": "In a Dacon problem that classifies letters hidden in small images, the original notebook used small batches and a slow data pipeline, so training took a long time.",
+    "task": "The goal was to build a classifier with a CNN and K-fold cross-validation, and to optimize training speed for a high-end GPU.",
+    "actions": [
+      "Designed a CNN made of Conv2D, BatchNorm, and Dropout layers",
+      "Applied stratified K-fold cross-validation and shift augmentation",
+      "Wrote an optimized version using mixed precision, XLA compilation, tf.data with prefetch, and a larger batch size"
+    ],
+    "results": [
+      "Completed two notebooks, the original and the GPU-optimized version"
+    ],
+    "competency": "I learned how to find and reduce bottlenecks in a GPU training pipeline."
+  },
+  "turtlebot-guide-kiosk": {
+    "category": "Doosan Robotics ROKEY Bootcamp",
+    "title": "TurtleBot Guide Robot (Early Version of ALFRED)",
+    "summary": "An early prototype of a guide robot built on several TurtleBots, pairing a skeleton for robot state management and mission coordination with a kiosk that also works by voice, later continued as ALFRED.",
+    "softSkills": [
+      "User-centered design",
+      "Rapid prototyping"
+    ],
+    "competencies": [
+      "Per-robot state manager and mission coordinator",
+      "Mock robot",
+      "Voice conversation kiosk",
+      "Multilingual UI",
+      "Accessibility (mode for visually impaired users)",
+      "Package and branch collaboration rules"
+    ],
+    "situation": "At the start of building a guide robot with several TurtleBots, the project needed both a structure for coordinating the robots' states and missions and a way for passengers to enter a destination.",
+    "task": "The task was to build the skeleton for robot state management and mission coordination, and to attach a kiosk UI that can also be used by voice.",
+    "actions": [
+      "Implemented a per-robot state manager, a mission coordinator, and a mock robot for testing without hardware",
+      "Set the collaboration rules, including per-part folders, personal branches with pull requests, and the ROS 2 package layout",
+      "Added the kiosk web UI package and set up voice conversation with STT and an LLM, a multilingual UI, and per-floor builds",
+      "Implemented a hands-free mode for visually impaired users with a wake word and TTS"
+    ],
+    "results": [
+      "Merged the state management package and the kiosk UI into the team repository",
+      "This structure and UI carried over into the main ALFRED project"
+    ],
+    "competency": "I gained experience designing a voice interface with accessibility in mind and prototyping within a short time."
+  },
+  "dl-computer-vision": {
+    "category": "Self-study",
+    "role": "Individual",
+    "title": "Deep Learning for Computer Vision: Study Notes",
+    "summary": "Study notes from hands-on practice with the main object detection and instance segmentation model families, covering both inference and training on custom data.",
+    "softSkills": [
+      "Self-directed learning"
+    ],
+    "competencies": [
+      "Object detection",
+      "Instance segmentation",
+      "Faster R-CNN",
+      "SSD",
+      "YOLO",
+      "EfficientDet",
+      "Mask R-CNN"
+    ],
+    "situation": "To take on vision-based projects I needed to understand the families of object detection models.",
+    "task": "The goal was to practice the main object detection and segmentation models for both inference and training.",
+    "actions": [
+      "Practiced Selective Search, IoU, and the structure of the Pascal VOC dataset",
+      "Practiced inference and training on custom data with Faster R-CNN, SSD, YOLO, and EfficientDet",
+      "Practiced instance segmentation training with Mask R-CNN"
+    ],
+    "results": [
+      "Organized inference and training notebooks by model family"
+    ],
+    "competency": "I came to understand the families of object detection models and how they are trained, and later used this for YOLO training in robot projects."
+  },
+  "turtlebot4-mini-project": {
+    "category": "Doosan Robotics ROKEY Bootcamp",
+    "title": "TurtleBot4 Mini Project",
+    "summary": "A team mini project implementing a mission in which a TurtleBot4 is dispatched when a CCTV camera spots a vehicle, drives to a watch point, and confirms the vehicle with its own camera.",
+    "softSkills": [
+      "Collaboration",
+      "Following team conventions"
+    ],
+    "competencies": [
+      "Vehicle detection from a top-view CCTV",
+      "Undocking and driving to a watch point",
+      "On-robot detection and depth-based distance measurement",
+      "Collecting training images",
+      "Discovery Server setup",
+      "Mission launch configuration"
+    ],
+    "situation": "In this mini project a TurtleBot4 is dispatched when a CCTV camera spots a vehicle, drives to a watch point, and confirms the vehicle with its own camera, and the whole team had to work on the same network and workspace.",
+    "task": "The task was to implement on a TurtleBot4 a mission that runs from CCTV detection to robot dispatch, vehicle detection, and distance measurement.",
+    "actions": [
+      "Collected training data with a capture package for webcam and OAK-D images, and trained YOLO models for the top view and for the robot's view",
+      "Implemented a node that undocks and drives to the watch point with Nav2 when a vehicle is detected in the USB CCTV feed",
+      "Implemented a node that detects the vehicle and measures its distance using RGB and depth from the robot's OAK-D",
+      "Unified the team environment with Discovery Server and shell settings, a dependency install script, and branch and pull request rules"
+    ],
+    "results": [
+      "Completed a mission package that runs from CCTV detection to dispatch and on-robot detection",
+      "Parameterizing the hard-coded camera and coordinate constants and refining distance accuracy remained open"
+    ],
+    "competency": "I came to understand the TurtleBot4 network environment and how a shared team workspace is run."
+  },
+  "deep-learning-basic": {
+    "category": "Self-study",
+    "role": "Individual",
+    "title": "Deep Learning Basics: Study Notes",
+    "summary": "Study notes from following course material hands-on, from PyTorch tensors and automatic differentiation to CNNs, LSTMs, transfer learning, and ensembles.",
+    "softSkills": [
+      "Self-directed learning"
+    ],
+    "competencies": [
+      "DNN",
+      "CNN",
+      "LSTM",
+      "Transfer learning",
+      "EfficientNet and ViT ensemble"
+    ],
+    "situation": "I had little hands-on experience with a deep learning framework.",
+    "task": "The goal was to work through course material hands-on, from PyTorch basics to transfer learning.",
+    "actions": [
+      "Practiced tensors, automatic differentiation, gradient descent, and implementing a DNN",
+      "Practiced regression, binary classification, and multi-class classification examples",
+      "Practiced CNNs and LSTMs on image, power, and stock price data",
+      "Practiced transfer learning and ensembling with ResNet, EfficientNet, and ViT"
+    ],
+    "results": [
+      "Organized the practice notebooks from the basics through transfer learning"
+    ],
+    "competency": "I learned the flow of defining and training a model in PyTorch and the basics of transfer learning."
+  },
+  "ml-basic": {
+    "category": "Self-study",
+    "role": "Individual",
+    "title": "Machine Learning Basics: Study Notes",
+    "summary": "Study notes from running a textbook's examples chapter by chapter, from data handling to classification metrics, ensembles, and hyperparameter tuning.",
+    "softSkills": [
+      "Self-directed learning",
+      "Consistency"
+    ],
+    "competencies": [
+      "Classification metrics",
+      "Ensembles",
+      "Hyperparameter tuning",
+      "Stacking"
+    ],
+    "situation": "Before taking on AI projects, I needed to build a systematic foundation in machine learning.",
+    "task": "The goal was to learn machine learning broadly by running the textbook examples myself, chapter by chapter.",
+    "actions": [
+      "Practiced data handling with NumPy and pandas",
+      "Practiced classification with scikit-learn, such as survival prediction and diabetes prediction",
+      "Practiced decision trees, random forests, GBM, XGBoost, LightGBM, Bayesian optimization, and stacking ensembles",
+      "Practiced customer satisfaction prediction and credit card fraud detection"
+    ],
+    "results": [
+      "Organized practice notebooks covering the whole textbook"
+    ],
+    "competency": "I built a foundation in evaluating classification models, ensembling, and tuning."
   }
 }
