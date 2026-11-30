@@ -381,7 +381,7 @@
   "alfred-subway-escort": {
     "category": "Doosan Robotics ROKEY Bootcamp",
     "title": "ALFRED: Autonomous Escort Robot for Subway Stations",
-    "summary": "A multi-robot escort system that guides passengers to their destination in a subway station, running from kiosk requests to relay escorts between floors, hazard detection, and staff monitoring.",
+    "summary": "A multi-robot escort system that guides passengers to their destination in a subway station, running from voice kiosk requests to relay escorts between floors, hazard detection and emergency response, and staff monitoring both on site and remotely.",
     "softSkills": [
       "Collaboration",
       "User-centered design",
@@ -389,28 +389,33 @@
     ],
     "competencies": [
       "Multi-robot relay escort scenario",
-      "Patrol with escort interrupts",
+      "Patrol with escort interrupts and charging dock handling",
       "ArUco-based walking pace following",
-      "Hazard detection and response handlers",
+      "Depth-camera hazard detection with map coordinate estimation",
+      "Per-type emergency response handlers",
       "Custom message interfaces and state bridge",
-      "Kiosk UI and voice input",
-      "Monitoring server and video streaming"
+      "Robot-state-driven kiosk UI",
+      "Voice conversation, mode for visually impaired users, multilingual UI",
+      "Monitoring server and 3D monitoring view",
+      "Cloud-based remote monitoring and video streaming"
     ],
-    "situation": "Guiding a passenger to a destination inside a subway station means a different robot has to take over on each floor, the robot has to move at the person's walking pace, and visually impaired passengers have to be able to use it. If a robot on patrol finds a fire, an injured person, or a hazardous object, staff have to be told.",
-    "task": "The goal was an escort robot system that runs from kiosk requests to multi-robot relay escorts, hazard detection, and staff monitoring.",
+    "situation": "Guiding a passenger to a destination inside a subway station means a different robot has to take over on each floor, the robot has to move at the person's walking pace, and visually impaired passengers have to be able to use it. If a robot on patrol finds a fire, an injured person, or a hazardous object, it has to respond first and tell staff, and staff have to be able to see the situation even from outside the site.",
+    "task": "The goal was an escort robot system that runs from kiosk requests to multi-robot relay escorts, hazard detection and emergency response, and staff monitoring.",
     "actions": [
-      "Navigation: implemented with Nav2 a patrol waypoint loop, escort interrupts, and a relay scenario in which the next robot takes over at the elevator",
-      "Tracked the user with an ArUco marker and adjusted the speed limit by marker size so that the robot follows the walking pace",
-      "Vision: detected fires, injured people, hazardous objects, and lost items with YOLO, and implemented per-type response handlers and video streaming",
-      "Interfaces and bridge: defined request, state, mission, and event messages, and implemented a bridge that publishes robot state over WebSocket",
-      "Interaction: implemented a kiosk whose screens follow the robot state, voice input, a current-position marker on the map, and a mock robot demo",
-      "Monitoring: implemented a monitor server that collects ROS 2 topics, a REST API, event history storage, and a staff dashboard"
+      "Navigation: implemented with Nav2 a patrol waypoint loop, escort interrupts, a relay scenario in which the next robot takes over at the elevator, and docking and undocking for charging",
+      "Tracked the user with an ArUco marker and followed the walking pace by adjusting only the Nav2 speed limit, without intercepting the drive commands",
+      "Vision: synchronized color and depth images, detected fires, injured people, hazardous objects, and lost items with YOLO, and converted detection positions into map coordinates",
+      "Emergency response: implemented per-type handlers, such as moving to the emergency exit on a fire or approaching an injured person and waiting for staff to confirm, along with WebRTC video streaming",
+      "Interfaces and bridge: agreed on request, state, mission, acknowledgment, and event messages in an interface specification first, then implemented a bridge that publishes escort state, robot position, and battery over WebSocket",
+      "Interaction: implemented a kiosk whose screens are driven by the robot state, voice guidance using speech recognition and an LLM, a mode for visually impaired users based on a wake word and speech synthesis, a multilingual UI, a current-position marker on the map, and a mock mode for demos without a robot",
+      "Monitoring: implemented an observation-only monitor server that collects ROS 2 topics, a REST API, event history storage, a login-protected dashboard, and a per-floor 3D monitoring view, and set up access from outside the local network with a cloud database and static hosting"
     ],
     "results": [
       "Both a single-floor escort and a relay escort handed over between floors work",
-      "Completed a structure in which detection events reach the staff dashboard as alerts"
+      "Completed a flow in which detection events reach the kiosk alert screen and the staff dashboard, and patrol resumes once staff mark the event as handled",
+      "Ended up with a structure that runs on-site and remote monitoring side by side, plus documents such as the interface specification and system architecture diagrams"
     ],
-    "competency": "I learned to fix the contract between robot state and screens first and then align both sides, and how to design a bridge between ROS 2 and the web."
+    "competency": "I learned to fix the contract between robot state and screens first and then align both sides, how to design a bridge between ROS 2 and the web, and how to integrate navigation, vision, interaction, and monitoring into a single scenario."
   },
   "vessel-identification": {
     "category": "Competition",
