@@ -6,7 +6,7 @@ import { sectorColors, Tag } from "@/components/tag";
 import { locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { requireLocale } from "@/i18n/server";
-import { formatPeriod, getProject, getProjectSlugs, hasStar } from "@/lib/content";
+import { formatPeriod, getProject, getProjects, getProjectSlugs, hasStar } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
 
 type Props = PageProps<"/[lang]/projects/[slug]">;
@@ -69,6 +69,10 @@ export default async function ProjectPage({ params }: Props) {
   const dict = getDictionary(locale);
   const labels = dict.project;
   const period = formatPeriod(project, labels.ongoing);
+  const all = getProjects(locale);
+  const index = all.findIndex((item) => item.slug === project.slug);
+  const previous = index > 0 ? all[index - 1] : undefined;
+  const next = index < all.length - 1 ? all[index + 1] : undefined;
   const links = [
     { href: project.links.repo, label: labels.links.repo },
     { href: project.links.demo, label: labels.links.demo },
@@ -168,6 +172,29 @@ export default async function ProjectPage({ params }: Props) {
           </Callout>
         </div>
       )}
+
+      <nav className="mt-14 grid grid-cols-1 gap-3 border-t border-line pt-6 sm:grid-cols-2">
+        {previous ? (
+          <Link
+            href={`/${locale}/projects/${previous.slug}`}
+            className="rounded-lg p-3 shadow-card hover:bg-hover"
+          >
+            <span className="block text-xs text-muted">← {labels.previous}</span>
+            <span className="mt-1 block text-sm font-medium">{previous.title}</span>
+          </Link>
+        ) : (
+          <span className="hidden sm:block" />
+        )}
+        {next && (
+          <Link
+            href={`/${locale}/projects/${next.slug}`}
+            className="rounded-lg p-3 shadow-card hover:bg-hover sm:text-right"
+          >
+            <span className="block text-xs text-muted">{labels.next} →</span>
+            <span className="mt-1 block text-sm font-medium">{next.title}</span>
+          </Link>
+        )}
+      </nav>
     </PageBody>
   );
 }

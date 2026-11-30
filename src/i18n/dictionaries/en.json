@@ -19,7 +19,8 @@
     "featured": "Featured projects",
     "sectors": "Areas",
     "viewAll": "View all projects",
-    "education": "Education"
+    "education": "Education",
+    "viewSector": "View all projects in this area"
   },
   "projects": {
     "title": "Projects",
@@ -38,6 +39,8 @@
   },
   "project": {
     "back": "All projects",
+    "previous": "Previous project",
+    "next": "Next project",
     "ongoing": "Ongoing",
     "pending": "The detailed write-up is being prepared.",
     "properties": {

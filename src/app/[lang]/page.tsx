@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Callout, PageBody, PageHeader, SectionHeading } from "@/components/page";
 import { ProjectCard } from "@/components/project-card";
+import { sectorColors } from "@/components/tag";
 import { getDictionary } from "@/i18n/dictionaries";
 import { requireLocale } from "@/i18n/server";
 import { getActiveSectors, getFeaturedProjects, getProfile } from "@/lib/content";
@@ -38,29 +39,44 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </ul>
       </div>
 
-      <SectionHeading>{dict.home.sectors}</SectionHeading>
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {sectors.map((id) => (
-          <li key={id} className="rounded-lg bg-bg p-4 shadow-card">
-            <p className="font-semibold">{dict.sectors[id].name}</p>
-            <p className="mt-1 text-sm text-muted">{dict.sectors[id].description}</p>
-          </li>
-        ))}
-      </ul>
-
       <SectionHeading>{dict.home.featured}</SectionHeading>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {featured.map((project) => (
-          <li key={project.slug}>
-            <ProjectCard
-              project={project}
-              href={`/${locale}/projects/${project.slug}`}
-              sectorName={dict.sectors[project.sector].name}
-            />
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4">
+      {sectors.map((id) => {
+        const items = featured.filter((project) => project.sector === id);
+        if (items.length === 0) return null;
+        return (
+          <section key={id} className="mt-8 first-of-type:mt-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 className="flex items-center gap-2 text-lg font-semibold">
+                <span
+                  className="h-2.5 w-2.5 rounded-sm"
+                  style={{ backgroundColor: `var(--tag-${sectorColors[id]}-fg)` }}
+                  aria-hidden="true"
+                />
+                {dict.sectors[id].name}
+              </h3>
+              <Link
+                href={`/${locale}/projects?sector=${id}`}
+                className="text-sm text-accent hover:underline"
+              >
+                {dict.home.viewSector} →
+              </Link>
+            </div>
+            <p className="mt-1 mb-3 text-sm text-muted">{dict.sectors[id].description}</p>
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((project) => (
+                <li key={project.slug}>
+                  <ProjectCard
+                    project={project}
+                    href={`/${locale}/projects/${project.slug}`}
+                    sectorName={dict.sectors[project.sector].name}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+      <p className="mt-6">
         <Link href={`/${locale}/projects`} className="text-sm text-accent hover:underline">
           {dict.home.viewAll} →
         </Link>
