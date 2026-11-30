@@ -95,8 +95,12 @@ body {
   color: var(--fg);
   font-family: var(--font-sans);
   line-height: 1.6;
-  word-break: keep-all;
   overflow-wrap: anywhere;
+}
+
+/* 한국어만 단어 단위로 줄을 바꾼다. 중국어와 일본어는 글자 단위가 자연스럽다. */
+:lang(ko) {
+  word-break: keep-all;
 }
 
 :focus-visible {
