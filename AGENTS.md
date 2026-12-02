@@ -4,7 +4,7 @@
 
 - 내용은 `content/` 만 고친다. 화면 문구는 `src/i18n/dictionaries/` 네 파일에 같은 키로 넣는다.
 - 컴포넌트에 사람이 읽는 문구나 색상 값을 직접 쓰지 않는다.
-- 팀 프로젝트에는 개인 역할(`role`)을 적지 않는다.
+- 팀 프로젝트에는 개인 역할(`role`)을 적지 않는다. 예외로 ReactionAI(`reaction-ai`)는 사용자가 정한 대로 "팀 과제, 사실상 단독 개발"을 적는다.
 - 올리기 전에 `npm run lint` 와 `npm run build` 를 통과시킨다.
 
 <!-- BEGIN:nextjs-agent-rules -->

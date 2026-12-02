@@ -450,6 +450,7 @@
   },
   "reaction-ai": {
     "category": "漢城大学 授業プロジェクト",
+    "role": "チーム課題、実質的に単独開発",
     "title": "ReactionAI：感情日記を分析する AI",
     "summary": "その日の気持ちを日記に書くと AI が分析して返し、日記の内容から画像も生成する、会員機能を備えた Web サービスです。",
     "softSkills": [

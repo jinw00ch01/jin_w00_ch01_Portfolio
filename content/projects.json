@@ -745,7 +745,7 @@
     "sector": "ai-llm",
     "icon": "🧸",
     "category": "한성대학교 과목 프로젝트",
-    "role": "",
+    "role": "팀 과제, 사실상 단독 개발",
     "title": "ReactionAI: 감정 일기 분석 AI",
     "summary": "그날의 감정을 일기로 쓰면 AI가 분석해 답해 주고 일기 내용으로 이미지도 만들어 주는, 회원 기능을 갖춘 웹 서비스입니다.",
     "periodStart": "2024-11",
