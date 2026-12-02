@@ -1,11 +1,11 @@
 {
-  "tagline": "A Physical AI engineer who gives robots intelligence",
+  "tagline": "I build robot systems, AI models, LLM services, and web apps.",
   "about": [
-    "I aim to be a Physical AI engineer who brings robotics and AI together.",
-    "I build robot pipelines that run from perception to decision to control, along with the AI services that sit on top of them.",
-    "At the Doosan Robotics ROKEY Bootcamp I worked with Doosan collaborative robots, ROS 2, and AI-driven automation.",
-    "I regularly join AI competitions on video, image, text, and tabular data, where I practice modeling and running experiments.",
-    "I have built LLM services and web apps end to end, from backend to deployment."
+    "In robotics, I work on pipelines that link perception, decision, and control, and on the AI services that run on top of them.",
+    "At the Doosan Robotics ROKEY Bootcamp, I worked with Doosan collaborative robots, ROS 2, and AI-based automation.",
+    "I have built services on LLMs, RAG, and generative AI.",
+    "I have also taken web services from the backend through deployment on my own.",
+    "I regularly enter AI competitions on video, image, text, and tabular data, which is where I learned modeling and experiment management."
   ],
   "education": [
     "Computer Engineering, Hansung University"
@@ -15,7 +15,7 @@
       "title": "Robotics · Simulation"
     },
     "ai": {
-      "title": "AI Models · APIs",
+      "title": "AI models · APIs",
       "items": [
         "YOLO",
         "PPO reinforcement learning",

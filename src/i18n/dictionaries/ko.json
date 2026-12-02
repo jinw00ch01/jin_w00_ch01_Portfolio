@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "jinw00ch01 포트폴리오",
-    "description": "로봇에 지능을 입히는 Physical AI 공학자 jinw00ch01의 프로젝트 포트폴리오"
+    "description": "Physical AI 엔지니어 jinw00ch01의 포트폴리오입니다. 로보틱스, LLM 서비스, 웹, 데이터 · ML 프로젝트를 모았습니다."
   },
   "nav": {
     "pages": "페이지",
@@ -24,7 +24,7 @@
   },
   "projects": {
     "title": "프로젝트",
-    "description": "리포지토리를 근거로 정리한 프로젝트 데이터베이스입니다. 분야로 걸러 보거나 표로 바꿔 볼 수 있습니다.",
+    "description": "GitHub 리포지토리에 있는 프로젝트를 모았습니다. 분야별로 걸러 보거나 표로 바꿔 볼 수 있습니다.",
     "gallery": "갤러리",
     "table": "표",
     "all": "전체",
@@ -68,7 +68,7 @@
   },
   "skills": {
     "title": "기술 스택",
-    "description": "프로젝트에서 실제로 사용한 기술을 영역별로 정리했습니다."
+    "description": "프로젝트에서 쓴 기술을 영역별로 묶었습니다."
   },
   "contact": {
     "title": "연락처",
@@ -91,19 +91,19 @@
   "sectors": {
     "physical-ai": {
       "name": "Physical AI · Robotics",
-      "description": "인식에서 판단, 제어로 이어지는 로봇 파이프라인"
+      "description": "협동로봇, 이동 로봇, 시뮬레이션 속 로버를 인식부터 제어까지 다룬 프로젝트"
     },
     "ai-llm": {
       "name": "AI · LLM 서비스",
-      "description": "LLM과 RAG, 생성형 AI를 붙인 서비스"
+      "description": "언어 모델과 생성형 AI로 주요 기능을 만든 서비스"
     },
     "web": {
       "name": "웹 풀스택",
-      "description": "프론트엔드부터 백엔드, 배포까지 다룬 웹 서비스"
+      "description": "관리 시스템을 중심으로 데이터 설계부터 화면, 배포까지 다룬 웹 서비스"
     },
     "data-ml": {
       "name": "데이터 · ML",
-      "description": "데이터 분석과 머신러닝 모델링, 경진대회"
+      "description": "경진대회 출전작, 데이터 분석, 머신러닝 학습 기록"
     }
   }
 }
