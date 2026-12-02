@@ -38,7 +38,7 @@
     "category": "Competition",
     "role": "Solo entrant · direction, AI agent orchestration, submission decisions",
     "title": "Hardness Prediction from Synthetic Microstructure Images (Hackathon)",
-    "summary": "A regression competition that predicts hardness from a single synthetic microstructure image, where I ran experiments against trustworthy validation with little data and a limited number of submissions.",
+    "summary": "In a regression competition on synthetic microstructure images, I compared every model on the same cross-validation split, because both training data and submissions were scarce.",
     "softSkills": [
       "Decision making",
       "Risk management",
@@ -52,20 +52,20 @@
       "Blending",
       "Error source analysis"
     ],
-    "situation": "The competition asked for a hardness value from a single grayscale synthetic microstructure image. Training data was scarce, and in a large share of the images the noise was so heavy that the grain boundaries were not visible. Daily submissions were capped, and the only GPU available was a single laptop.",
-    "task": "The task was to build a model that generalizes, with little data and limited submissions, aiming to beat a target score I had set for myself.",
+    "situation": "Each input was a single grayscale synthetic microstructure image. Training data was scarce, and in many of the images the noise was heavy enough to hide the grain boundaries. Submissions were capped per day, and the only GPU was in a laptop.",
+    "task": "I needed a model that would generalize from little data and beat a target score I had set for myself on the public leaderboard.",
     "actions": [
       "Ran several tracks in parallel: data analysis, hand-crafted features with GBM, pretrained embeddings, CNNs, and ensembles",
-      "Set an experiment protocol so that every model uses the same cross-validation split and the same output format",
-      "Set a rule of splitting each day's submissions between a safe file and a bold one",
-      "Used nested cross-validation as the basis for decisions and analyzed where the remaining error comes from"
+      "Set a protocol so that every model used the same cross-validation split and the same output format",
+      "Split each day's submissions between a safe candidate and a riskier one",
+      "Based decisions on nested cross-validation scores and traced where the remaining error came from"
     ],
     "results": [
-      "Finished in the upper ranks among the participating teams",
+      "Finished in the upper ranks of the participating teams",
       "Reached the target score on the public leaderboard",
-      "Confirmed through analysis that most of the remaining error comes from the limits of the information in the images"
+      "Showed through analysis that most of the remaining error comes from the limits of what the images contain"
     ],
-    "competency": "I learned that designing a validation score you can trust matters more than chasing the leaderboard, and gained the ability to run a portfolio of experiments under limited resources."
+    "competency": "I learned to build a validation score I can trust before chasing the leaderboard, and how to run several lines of experiments on a limited GPU and submission budget."
   },
   "wind-road": {
     "category": "Hansung University team project",
@@ -172,7 +172,7 @@
     "category": "Competition",
     "role": "Solo entrant · direction, AI agent orchestration, submission decisions",
     "title": "DACON Inha AI Challenge: Generating Future Robot Action Video (World Model)",
-    "summary": "A world model competition that generates the future video from the first frame and the robot joint actions, where I fine-tuned a pretrained video generation model on a single laptop GPU and screened submission candidates with my own scorer.",
+    "summary": "In a world model competition that generates future video from the first frame and the robot's joint actions, I fine-tuned a pretrained video generation model on a single laptop GPU and picked submissions with a scorer I built myself.",
     "softSkills": [
       "Decision making",
       "Working under resource constraints",
@@ -185,19 +185,19 @@
       "Holdout design",
       "Pre-registered experiments"
     ],
-    "situation": "The competition asked for the future video given the first frame and the robot joint actions, and the evaluation scenes did not appear in the training data. The only GPU available was a single laptop with little memory.",
-    "task": "The task was to fine-tune a pretrained video generation model within limited GPU memory, and to lower the leaderboard score by screening submission candidates with my own scorer.",
+    "situation": "The evaluation scenes did not appear in the training data, so the model had to produce video that follows the given actions in scenes it had never seen. The only GPU available was a laptop with little memory.",
+    "task": "I had to fine-tune a pretrained video generation model within that memory limit and use my own scorer to filter candidates, with the aim of lowering the leaderboard score, where lower is better.",
     "actions": [
-      "Ran AI agents split into a lead role and a validation and data role, and made the main decisions and submissions myself",
+      "Split the AI agents into a lead role and a validation and data role, and kept the main decisions and submissions for myself",
       "Built a holdout split by uploader and an in-house scorer based on an inverse dynamics model",
       "Converted the Cosmos-Predict2.5 action-conditioned model and trained it with a joint action embedder and LoRA",
-      "Wrote down the pass criteria before each submission and submitted only the candidates that cleared them"
+      "Wrote down pass criteria before each submission and submitted only the candidates that met them"
     ],
     "results": [
       "Scored better than the baseline that repeats the first frame",
       "Fell short of the target score I had set, and wrote up the causes and limits"
     ],
-    "competency": "I learned how to handle a large generative model under GPU constraints, and built the habit of judging experiments against criteria fixed in advance."
+    "competency": "I learned how to work with a large generative model on a GPU with little memory, and got into the habit of judging experiments against criteria fixed in advance."
   },
   "rokey-news": {
     "category": "Doosan Robotics ROKEY Bootcamp",
@@ -298,7 +298,7 @@
     "category": "Competition",
     "role": "Solo entrant · direction, AI agent orchestration, submission decisions",
     "title": "DACON AFDA Challenge: AI for Analyzing Staged Accidents in Dashcam Video",
-    "summary": "A competition in which I built inference code that extracts whether a dashcam video was re-recorded, when the collision and cut-in happened, and how the ego vehicle was driving, and raised the score by changing one thing at a time under a tight submission limit.",
+    "summary": "I built inference code that tells whether a dashcam video was re-recorded, when the collision and cut-in happen, and how the ego vehicle is moving, then raised the score one change at a time under a tight submission limit.",
     "softSkills": [
       "Decision making",
       "Experiment management",
@@ -311,20 +311,20 @@
       "Offline code submission",
       "Running AI agents as collaborators"
     ],
-    "situation": "The task was to extract from dashcam video whether it was re-recorded, the time and direction of the collision and cut-in, and the driving state of the ego vehicle. The submission was code and weights that had to run within a time limit on a server without internet access, and daily submissions were capped.",
-    "task": "The task was to build inference code that solves all three sub-tasks and to raise the overall score within the limited number of submissions.",
+    "situation": "Collisions and cut-ins had to be located in both time and direction. The submission was code and weights that had to finish within a time limit on a server with no internet access, and daily submissions were capped.",
+    "task": "I had to solve all three sub-tasks in one inference program and raise the overall score using only a limited number of submissions.",
     "actions": [
-      "Ran AI coding agents on several laptops with the work divided between them, and handled direction, submissions, and some of the labeling and recording myself",
-      "Added a separate head for detecting a stopped vehicle to the driving state classifier",
-      "Replaced the trained model for collision time with a rule that finds the moment when on-screen motion changes abruptly",
-      "Rolled back changes that lowered the score, and found and fixed the cause of longer run time through comparison experiments"
+      "Divided the work among AI coding agents running on several laptops, and handled direction, submissions, and some of the labeling and recording myself",
+      "Added a separate head to the driving state classifier for detecting a stopped vehicle",
+      "Replaced the trained collision time model with a rule that finds the moment on-screen motion changes abruptly",
+      "Rolled back changes that lowered the score, and ran comparison experiments to find and fix what made the run time grow"
     ],
     "results": [
-      "Raised the overall score on the public leaderboard from where it started",
+      "Raised the overall public leaderboard score from where it started",
       "Cut the inference run time substantially",
-      "Documented the limitation that my own validation did not represent the real evaluation"
+      "Documented that my own validation did not represent the real evaluation"
     ],
-    "competency": "I learned to run experiments by changing one thing at a time and rolling back when submissions are scarce, and to delegate work to AI agents and verify what they produce."
+    "competency": "With few submissions to spend, I learned to change one thing at a time and roll back when the score dropped. I also learned to hand work to AI agents and check what they produced."
   },
   "blackbox-rag-chatbot": {
     "category": "Team project",
@@ -421,7 +421,7 @@
     "category": "Competition",
     "role": "Solo entrant",
     "title": "DACON Vessel Identification Challenge",
-    "summary": "A competition that matches port entry records written in inconsistent ways to the same vessel in an official catalog, for which I implemented a pipeline that separates candidate retrieval from ranking in a code-submission format.",
+    "summary": "In a competition to match inconsistently written port entry records to the right vessel in an official catalog, I built a pipeline that separates candidate retrieval from ranking and submitted it as code.",
     "softSkills": [
       "Analytical thinking",
       "Validation design"
@@ -433,20 +433,20 @@
       "Group cross-validation",
       "Diagnostic submission design"
     ],
-    "situation": "Each port entry record had to be matched to one vessel in the official catalog, but the names were written as Korean transliterations, abbreviations, or with typos, and the tonnage standards also differed.",
-    "task": "The task was to implement, in a code-submission format, a retrieval and ranking pipeline that matches inconsistently written records to the catalog accurately.",
+    "situation": "Vessel names in the port entry records mixed Korean transliterations, abbreviations, and typos, and tonnage was recorded under different standards.",
+    "task": "I needed a retrieval and ranking pipeline that picks the one correct catalog vessel for each record, packaged for code submission.",
     "actions": [
-      "Retrieved candidates for Latin-script names by normalizing them and then using edit distance, shared words, and tonnage",
+      "Normalized Latin-script names, then retrieved candidates by edit distance, shared words, and tonnage",
       "Matched Korean names by generating phonetic keys shared with the English names under several reading rules",
-      "Scored compatibility features for name, tonnage, vessel type, and flag with LightGBM LambdaRank and selected the top candidate",
-      "Backed out accuracy by record type through diagnostic submissions that keep only certain rows",
+      "Scored compatibility features for name, tonnage, vessel type, and flag with LightGBM LambdaRank and picked the top candidate",
+      "Worked back to accuracy by record type with diagnostic submissions that kept only certain rows",
       "Stress-tested with inputs such as empty names, wrong tonnage, and decomposed Unicode"
     ],
     "results": [
       "Completed a submission package in which training and inference share the same code",
       "Worked out accuracy by record type through the diagnostic submissions"
     ],
-    "competency": "I learned an entity matching approach that separates retrieval from ranking, and a way of validating that uses the submission itself as a diagnostic tool."
+    "competency": "I learned to design entity matching as separate retrieval and ranking steps, and to use the submission itself as a diagnostic tool for validation."
   },
   "reaction-ai": {
     "category": "Hansung University course project",
@@ -545,7 +545,7 @@
   "stock-emotional-analysis": {
     "category": "Hansung University team project",
     "title": "News and Social Media Driven Investment Insight System",
-    "summary": "A team project that applies sentiment analysis to news and to tweets by influential figures, links it with stock price time series to classify price direction, and shows investment insight on the web.",
+    "summary": "A team project that runs sentiment analysis on news and on tweets by influential figures, combines the scores with stock price series to classify price direction, and presents the result on the web as investment insight.",
     "softSkills": [
       "Collaboration",
       "Data-driven thinking",
@@ -560,21 +560,21 @@
       "Company name to ticker conversion",
       "Real-time investment advice web app"
     ],
-    "situation": "News and statements by influential figures move stock prices, but it was hard for individual investors to read those signals systematically.",
-    "task": "The goal was a system that links sentiment analysis of news and tweets with stock price time series to classify price direction, and shows indirect investment insight on the web.",
+    "situation": "News and statements by influential figures move stock prices, but individual investors had a hard time reading those signals systematically.",
+    "task": "The goal was to use sentiment scores together with price series to classify whether a stock would go up, stay flat, or go down, and to let individual investors check the result on the web.",
     "actions": [
       "Collected financial news, tweets by influential figures, hourly stock prices, and technical indicators",
-      "Applied FinBERT to news and VADER to tweets, and generated up, flat, and down labels from the price movement after each item appeared",
-      "Trained a hybrid model that combines an LSTM path over the price series with an MLP path over the sentiment scores",
+      "Scored news with FinBERT and tweets with VADER, and labeled each item up, flat, or down from the price movement that followed it",
+      "Trained a hybrid model that joins an LSTM path over the price series with an MLP path over the sentiment scores",
       "Compared it with Random Forest, SVM, XGBoost, and others, and handled class imbalance with SMOTE",
-      "Built a Flask web app that converts a company name to a ticker, collects and analyzes the latest news, and shows a pie chart and rule-based advice",
+      "Built a Flask web app that converts a company name to a ticker, collects and analyzes the latest news, and shows a pie chart with rule-based advice",
       "Documented the process in notebook explanations and a README, and organized the results into a public repository"
     ],
     "results": [
       "The hybrid model was more accurate than the traditional models it was compared with",
-      "Completed a web page that shows news sentiment and investment advice for a company name"
+      "Completed a web page that shows news sentiment and investment advice when you enter a company name"
     ],
-    "competency": "I worked through the preprocessing and labeling needed to combine text sentiment analysis with time-series data, and built the habit of organizing results so that others can read them."
+    "competency": "I worked through the preprocessing and labeling it takes to combine text sentiment with time-series data, and got into the habit of organizing results so that others can read them."
   },
   "dr-pendant-studio": {
     "category": "Personal project",
@@ -610,7 +610,7 @@
     "category": "Competition",
     "role": "Solo entrant",
     "title": "Generative AI Text Detection Challenge",
-    "summary": "A Korean-language competition that decides whether a paragraph was written by a person or by generative AI, approached with hierarchical document and paragraph modeling, Korean-specific features, and ensembles.",
+    "summary": "In a Korean-language competition to tell whether a paragraph was written by a person or by generative AI, I made a first submission with a RoBERTa classifier, then designed a second approach that combines hierarchical document and paragraph modeling, Korean-specific features, and an ensemble.",
     "softSkills": [
       "Problem framing",
       "Hypothesis testing"
@@ -622,11 +622,11 @@
       "Ensembling",
       "Class imbalance handling"
     ],
-    "situation": "The training data was labeled only at the level of whole documents while evaluation was per paragraph, so the unit of the labels and the unit of evaluation did not match. Most of the data was in Korean.",
-    "task": "The task was to build a model that predicts the probability that a paragraph was written by AI, and to raise the evaluation metric.",
+    "situation": "The training data carried labels only for whole documents, but evaluation was per paragraph. Most of the data was in Korean.",
+    "task": "I had to build a model that predicts how likely each paragraph is to be AI-written, and push the evaluation metric up.",
     "actions": [
       "Ran the baseline, then made a first submission with a RoBERTa-based classifier",
-      "Applied class weights for the imbalance, and stabilized training with learning rate tuning and gradient clipping",
+      "Weighted the classes to handle the imbalance, and stabilized training with learning rate tuning and gradient clipping",
       "Added hierarchical document and paragraph modeling and Korean-specific features",
       "Built an ensemble of transformer and boosting models with a post-processing pipeline"
     ],
@@ -634,7 +634,7 @@
       "Secured a reference score with the first submission based on a pretrained language model",
       "Completed the pipeline design for a second approach that accounts for the difference in label units"
     ],
-    "competency": "I learned to solve a problem whose label unit and evaluation unit differ by modeling it hierarchically, and gained experience fine-tuning Korean pretrained models."
+    "competency": "I learned to break a problem into a hierarchy when the labeled unit differs from the evaluated unit, and got hands-on experience fine-tuning Korean pretrained models."
   },
   "robot-sw-practical-python": {
     "category": "Certification prep · Self-study",
@@ -671,7 +671,7 @@
     "category": "Competition (practice)",
     "role": "Individual",
     "title": "Dacon Hidden Letters: Classifying Letters Hidden in Images",
-    "summary": "For a practice problem that classifies letters hidden in small images, I built a model with a CNN and K-fold cross-validation and tuned the training pipeline for a high-end GPU.",
+    "summary": "For a Dacon practice problem that classifies letters hidden in small images, I built a CNN with K-fold cross-validation and tuned the training pipeline for a high-end GPU.",
     "softSkills": [
       "Self-directed learning",
       "Performance optimization"
@@ -683,15 +683,15 @@
       "XLA",
       "tf.data pipeline"
     ],
-    "situation": "In a Dacon problem that classifies letters hidden in small images, the original notebook used small batches and a slow data pipeline, so training took a long time.",
-    "task": "The goal was to build a classifier with a CNN and K-fold cross-validation, and to optimize training speed for a high-end GPU.",
+    "situation": "The original notebook used small batches and a slow data pipeline, so training took a long time.",
+    "task": "The goal was a working classifier and a training pipeline fast enough to make full use of a high-end GPU.",
     "actions": [
       "Designed a CNN made of Conv2D, BatchNorm, and Dropout layers",
       "Applied stratified K-fold cross-validation and shift augmentation",
       "Wrote an optimized version using mixed precision, XLA compilation, tf.data with prefetch, and a larger batch size"
     ],
     "results": [
-      "Completed two notebooks, the original and the GPU-optimized version"
+      "Completed two notebooks: the original and a GPU-optimized version"
     ],
     "competency": "I learned how to find and reduce bottlenecks in a GPU training pipeline."
   },
@@ -729,7 +729,7 @@
     "category": "Self-study",
     "role": "Individual",
     "title": "Deep Learning for Computer Vision: Study Notes",
-    "summary": "Study notes from hands-on practice with the main object detection and instance segmentation model families, covering both inference and training on custom data.",
+    "summary": "Hands-on notes on the main object detection and instance segmentation model families, running each for inference and training them on custom data.",
     "softSkills": [
       "Self-directed learning"
     ],
@@ -742,17 +742,17 @@
       "EfficientDet",
       "Mask R-CNN"
     ],
-    "situation": "To take on vision-based projects I needed to understand the families of object detection models.",
-    "task": "The goal was to practice the main object detection and segmentation models for both inference and training.",
+    "situation": "Vision-based projects required an understanding of how the object detection model families differ.",
+    "task": "The goal was to run the main detection and segmentation models myself, both for inference and for training.",
     "actions": [
-      "Practiced Selective Search, IoU, and the structure of the Pascal VOC dataset",
-      "Practiced inference and training on custom data with Faster R-CNN, SSD, YOLO, and EfficientDet",
-      "Practiced instance segmentation training with Mask R-CNN"
+      "Worked through Selective Search, IoU, and the structure of the Pascal VOC dataset",
+      "Ran inference with Faster R-CNN, SSD, YOLO, and EfficientDet, and trained them on custom data",
+      "Trained an instance segmentation model with Mask R-CNN"
     ],
     "results": [
       "Organized inference and training notebooks by model family"
     ],
-    "competency": "I came to understand the families of object detection models and how they are trained, and later used this for YOLO training in robot projects."
+    "competency": "I came to understand the object detection model families and how each is trained, and later drew on this when training YOLO for robot projects."
   },
   "turtlebot4-mini-project": {
     "category": "Doosan Robotics ROKEY Bootcamp",
@@ -788,7 +788,7 @@
     "category": "Self-study",
     "role": "Individual",
     "title": "Deep Learning Basics: Study Notes",
-    "summary": "Study notes from following course material hands-on, from PyTorch tensors and automatic differentiation to CNNs, LSTMs, transfer learning, and ensembles.",
+    "summary": "Notes from working through course material in PyTorch, from tensors and automatic differentiation to CNNs, LSTMs, transfer learning, and ensembles.",
     "softSkills": [
       "Self-directed learning"
     ],
@@ -800,23 +800,23 @@
       "EfficientNet and ViT ensemble"
     ],
     "situation": "I had little hands-on experience with a deep learning framework.",
-    "task": "The goal was to work through course material hands-on, from PyTorch basics to transfer learning.",
+    "task": "The goal was to get comfortable with PyTorch, from the basics through transfer learning.",
     "actions": [
-      "Practiced tensors, automatic differentiation, gradient descent, and implementing a DNN",
-      "Practiced regression, binary classification, and multi-class classification examples",
-      "Practiced CNNs and LSTMs on image, power, and stock price data",
+      "Worked with tensors, automatic differentiation, and gradient descent, and implemented a DNN",
+      "Solved regression, binary classification, and multi-class classification examples",
+      "Applied CNNs and LSTMs to image, power, and stock price data",
       "Practiced transfer learning and ensembling with ResNet, EfficientNet, and ViT"
     ],
     "results": [
       "Organized the practice notebooks from the basics through transfer learning"
     ],
-    "competency": "I learned the flow of defining and training a model in PyTorch and the basics of transfer learning."
+    "competency": "I learned how to define and train a model in PyTorch, and the basics of transfer learning."
   },
   "ml-basic": {
     "category": "Self-study",
     "role": "Individual",
     "title": "Machine Learning Basics: Study Notes",
-    "summary": "Study notes from running a textbook's examples chapter by chapter, from data handling to classification metrics, ensembles, and hyperparameter tuning.",
+    "summary": "Notes from running a machine learning textbook's examples chapter by chapter, covering data handling, classification metrics, ensembles, and hyperparameter tuning.",
     "softSkills": [
       "Self-directed learning",
       "Consistency"
@@ -827,13 +827,13 @@
       "Hyperparameter tuning",
       "Stacking"
     ],
-    "situation": "Before taking on AI projects, I needed to build a systematic foundation in machine learning.",
-    "task": "The goal was to learn machine learning broadly by running the textbook examples myself, chapter by chapter.",
+    "situation": "Before taking on AI projects, I needed a systematic foundation in machine learning.",
+    "task": "The goal was to cover machine learning broadly by running the textbook examples myself, in order.",
     "actions": [
       "Practiced data handling with NumPy and pandas",
-      "Practiced classification with scikit-learn, such as survival prediction and diabetes prediction",
+      "Solved classification problems with scikit-learn, such as survival prediction and diabetes prediction",
       "Practiced decision trees, random forests, GBM, XGBoost, LightGBM, Bayesian optimization, and stacking ensembles",
-      "Practiced customer satisfaction prediction and credit card fraud detection"
+      "Worked through the customer satisfaction prediction and credit card fraud detection examples"
     ],
     "results": [
       "Organized practice notebooks covering the whole textbook"
