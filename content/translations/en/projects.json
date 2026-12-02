@@ -450,6 +450,7 @@
   },
   "reaction-ai": {
     "category": "Hansung University course project",
+    "role": "Team assignment, effectively built solo",
     "title": "ReactionAI: AI That Analyzes an Emotion Diary",
     "summary": "A web service with user accounts where AI analyzes the feelings in your diary entry and also generates an image from it.",
     "softSkills": [

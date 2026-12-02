@@ -450,6 +450,7 @@
   },
   "reaction-ai": {
     "category": "汉城大学 课程项目",
+    "role": "团队作业，实际上由我独立开发",
     "title": "ReactionAI：情绪日记分析 AI",
     "summary": "把当天的情绪写成日记后，AI 会进行分析并回复，还能根据日记内容生成图像，是一个带会员功能的 Web 服务。",
     "softSkills": [
