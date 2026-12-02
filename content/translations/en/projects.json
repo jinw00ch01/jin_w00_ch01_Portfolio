@@ -3,7 +3,7 @@
     "category": "Personal project",
     "role": "Solo continuation of a team project",
     "title": "SuperDOGE: Autonomous Mission Stack for Mars Resource-Collecting Rovers",
-    "summary": "An autonomous mission stack in which several rovers start without a map on Mars terrain, find and pick up minerals, and return to base, replacing the demo shortcuts of a team project with real physics and sensor-based behavior.",
+    "summary": "An autonomous mission stack in which several rovers set out on Mars terrain without a map, find and pick up minerals, and return to base. It replaces the demo shortcuts of the original team project with real physics and sensor-driven behavior.",
     "softSkills": [
       "Self-direction",
       "Measurement-based judgment",
@@ -16,23 +16,23 @@
       "Multi-rover coordination",
       "Simulator performance tuning"
     ],
-    "situation": "The original team project relied on shortcuts made for the demo, such as a ground-truth obstacle map, minerals that teleported onto the gripper, and Earth gravity.",
-    "task": "The goal was to port the stack to an up-to-date environment, replace the shortcuts with behavior grounded in real physics and sensors, and verify the improvement by measuring again under the same conditions as the original.",
+    "situation": "To make the demo deadline, the original team project used a ground-truth obstacle map, teleported minerals onto the gripper, and ran under Earth gravity.",
+    "task": "The goal was to move the stack to a current environment, strip out those shortcuts, and measure again under the original conditions to check that things had actually improved.",
     "actions": [
       "Ported the stack to a current Ubuntu, ROS 2 Jazzy, and Isaac Sim setup, and applied Mars gravity and per-zone friction",
-      "Changed navigation to build a hazard map from the depth camera while driving and to replan when the path is blocked",
-      "Implemented grasping that lifts by gripper friction alone, without an attachment joint, plus position correction from a wrist camera",
-      "Implemented PPO in PyTorch without an external RL library, trained and evaluated several policies, and rejected the ones that did not beat the baseline",
-      "Built mineral sharing and target de-duplication between rovers, and a Web HUD that can be reached remotely",
-      "Reduced the main-thread bottleneck in the simulator to speed up execution"
+      "Replaced the ground-truth map with a hazard map built from the depth camera while driving, and made the rover replan when the path is blocked",
+      "Lifted minerals by gripper friction alone, without an attachment joint, and corrected their position with a wrist camera",
+      "Implemented PPO in PyTorch without an external RL library, trained and evaluated several policies, and dropped the ones that did not beat the baseline",
+      "Had rovers share mineral information so they do not go after the same target, and built a Web HUD that can be opened remotely",
+      "Cut the simulator's main-thread bottleneck to speed up execution"
     ],
     "results": [
-      "Greatly reduced the mineral position estimation error compared with the original",
+      "Mineral position estimation error dropped sharply compared with the original",
       "The fall-recovery policy reached a high success rate in evaluation",
-      "Improved execution speed when several rovers run at once",
-      "Rovers arrive at the picking position reliably without losing the mineral on approach"
+      "Runs faster with several rovers at once",
+      "Rovers reach the picking position reliably without losing the mineral on the way in"
     ],
-    "competency": "I built the habit of proving an improvement by re-measuring under identical conditions, and the ability to decide whether to adopt an RL policy by comparing it against a strong baseline."
+    "competency": "I now judge an improvement by re-measuring under the original conditions, and adopt an RL policy only after comparing it against a strong baseline."
   },
   "microstructure-hardness": {
     "category": "Competition",
@@ -134,7 +134,7 @@
   "voice-nut-pick-and-place": {
     "category": "Doosan Robotics ROKEY Bootcamp",
     "title": "Voice-Ordered Nut Pick & Place with a Collaborative Robot",
-    "summary": "A single ROS 2 system that runs from voice conversation to perception and robot control: you order by voice, and a collaborative robot picks nuts by type, sends them out on a conveyor, and announces completion.",
+    "summary": "A ROS 2 system in which you order by voice and a collaborative robot picks nuts by type, sends them out on a conveyor, and announces completion, with voice conversation, perception, and robot control tied together.",
     "softSkills": [
       "Root-cause analysis",
       "Collaboration",
@@ -149,24 +149,24 @@
       "Real-time database session and stock deduction",
       "Conveyor integration"
     ],
-    "situation": "Nuts are small, look alike, point in every direction, and often touch each other, so axis-aligned boxes could not tell the grasp direction. Coordinates computed from frames captured while the robot was moving were off, and there were silent failures in which a nut dropped in transit still ended as a success. Orders spoken freely also had to be turned into quantities the robot could execute.",
-    "task": "The goal was to implement the whole flow as one ROS 2 system: take an order by voice conversation, pick nuts by type and count, send them out on a conveyor, and announce completion.",
+    "situation": "Nuts are small, look alike, point every which way, and often touch, so an axis-aligned box could not tell which way to grip them. Coordinates computed from frames taken while the robot was moving missed, and a nut dropped in transit could still end as a success, a silent failure. Freely spoken orders also had to be turned into quantities the robot could execute.",
+    "task": "The goal was to run the whole flow, from taking the order to announcing completion, as one ROS 2 system on the real robot, and to send out exactly the types and counts that were ordered.",
     "actions": [
       "Collected images tagged with the TCP pose, trained YOLOv8-OBB, and fused detections across frames to stabilize center, size, and angle",
-      "Computed base-frame coordinates from the median depth inside the oriented box, pinhole back-projection, and the hand-eye matrix, and redesigned perception as request and response so that only frames after the request are used",
-      "Implemented the motion sequence from approach to return, Modbus TCP gripper control, and a workspace check before each motion",
-      "Implemented a task policy that picks the largest area first, pushes touching nuts apart with the gripper closed, and compares counts before and after to refill any shortfall",
-      "Built the voice conversation in the browser, from wake word and recording to transcription, LLM analysis, and speech synthesis, along with a 3D web view, and validated model output against an allowlist",
-      "Implemented a real-time session in which the web and the robot read and write the same Supabase row, and an RPC for stock deduction",
+      "Computed base-frame coordinates from the median depth inside the oriented box, pinhole back-projection, and the hand-eye matrix, and redesigned perception as request and response so that only frames captured after the request are used",
+      "Implemented the motion sequence from approach to return and Modbus TCP gripper control, with a workspace check before each motion",
+      "Wrote a task policy that picks the largest area first, pushes touching nuts apart with the gripper closed, and compares counts before and after to pick again for any shortfall",
+      "Built the in-browser voice conversation, from wake word and recording to transcription, LLM analysis, and speech synthesis, along with a 3D web view, and checked model output against an allowlist",
+      "Implemented a real-time session in which the web and the robot read and write the same Supabase row, and an RPC that deducts stock",
       "Drove the Arduino stepper conveyor through a topic, and set up launch files, shared configuration, mock and real switching, and a Docker runtime",
-      "Documented how problems such as an executor deadlock, a QoS mismatch, and frames captured in motion were solved"
+      "Wrote up how problems such as an executor deadlock, a QoS mismatch, and frames captured in motion were solved"
     ],
     "results": [
       "The detection model reached high accuracy on the test set",
       "Demonstrated the full flow on the real robot, from voice order to picking, conveyor, and completion display",
       "Most unit tests, the web type check, and the build pass"
     ],
-    "competency": "I learned that synchronizing the moment of perception with the robot pose decides accuracy, and gained the ability to analyze ROS 2 executor and QoS problems down to their cause."
+    "competency": "I learned that perception accuracy depends on matching the moment a frame is captured with the robot pose, and I now trace ROS 2 executor and QoS problems back to their cause."
   },
   "dacon-robot-world-model": {
     "category": "Competition",
@@ -260,7 +260,7 @@
   "fairy-pancake-workshop": {
     "category": "Doosan Robotics ROKEY Bootcamp",
     "title": "Fairy Pancake Workshop: Pancake Process Automation with a Collaborative Robot",
-    "summary": "A cooking automation system in which one collaborative robot swaps tools on its own from placing the dough to adding toppings, with ordering and stop-and-recover handled from a customer kiosk and an admin dashboard.",
+    "summary": "A pancake cooking automation system in which one collaborative robot changes its own tools to go from placing the dough to adding toppings. Ordering and recovery after a stop are handled from a customer kiosk and an admin dashboard.",
     "softSkills": [
       "Problem solving",
       "Collaboration",
@@ -275,24 +275,24 @@
       "Customer kiosk and admin dashboard",
       "Central coordinate management and per-step standalone tools"
     ],
-    "situation": "The cooking steps of gripping, pressing, flipping, squeezing, and sprinkling are all different motions, which a single end effector could hardly cover. The dough is soft and takes a different shape every time, so position control alone was not enough. Because the robot works next to people it needed a procedure for resuming after a stop, and customers and staff needed screens for ordering and watching without touching the robot.",
-    "task": "The goal was a system in which one robot changes between several tools to run the whole process from placing the dough to adding toppings, with ordering, progress tracking, and stop recovery available from a customer kiosk and an admin dashboard.",
+    "situation": "Gripping, pressing, flipping, squeezing, and sprinkling are all different motions, more than a single end effector could easily cover. The dough is soft and takes a different shape each time, so position control alone could not handle it. The robot works next to people, so it needed a way to carry on after a stop, and customers and staff needed screens to order and watch without touching the robot.",
+    "task": "The goal was for one robot to finish the whole process by switching tools, while ordering, progress tracking, and stop recovery happen from web screens without anyone touching the robot.",
     "actions": [
-      "Implemented a tool-changing structure in which the robot picks up, uses, and returns the tongs, press, spatula, sauce bottle, and powder shaker directly through combinations of gripper width presets",
-      "Made the press push with a target force, and made the flip stay in contact with the grill surface at low stiffness and then turn the pancake with a fast swing and a spline sweep",
-      "Dispensed sauce by squeezing the bottle with the gripper along a spiral path, and sprinkled powder by turning the shaker over with a periodic shaking motion",
-      "Merged the per-step standalone scripts, refactored them into helpers, managers, and tasks layers, and managed coordinates in one place",
+      "Built a tool-changing structure in which the robot picks up, uses, and puts back the tongs, press, spatula, sauce bottle, and powder shaker itself, using combinations of gripper width presets",
+      "Made the press push with a target force, and made the flip stay against the grill surface at low stiffness before turning the pancake with a fast swing and a spline sweep",
+      "Dispensed sauce by squeezing the bottle with the gripper along a spiral path, and sprinkled powder by turning the shaker over and shaking it periodically",
+      "Merged the per-step scripts that had been run separately, refactored them into helpers, managers, and tasks layers, and kept the coordinates in one place",
       "Built the Firebase backend that links the web and the robot, a customer kiosk with topping selection, progress animation, and voice guidance, and an admin dashboard for ordering, pausing, and releasing stops",
-      "Detected protective and emergency stops by polling the robot state, and implemented staged recovery, gripper state restoration, and motion retry",
+      "Detected protective and emergency stops by polling the robot state, and added staged recovery, gripper state restoration, and motion retry",
       "Wrote development tools such as standalone step runners, automatic Tool/TCP verification, and a robot monitor GUI"
     ],
     "results": [
       "Demonstrated the whole process on the real robot, from web order to completion",
       "Pause and resume, and recovery after real contact and emergency stops, work on the real robot",
       "Documented requirements, architecture, process flow, safety and recovery, testing, and a retrospective",
-      "Recorded the limits, such as the lack of unit tests and CI, the dependence on taught coordinates, and the lack of web authentication"
+      "Recorded the limits: no unit tests or CI, reliance on taught coordinates, and no web authentication"
     ],
-    "competency": "I gained experience designing force control and safety recovery for a collaborative robot, and learned first-hand that gathering robot calls in one place makes exception handling easier to extend."
+    "competency": "I designed force control and stop recovery for a collaborative robot myself, and saw that keeping robot calls in one place makes it easier to add exception handling."
   },
   "dacon-afda-dashcam": {
     "category": "Competition",
@@ -381,7 +381,7 @@
   "alfred-subway-escort": {
     "category": "Doosan Robotics ROKEY Bootcamp",
     "title": "ALFRED: Autonomous Escort Robot for Subway Stations",
-    "summary": "A multi-robot escort system that guides passengers to their destination in a subway station, running from voice kiosk requests to relay escorts between floors, hazard detection and emergency response, and staff monitoring both on site and remotely.",
+    "summary": "A multi-robot escort system that takes passengers to their destination in a subway station. Requests come in through a voice kiosk, a different robot takes over on each floor, and when a patrolling robot finds a hazard it responds first and then alerts staff screens on and off site.",
     "softSkills": [
       "Collaboration",
       "User-centered design",
@@ -399,23 +399,23 @@
       "Monitoring server and 3D monitoring view",
       "Cloud-based remote monitoring and video streaming"
     ],
-    "situation": "Guiding a passenger to a destination inside a subway station means a different robot has to take over on each floor, the robot has to move at the person's walking pace, and visually impaired passengers have to be able to use it. If a robot on patrol finds a fire, an injured person, or a hazardous object, it has to respond first and tell staff, and staff have to be able to see the situation even from outside the site.",
-    "task": "The goal was an escort robot system that runs from kiosk requests to multi-robot relay escorts, hazard detection and emergency response, and staff monitoring.",
+    "situation": "Guiding a passenger through the station meant a different robot had to take over on each floor, the robot had to keep to the person's walking pace, and visually impaired passengers had to be able to use it. A robot on patrol that found a fire, an injured person, or a hazardous object had to respond first and tell staff, and staff had to be able to see what was happening even from off site.",
+    "task": "The goal was to make everything from the request to the relay escort, emergency response, and monitoring run as one continuous scenario.",
     "actions": [
-      "Navigation: implemented with Nav2 a patrol waypoint loop, escort interrupts, a relay scenario in which the next robot takes over at the elevator, and docking and undocking for charging",
-      "Tracked the user with an ArUco marker and followed the walking pace by adjusting only the Nav2 speed limit, without intercepting the drive commands",
-      "Vision: synchronized color and depth images, detected fires, injured people, hazardous objects, and lost items with YOLO, and converted detection positions into map coordinates",
-      "Emergency response: implemented per-type handlers, such as moving to the emergency exit on a fire or approaching an injured person and waiting for staff to confirm, along with WebRTC video streaming",
-      "Interfaces and bridge: agreed on request, state, mission, acknowledgment, and event messages in an interface specification first, then implemented a bridge that publishes escort state, robot position, and battery over WebSocket",
-      "Interaction: implemented a kiosk whose screens are driven by the robot state, voice guidance using speech recognition and an LLM, a mode for visually impaired users based on a wake word and speech synthesis, a multilingual UI, a current-position marker on the map, and a mock mode for demos without a robot",
-      "Monitoring: implemented an observation-only monitor server that collects ROS 2 topics, a REST API, event history storage, a login-protected dashboard, and a per-floor 3D monitoring view, and set up access from outside the local network with a cloud database and static hosting"
+      "Implemented with Nav2 a patrol waypoint loop, escort interrupts, a relay scenario in which the next robot takes over at the elevator, and docking and undocking for charging",
+      "Tracked the user with an ArUco marker and matched their walking pace by adjusting only the Nav2 speed limit, leaving the drive commands alone",
+      "Synchronized color and depth images, detected fires, injured people, hazardous objects, and lost items with YOLO, and converted each detection position into map coordinates",
+      "Implemented per-type emergency handlers, such as heading to the emergency exit on a fire or approaching an injured person and waiting for staff to confirm, along with WebRTC video streaming",
+      "Agreed on request, state, mission, acknowledgment, and event messages in an interface specification first, then implemented a bridge that publishes escort state, robot position, and battery over WebSocket",
+      "Implemented a kiosk whose screens follow the robot state, voice guidance with speech recognition and an LLM, a mode for visually impaired users driven by a wake word and speech synthesis, a multilingual UI, a current-position marker on the map, and a mock mode for demos without a robot",
+      "Built an observation-only monitor server that collects ROS 2 topics, a REST API, event history storage, a login-protected dashboard, and a per-floor 3D monitoring view, and made them reachable from outside the local network with a cloud database and static hosting"
     ],
     "results": [
       "Both a single-floor escort and a relay escort handed over between floors work",
-      "Completed a flow in which detection events reach the kiosk alert screen and the staff dashboard, and patrol resumes once staff mark the event as handled",
-      "Ended up with a structure that runs on-site and remote monitoring side by side, plus documents such as the interface specification and system architecture diagrams"
+      "Completed the flow in which detection events reach the kiosk alert screen and the staff dashboard, and patrol resumes once staff mark the event as handled",
+      "On-site and remote monitoring run side by side, and the interface specification and system architecture diagrams are documented"
     ],
-    "competency": "I learned to fix the contract between robot state and screens first and then align both sides, how to design a bridge between ROS 2 and the web, and how to integrate navigation, vision, interaction, and monitoring into a single scenario."
+    "competency": "I learned to fix the contract between robot state and screens first and then bring both sides in line, and how to design a bridge between ROS 2 and the web. I also went through integrating navigation, vision, interaction, and monitoring into one working scenario."
   },
   "vessel-identification": {
     "category": "Competition",
@@ -510,7 +510,7 @@
   "mars-rover-isaac-sim": {
     "category": "Doosan Robotics ROKEY Bootcamp",
     "title": "Mars Exploration Rover Resource Collection in Isaac Sim",
-    "summary": "A simulation team project in which several rovers on procedurally generated Mars terrain autonomously explore, collect minerals, and return to base, and which later became the starting point for SuperDOGE.",
+    "summary": "An Isaac Sim team project in which several rovers explore procedurally generated Mars terrain, collect minerals, and return to base on their own. It later became the starting point for SuperDOGE.",
     "softSkills": [
       "Collaboration",
       "Interface coordination",
@@ -526,22 +526,22 @@
       "Localization with EKF, terrain-relative navigation, and sun heading",
       "Real-time Web HUD"
     ],
-    "situation": "This was a team project in which wheeled rovers on procedurally generated Mars terrain had to detect, approach, and collect minerals and then return, with the environment, perception and manipulation, navigation, integration, and localization tracks developed in parallel.",
-    "task": "The goal was to complete a simulation in which several rovers autonomously carry out a mission running from terrain generation to exploration, mineral collection, and return to base.",
+    "situation": "Wheeled rovers had to recognize minerals, approach and collect them, and return to base. The team split into environment, perception and manipulation, navigation, integration, and localization tracks that were developed in parallel.",
+    "task": "The goal was to tie what each track built into one mission loop, so that several rovers on one map could run from exploration to return autonomously.",
     "actions": [
-      "Environment: built the procedural terrain, the base camp, and a rover model with an embedded action graph, and set up a Mars gravity test environment",
-      "Perception and manipulation: trained a YOLOv8 mineral detection model, estimated coordinates by depth back-projection, and implemented pick & place with DLS-IK based arm control",
-      "Navigation: implemented area-partitioned coverage exploration, A* obstacle avoidance and replanning, and minimap publishing",
-      "Integration: implemented the mission state machine, coordination between rovers, the battery monitor, message and action interfaces, launch files, and a real-time Web HUD",
-      "Localization: implemented wheel odometry, terrain-relative navigation, sun heading, and an EKF fusion node",
-      "Ran several rovers on one map and integrated explore, approach, collect, load, and return into a single loop"
+      "Built the procedural terrain, the base camp, and a rover model with an embedded action graph, and set up a Mars gravity test environment",
+      "Trained a YOLOv8 mineral detection model, estimated coordinates by depth back-projection, and implemented pick & place with DLS-IK based arm control",
+      "Implemented coverage exploration that sweeps partitioned areas, A* obstacle avoidance and replanning, and minimap publishing",
+      "Implemented the mission state machine, rover coordination, a battery monitor, message and action interfaces, launch files, and a real-time Web HUD",
+      "Implemented wheel odometry, terrain-relative navigation, sun heading, and an EKF fusion node for localization",
+      "Ran several rovers on one map and joined explore, approach, collect, load, and return into a single loop"
     ],
     "results": [
-      "Completed the presentation demo in which several rovers run from exploration to returning to base",
-      "A Web HUD showing cameras, the coverage map, and status works",
-      "Localization accuracy and the demo-oriented shortcuts remained open and were later improved in SuperDOGE"
+      "Completed the presentation demo in which several rovers run from exploration back to base",
+      "The Web HUD shows cameras, the coverage map, and status",
+      "Localization accuracy and the demo shortcuts were left open and later improved in SuperDOGE"
     ],
-    "competency": "I built a pipeline that connects perception and manipulation in simulation, and gained experience agreeing on interfaces between tracks and integrating them."
+    "competency": "I built a pipeline in simulation that carries perception results through to arm motion, and learned to integrate by working out the interfaces between tracks as we went."
   },
   "stock-emotional-analysis": {
     "category": "Hansung University team project",
@@ -581,7 +581,7 @@
     "category": "Personal project",
     "role": "Solo developer",
     "title": "DR Pendant Studio: Robot Teach Pendant UI Demo",
-    "summary": "A teach pendant UI modeled on the operating flow of industrial robot controllers, covering operation modes, safety interlocks, jogging, and I/O monitoring on one screen.",
+    "summary": "A teach pendant UI modeled on the operating flow of industrial robot controllers, with operation modes, safety interlocks, jogging, and I/O monitoring on one screen.",
     "softSkills": [
       "Understanding of the role",
       "User-centered design"
@@ -593,19 +593,19 @@
       "Digital I/O monitoring",
       "Custom 2D viewport"
     ],
-    "situation": "While preparing for a robot engineer role centered on process review and POC work, I needed to implement the operating flow of an industrial robot controller myself.",
-    "task": "The goal was a desktop teach pendant UI in which the operating state and the safety conditions are visible at a glance.",
+    "situation": "While preparing for a robot engineer role centered on process review and POC work, I decided to implement the operating flow of an industrial robot controller myself.",
+    "task": "The goal was a desktop app that shows the operating state and safety conditions at a glance and blocks operation when the conditions are not met.",
     "actions": [
       "Implemented MANUAL, AUTO, and REMOTE mode switching, Servo ON/OFF, and the emergency stop and reset interlocks",
-      "Implemented BASE, TOOL, and WORLD frame selection, jog step selection, per-axis jogging, and TCP coordinate updates",
-      "Implemented program sequence execution with highlighting of the current command, and an event log",
-      "Wrote a custom 2D viewport that draws the robot arm and the work coordinates"
+      "Implemented BASE, TOOL, and WORLD frame and jog step selection, with per-axis jogging that updates the TCP coordinates",
+      "Implemented program sequence execution that highlights the current command and writes an event log",
+      "Wrote my own 2D viewport that draws the robot arm and the work coordinates"
     ],
     "results": [
       "Completed a teach pendant UI demo that builds without external packages",
-      "Confirmed that controls are restricted according to the servo and emergency stop conditions"
+      "Confirmed that controls are restricted by the servo and emergency stop state"
     ],
-    "competency": "I came to understand the operation modes and safety interlock flow of industrial robots from the UI side."
+    "competency": "I came to understand how the operation modes and safety interlocks of an industrial robot show up on screen and restrict what the operator can do."
   },
   "ai-text-detection": {
     "category": "Competition",
@@ -641,7 +641,7 @@
     "category": "Certification prep · Self-study",
     "role": "Author (solo)",
     "title": "Robot Software Developer Practical Exam: Python Examples Explained",
-    "summary": "A study guide that walks through the practical exam examples in the order of concept, equations, hand calculation, and code, organized with figures and flowcharts I drew myself.",
+    "summary": "A study guide to the Python examples for the Robot Software Developer practical exam, worked through as concept, equations, hand calculation, and code, with figures and flowcharts I drew myself.",
     "softSkills": [
       "Self-directed learning",
       "Clear explanation",
@@ -654,19 +654,19 @@
       "Jacobian",
       "Quaternions"
     ],
-    "situation": "I was preparing for the Robot Software Developer practical exam, and the comments in the public examples were mostly symbols, which made them hard to follow for a first-time reader.",
-    "task": "The goal was to rewrite all of the public Python examples in the order of concept, equations, hand calculation, and code explanation, so that they work as self-study material.",
+    "situation": "When I started preparing for the practical exam, the comments in the public examples were mostly symbols and hard to follow for a first-time reader.",
+    "task": "The goal was to rewrite every public example so that someone could study it alone.",
     "actions": [
       "Wrote an explanation for each episode covering the concept, equations, hand calculation, code walkthrough, and common mistakes",
-      "Produced concept figures, result plots, and flowcharts from my own calculations",
-      "Wrote a Korean-commented version without changing the original code",
-      "Wrote a mapping table that links practice problems to the explanations by exam criterion"
+      "Drew concept figures, result plots, and flowcharts from my own calculations",
+      "Left the original code untouched and wrote a separate Korean-commented version",
+      "Wrote a table that maps practice problems to the explanations by exam criterion"
     ],
     "results": [
       "Published the explanations, figures, and flowcharts for every episode",
       "Completed the mapping table for the practice problems"
     ],
-    "competency": "I worked back through the basic theory of robot software, from motion profiles to kinematics and orientation representation, by hand calculation and code."
+    "competency": "I went back over the basics of robot software, from motion profiles to kinematics and orientation representation, calculating by hand and checking in code."
   },
   "hidden-letters": {
     "category": "Competition (practice)",
@@ -699,7 +699,7 @@
   "turtlebot-guide-kiosk": {
     "category": "Doosan Robotics ROKEY Bootcamp",
     "title": "TurtleBot Guide Robot (Early Version of ALFRED)",
-    "summary": "An early prototype of a guide robot built on several TurtleBots, pairing a skeleton for robot state management and mission coordination with a kiosk that also works by voice, later continued as ALFRED.",
+    "summary": "An early prototype of a guide robot built on several TurtleBots. It paired a skeleton for robot state management and mission coordination with a kiosk that also works by voice, and this structure carried over into ALFRED.",
     "softSkills": [
       "User-centered design",
       "Rapid prototyping"
@@ -712,19 +712,19 @@
       "Accessibility (mode for visually impaired users)",
       "Package and branch collaboration rules"
     ],
-    "situation": "At the start of building a guide robot with several TurtleBots, the project needed both a structure for coordinating the robots' states and missions and a way for passengers to enter a destination.",
-    "task": "The task was to build the skeleton for robot state management and mission coordination, and to attach a kiosk UI that can also be used by voice.",
+    "situation": "At the start there was neither a structure for coordinating the robots' states and missions nor a way for passengers to enter a destination.",
+    "task": "The task was to set up the skeleton for robot state management and mission coordination, and to attach a kiosk UI that visually impaired passengers can also use by voice.",
     "actions": [
       "Implemented a per-robot state manager, a mission coordinator, and a mock robot for testing without hardware",
-      "Set the collaboration rules, including per-part folders, personal branches with pull requests, and the ROS 2 package layout",
+      "Set collaboration rules such as per-part folders, personal branches with pull requests, and the ROS 2 package layout",
       "Added the kiosk web UI package and set up voice conversation with STT and an LLM, a multilingual UI, and per-floor builds",
-      "Implemented a hands-free mode for visually impaired users with a wake word and TTS"
+      "Implemented a hands-free mode for visually impaired users that runs on a wake word and TTS"
     ],
     "results": [
       "Merged the state management package and the kiosk UI into the team repository",
       "This structure and UI carried over into the main ALFRED project"
     ],
-    "competency": "I gained experience designing a voice interface with accessibility in mind and prototyping within a short time."
+    "competency": "I designed a voice interface with accessibility in mind, and the prototype I built in a short time became the base for the next project."
   },
   "dl-computer-vision": {
     "category": "Self-study",
@@ -771,19 +771,19 @@
       "Discovery Server setup",
       "Mission launch configuration"
     ],
-    "situation": "In this mini project a TurtleBot4 is dispatched when a CCTV camera spots a vehicle, drives to a watch point, and confirms the vehicle with its own camera, and the whole team had to work on the same network and workspace.",
-    "task": "The task was to implement on a TurtleBot4 a mission that runs from CCTV detection to robot dispatch, vehicle detection, and distance measurement.",
+    "situation": "The CCTV and the robot camera see vehicles from different viewpoints, so each needed its own detection model, and the whole team had to work on the same network and workspace.",
+    "task": "The task was to run the mission on a TurtleBot4 from CCTV detection through dispatch to vehicle detection and distance measurement.",
     "actions": [
-      "Collected training data with a capture package for webcam and OAK-D images, and trained YOLO models for the top view and for the robot's view",
-      "Implemented a node that undocks and drives to the watch point with Nav2 when a vehicle is detected in the USB CCTV feed",
+      "Collected training data with a capture package for webcam and OAK-D images, and trained separate YOLO models for the top view and the robot's view",
+      "Implemented a node that undocks and drives to the watch point with Nav2 when a vehicle shows up in the USB CCTV feed",
       "Implemented a node that detects the vehicle and measures its distance using RGB and depth from the robot's OAK-D",
       "Unified the team environment with Discovery Server and shell settings, a dependency install script, and branch and pull request rules"
     ],
     "results": [
       "Completed a mission package that runs from CCTV detection to dispatch and on-robot detection",
-      "Parameterizing the hard-coded camera and coordinate constants and refining distance accuracy remained open"
+      "Moving the hard-coded camera and coordinate constants into parameters and improving distance accuracy were left open"
     ],
-    "competency": "I came to understand the TurtleBot4 network environment and how a shared team workspace is run."
+    "competency": "I learned how a TurtleBot4 is set up to communicate over the network and how several people share one workspace."
   },
   "deep-learning-basic": {
     "category": "Self-study",
