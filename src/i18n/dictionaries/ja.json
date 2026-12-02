@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "jinw00ch01 ポートフォリオ",
-    "description": "ロボットに知能を与える Physical AI エンジニア jinw00ch01 のプロジェクトポートフォリオ"
+    "description": "Physical AI エンジニア jinw00ch01 のポートフォリオです。ロボティクス、LLM サービス、Web、データ・ML のプロジェクトをまとめています。"
   },
   "nav": {
     "pages": "ページ",
@@ -24,7 +24,7 @@
   },
   "projects": {
     "title": "プロジェクト",
-    "description": "リポジトリをもとに整理したプロジェクトデータベースです。分野で絞り込んだり、表に切り替えたりできます。",
+    "description": "GitHub リポジトリにあるプロジェクトをまとめました。分野で絞り込んだり、表に切り替えたりできます。",
     "gallery": "ギャラリー",
     "table": "表",
     "all": "すべて",
@@ -68,7 +68,7 @@
   },
   "skills": {
     "title": "技術スタック",
-    "description": "プロジェクトで実際に使った技術を領域ごとに整理しました。"
+    "description": "プロジェクトで使った技術を領域ごとにまとめました。"
   },
   "contact": {
     "title": "連絡先",
@@ -91,19 +91,19 @@
   "sectors": {
     "physical-ai": {
       "name": "Physical AI · ロボティクス",
-      "description": "認識から判断、制御へとつながるロボットパイプライン"
+      "description": "協働ロボット、移動ロボット、シミュレーション上のローバーを、認識から制御まで扱ったプロジェクト"
     },
     "ai-llm": {
       "name": "AI · LLM サービス",
-      "description": "LLM と RAG、生成 AI を組み込んだサービス"
+      "description": "言語モデルと生成 AI で主な機能を作ったサービス"
     },
     "web": {
       "name": "フルスタック Web",
-      "description": "フロントエンドからバックエンド、デプロイまで扱った Web サービス"
+      "description": "管理システムを中心に、データ設計から画面、デプロイまで扱った Web サービス"
     },
     "data-ml": {
       "name": "データ · ML",
-      "description": "データ分析と機械学習モデリング、コンペティション"
+      "description": "コンペ参加作、データ分析、機械学習の学習記録"
     }
   }
 }

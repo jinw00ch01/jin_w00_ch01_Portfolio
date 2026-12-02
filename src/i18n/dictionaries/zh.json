@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "jinw00ch01 作品集",
-    "description": "为机器人赋予智能的 Physical AI 工程师 jinw00ch01 的项目作品集"
+    "description": "Physical AI 工程师 jinw00ch01 的作品集，收录机器人、LLM 服务、Web 开发以及数据与机器学习项目。"
   },
   "nav": {
     "pages": "页面",
@@ -24,7 +24,7 @@
   },
   "projects": {
     "title": "项目",
-    "description": "根据代码仓库整理的项目数据库，可按领域筛选，也可切换为表格视图。",
+    "description": "收录了 GitHub 仓库中的项目，可按领域筛选，也可切换为表格视图。",
     "gallery": "画廊",
     "table": "表格",
     "all": "全部",
@@ -68,7 +68,7 @@
   },
   "skills": {
     "title": "技术栈",
-    "description": "按领域整理了在项目中实际使用过的技术。"
+    "description": "按领域整理了项目中用过的技术。"
   },
   "contact": {
     "title": "联系方式",
@@ -91,19 +91,19 @@
   "sectors": {
     "physical-ai": {
       "name": "Physical AI · 机器人",
-      "description": "从感知到决策再到控制的机器人流程"
+      "description": "涉及协作机械臂、移动机器人和仿真漫游车，从感知做到控制的项目"
     },
     "ai-llm": {
       "name": "AI · LLM 服务",
-      "description": "结合 LLM、RAG 与生成式 AI 的服务"
+      "description": "用语言模型和生成式 AI 实现主要功能的服务"
     },
     "web": {
       "name": "全栈 Web",
-      "description": "涵盖前端、后端与部署的 Web 服务"
+      "description": "以管理系统为主，从数据设计做到界面和部署的 Web 服务"
     },
     "data-ml": {
       "name": "数据 · 机器学习",
-      "description": "数据分析、机器学习建模与竞赛"
+      "description": "竞赛作品、数据分析和机器学习学习记录"
     }
   }
 }

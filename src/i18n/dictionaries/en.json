@@ -1,13 +1,13 @@
 {
   "site": {
     "title": "jinw00ch01 Portfolio",
-    "description": "Project portfolio of jinw00ch01, a Physical AI engineer who brings intelligence to robots"
+    "description": "Portfolio of jinw00ch01, a Physical AI engineer, with projects in robotics, LLM services, web development, and data and ML."
   },
   "nav": {
     "pages": "Pages",
     "home": "Home",
     "projects": "Projects",
-    "skills": "Tech Stack",
+    "skills": "Tech stack",
     "contact": "Contact",
     "language": "Language",
     "theme": "Toggle theme",
@@ -24,7 +24,7 @@
   },
   "projects": {
     "title": "Projects",
-    "description": "A project database built from my repositories. Filter by area or switch to the table view.",
+    "description": "Projects from my GitHub repositories. Filter by area or switch to the table view.",
     "gallery": "Gallery",
     "table": "Table",
     "all": "All",
@@ -42,7 +42,7 @@
     "previous": "Previous project",
     "next": "Next project",
     "ongoing": "Ongoing",
-    "pending": "The detailed write-up is being prepared.",
+    "pending": "I'm still writing up the details.",
     "properties": {
       "sector": "Area",
       "category": "Type",
@@ -67,8 +67,8 @@
     }
   },
   "skills": {
-    "title": "Tech Stack",
-    "description": "Technologies I have actually used in projects, grouped by area."
+    "title": "Tech stack",
+    "description": "Technologies I have used in projects, grouped by area."
   },
   "contact": {
     "title": "Contact",
@@ -91,19 +91,19 @@
   "sectors": {
     "physical-ai": {
       "name": "Physical AI · Robotics",
-      "description": "Robot pipelines from perception to decision to control"
+      "description": "Collaborative robot arms, mobile robots, and simulated rovers, from perception to control"
     },
     "ai-llm": {
-      "name": "AI · LLM Services",
-      "description": "Services built on LLMs, RAG, and generative AI"
+      "name": "AI · LLM services",
+      "description": "Services whose main features run on language models and generative AI"
     },
     "web": {
-      "name": "Full-Stack Web",
-      "description": "Web services from frontend to backend to deployment"
+      "name": "Full-stack web",
+      "description": "Web services, mostly management systems, from data design to UI and deployment"
     },
     "data-ml": {
       "name": "Data · ML",
-      "description": "Data analysis, machine learning modeling, and competitions"
+      "description": "Competition entries, data analysis, and machine learning study notes"
     }
   }
 }
