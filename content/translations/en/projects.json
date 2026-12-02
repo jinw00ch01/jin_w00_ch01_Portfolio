@@ -70,7 +70,7 @@
   "wind-road": {
     "category": "Hansung University team project",
     "title": "Wind Road: AI-Powered Personalized Travel Itinerary Platform",
-    "summary": "A serverless platform where you enter your travel style, dates, party size, flights, and lodging, and AI builds an itinerary that accounts for real places and travel time, which you can then save, edit, and share.",
+    "summary": "A serverless travel platform: enter your travel style, dates, party size, flights, and lodging, and AI builds an itinerary around real places and travel times.",
     "softSkills": [
       "Collaboration",
       "Continuous improvement",
@@ -85,27 +85,27 @@
       "Saving, managing, and sharing itineraries",
       "Mobile app integration"
     ],
-    "situation": "Planning a trip meant finding flights, lodging, and routes separately across several services and fitting them together, and an AI-generated itinerary was useless if the places and travel times did not match reality.",
-    "task": "The goal was a platform, on web and mobile, that builds an itinerary accounting for real places and travel time from the travel style, dates, party size, flights, and lodging, and lets users save, edit, and share it.",
+    "situation": "Planning a trip meant looking up flights, lodging, and routes on separate services and fitting them together. An AI-generated itinerary was no help if its places and travel times did not match reality.",
+    "task": "The goal was to bring flight search, lodging search, itinerary generation, and a map into one service, and to make the AI's itineraries fit real places and travel times. Users had to be able to save, edit, and share itineraries under their account, on both web and mobile.",
     "actions": [
       "Generated personalized itineraries with Gemini, and handled long-running generation requests asynchronously with WebSocket and SQS",
-      "Integrated Amadeus flight search and Booking.com hotel search through Lambda, with support for multiple flights, multiple stays, and date synchronization",
-      "Displayed itineraries and lodging on a map with Mapbox",
-      "Implemented Cognito authentication and user sync, and saving, loading, and sharing itineraries in DynamoDB",
-      "Built the React screens, including home, travel planner, itinerary management, cart, and my page, and modularized the components",
+      "Connected Amadeus flight search and Booking.com hotel search through Lambda, with support for multiple flights, multiple stays, and date synchronization",
+      "Showed itineraries and lodging on a Mapbox map",
+      "Implemented Cognito authentication and user sync, plus saving, loading, and sharing itineraries in DynamoDB",
+      "Built the React screens, including home, travel planner, itinerary management, cart, and my page, and split the components into modules",
       "Developed a mobile app on the same backend in a separate repository"
     ],
     "results": [
-      "Completed a working service with itinerary generation, flight and lodging integration, map visualization, and per-account saving and sharing",
+      "Finished a working service with itinerary generation, flight and lodging search, map display, and per-account saving and sharing",
       "Published a demo video"
     ],
-    "competency": "I experienced the whole flow that connects a frontend, Lambda, and external APIs in a serverless architecture, and developed a feel for refactoring components as they grow."
+    "competency": "I worked through the full serverless request path, from the frontend through Lambda to external APIs, and learned to split components as they kept growing."
   },
   "py-sms": {
     "category": "Doosan Robotics ROKEY Bootcamp",
     "role": "Solo developer",
     "title": "Py-SMS: Student Management System",
-    "summary": "A system that manages students, courses, enrollments, and grades and provides a dashboard and analytics APIs, which I implemented on my own through authentication and deployment.",
+    "summary": "A student management system for students, courses, enrollments, and grades, with a dashboard of grade statistics; I built it alone, from authentication to deployment.",
     "softSkills": [
       "Self-direction",
       "Design documentation"
@@ -117,19 +117,19 @@
       "Grade statistics and analytics APIs",
       "Deployment"
     ],
-    "situation": "When student, course, enrollment, and grade data are managed separately, lookups and statistics become tedious.",
-    "task": "The goal was a system that manages students, courses, enrollments, and grades and provides a dashboard and analytics APIs, implemented through authentication and deployment.",
+    "situation": "Keeping student, course, enrollment, and grade data in separate places makes lookups and statistics tedious.",
+    "task": "The goal was to put this data behind one API, limit lookups and statistics to authenticated users, and deploy the result.",
     "actions": [
       "Implemented a custom user model and JWT authentication",
-      "Implemented CRUD, search, and sorting APIs for students, courses, enrollments, and grades",
-      "Implemented analytics APIs such as grade distribution and per-student and per-course statistics",
+      "Wrote CRUD, search, and sorting APIs for students, courses, enrollments, and grades",
+      "Added analytics APIs such as grade distribution and per-student and per-course statistics",
       "Built the screens with React and TypeScript and set up deployment on Render"
     ],
     "results": [
-      "Completed a student management system with authenticated APIs and a dashboard",
+      "Finished a student management system with authenticated APIs and a dashboard",
       "Documented the API endpoints and the database models"
     ],
-    "competency": "I gained experience designing authentication and a domain model with Django REST Framework and connecting them to a frontend."
+    "competency": "I learned to design authentication and a domain model with Django REST Framework and connect them to a React frontend."
   },
   "voice-nut-pick-and-place": {
     "category": "Doosan Robotics ROKEY Bootcamp",
@@ -203,7 +203,7 @@
     "category": "Doosan Robotics ROKEY Bootcamp",
     "role": "Solo developer",
     "title": "Rokey News: News Summary and Sentiment Analysis Web Service",
-    "summary": "A service that collects news, adds LLM summaries and positive or negative sentiment, and lets you search and filter on the web, which I connected on my own from backend to deployment.",
+    "summary": "A web service that collects news, uses an LLM to summarize each article and tag it as positive or negative, and lets you search and filter the results; I built it alone, from backend to deployment.",
     "softSkills": [
       "Self-direction",
       "Fast execution"
@@ -215,25 +215,25 @@
       "CI/CD",
       "Cloud deployment"
     ],
-    "situation": "It was hard to read a flood of news one article at a time and grasp the tone of each.",
-    "task": "The goal was to finish, through deployment, a service that collects news, adds summaries and positive or negative analysis, and lets users search, filter, and read on the web.",
+    "situation": "News keeps pouring in, and reading it one article at a time to judge the tone of each is hard.",
+    "task": "The goal was to combine article collection, summarization and sentiment analysis, and the search and filter screens into one service and take it all the way to deployment.",
     "actions": [
-      "Implemented a FastAPI backend that collects articles from a news API and summarizes and analyzes sentiment with Gemini",
+      "Wrote a FastAPI backend that collects articles from a news API and summarizes them and analyzes their sentiment with Gemini",
       "Managed the PostgreSQL schema and migrations with SQLAlchemy and Alembic",
       "Built the search and filter screens with React and TypeScript",
-      "Set up CI/CD that runs tests and lint with GitHub Actions, and deployed the backend, static site, and database on Render"
+      "Set up CI/CD with GitHub Actions to run tests and lint, and deployed the backend, static site, and database on Render"
     ],
     "results": [
-      "Completed a service that runs from collection to analysis, reading, and deployment within a short time",
-      "Documented the environment variables and the deployment procedure"
+      "Finished a service covering collection, analysis, reading, and deployment in a short time",
+      "Documented the environment variables and the deployment steps"
     ],
-    "competency": "I gained full-stack experience connecting backend, frontend, database, CI/CD, and deployment end to end on my own."
+    "competency": "Connecting the backend, frontend, database, CI/CD, and deployment on my own taught me the full-stack workflow from start to finish."
   },
   "library-management": {
     "category": "Hansung University course project",
     "role": "Solo developer",
     "title": "Library Management System",
-    "summary": "A library management system used separately by patrons and staff, for which I designed a relational data model spanning many entities and built it through to the screens.",
+    "summary": "A library management system with separate screens for patrons and staff, built from the MySQL schema through the Express API to the React screens.",
     "softSkills": [
       "Requirements analysis",
       "Attention to detail"
@@ -244,18 +244,18 @@
       "Loans, returns, and overdue handling",
       "Role-specific screens"
     ],
-    "situation": "The data behind running a library, such as books, members, loans, content, and suppliers, is tied together across many entities.",
-    "task": "The goal was a library management system used separately by patrons and staff, built from database design through to the screens.",
+    "situation": "The data behind a library, such as books, members, loans, content, and suppliers, is spread across many related entities.",
+    "task": "The goal was to organize that data into a relational schema and build a system on top of it, through to the screens, where patrons and staff each have the features they need.",
     "actions": [
       "Designed the MySQL schema and implemented the Express API",
-      "Implemented sign-up and login for patrons and staff, and editing of member information",
+      "Added sign-up and login for patrons and staff, and editing of member information",
       "Implemented book registration and search, loan and return processing, and overdue management",
       "Built management screens for content and video materials, reviews, departments, and suppliers"
     ],
     "results": [
-      "Completed a working system for managing members, books, loans and returns, content, reviews, and suppliers"
+      "Finished a working system for managing members, books, loans and returns, content, reviews, and suppliers"
     ],
-    "competency": "I gained experience designing a relational data model that ties many entities together and connecting it through to the screens."
+    "competency": "I learned to design the relationships between many entities as a schema and carry that schema through the API to the screens."
   },
   "fairy-pancake-workshop": {
     "category": "Doosan Robotics ROKEY Bootcamp",
@@ -329,7 +329,7 @@
   "blackbox-rag-chatbot": {
     "category": "Team project",
     "title": "BlackBox: RAG Chatbot for Road Traffic Regulations",
-    "summary": "A RAG chatbot that answers questions about road traffic regulations together with the retrieved sources, with Knowledge Base search, a chat screen, and a move to serverless all built in a short time.",
+    "summary": "A RAG chatbot that answers questions about road traffic regulations with sources found in the regulation documents, built from Bedrock Knowledge Base search, a chat screen, and a serverless API on Lambda.",
     "softSkills": [
       "Collaboration",
       "Rapid prototyping"
@@ -340,24 +340,24 @@
       "Chat UI",
       "Moving an API server to serverless"
     ],
-    "situation": "Road traffic regulations are long and their wording is hard to read, so a general chatbot could answer without grounds or give a wrong answer.",
-    "task": "The goal was to build, within a short time, a chatbot that answers together with sources retrieved from the regulation documents, including the backend and the chat screen.",
+    "situation": "Road traffic regulations are long and their wording is hard to follow, so a general-purpose chatbot could answer without any basis or give a wrong answer.",
+    "task": "The goal was a chatbot that shows the sources it found in the regulation documents with every answer, and the backend and chat screen had to be finished in a short time.",
     "actions": [
       "Set up the regulation documents as a Bedrock Knowledge Base",
-      "Implemented a chat API that takes a question, searches the Knowledge Base, and returns the LLM answer together with the search results",
+      "Implemented a chat API that takes a question, searches the Knowledge Base, and returns the LLM answer with the search results",
       "Built the chat screen with React and Tailwind CSS and connected it to the API",
-      "Moved the FastAPI server to an AWS Lambda function to go serverless"
+      "Moved the FastAPI server to an AWS Lambda function so the API runs serverless"
     ],
     "results": [
-      "The chatbot answers questions together with the retrieved sources"
+      "The chatbot answers questions and shows the sources it retrieved"
     ],
-    "competency": "I experienced how to set up RAG with a managed Knowledge Base and how to move an API server to serverless."
+    "competency": "I learned how to set up RAG on a managed Knowledge Base and how to move a FastAPI server onto Lambda to run it serverless."
   },
   "spring-product-management": {
     "category": "Hansung University course project",
     "role": "Individual",
     "title": "Spring Boot Product Management (Web Framework Course Final Assignment)",
-    "summary": "A product management web application with sign-up, login, and role-based access control, implemented with Spring Boot, Spring Security, and JPA.",
+    "summary": "A product management web application built with Spring Boot, Spring Security, and JPA, with sign-up and login, where the screens a user can reach depend on their role.",
     "softSkills": [
       "Diligence"
     ],
@@ -366,7 +366,7 @@
       "Sign-up",
       "Entity and repository design"
     ],
-    "situation": "The final assignment of a web framework course required a web application with authentication and authorization.",
+    "situation": "The final assignment for a web framework course called for a web application with authentication and authorization.",
     "task": "The task was to implement sign-up, login, product management that depends on permissions, and an admin screen.",
     "actions": [
       "Designed the User, Role, and Product entities and their JPA repositories",
@@ -374,9 +374,9 @@
       "Built the product create and edit screens and a user list screen for administrators"
     ],
     "results": [
-      "Completed a product management web application in which access is divided by permission"
+      "Finished a product management web application where access depends on the user's permissions"
     ],
-    "competency": "I learned the basics of handling authentication, authorization, and JPA in the Spring ecosystem."
+    "competency": "I learned the Spring basics of configuring authentication and authorization with Spring Security and handling entities with JPA."
   },
   "alfred-subway-escort": {
     "category": "Doosan Robotics ROKEY Bootcamp",
@@ -451,7 +451,7 @@
   "reaction-ai": {
     "category": "Hansung University course project",
     "title": "ReactionAI: AI That Analyzes an Emotion Diary",
-    "summary": "A web service with user accounts where you write about the day's feelings and AI returns an analysis and also generates an image from the entry.",
+    "summary": "A web service with user accounts where AI analyzes the feelings in your diary entry and also generates an image from it.",
     "softSkills": [
       "Empathy",
       "User-centered design"
@@ -463,24 +463,24 @@
       "Account deletion",
       "Diary history management"
     ],
-    "situation": "Even after writing down the day's feelings, it is not easy to look back on them and sort them out by yourself.",
-    "task": "The goal was a web service, with user accounts, in which AI analyzes an emotion diary entry and returns the result.",
+    "situation": "Writing down the day's feelings does not make it easy to look back on them and sort them out alone.",
+    "task": "The goal was to let users write a diary entry, get the AI's analysis, and keep past entries under their account to read again.",
     "actions": [
       "Implemented sign-up, login, token refresh, account deletion, and JWT authentication middleware",
-      "Implemented the APIs and screens for writing an entry and viewing recent entries and history",
-      "Generated the emotion analysis response with an LLM, and implemented image generation from the diary content",
+      "Built the APIs and screens for writing entries and viewing recent entries and history",
+      "Generated the emotion analysis reply with an LLM, and added image generation from the diary content",
       "Stored user and diary data in SQLite",
       "Documented installation, running, and troubleshooting"
     ],
     "results": [
-      "Completed a working service that runs from sign-up to writing an entry, AI analysis, and viewing history"
+      "Finished a working service covering sign-up, diary writing, AI analysis, and history"
     ],
-    "competency": "I experienced how to put an LLM API into a service flow and how to implement token-based authentication."
+    "competency": "I learned how to fit LLM API calls into a service with user accounts and how to implement authentication with access and refresh tokens."
   },
   "weather-app": {
     "category": "Hansung University team project",
     "title": "Weather Lookup Web App",
-    "summary": "A team project web app that adds AI advice, a map, search history, and a network packet graph to city weather lookup and shows them on one screen.",
+    "summary": "A Flask web app that shows a city's weather together with AI advice, a map, search history, and a network packet graph on one screen.",
     "softSkills": [
       "Collaboration"
     ],
@@ -492,19 +492,19 @@
       "Search history",
       "Network packet count visualization"
     ],
-    "situation": "A weather lookup web app was built as a team assignment, and it had to go beyond simple lookup to show advice, a map, and even network traffic on one screen.",
-    "task": "The task was to implement a web app that adds AI advice, a map, search history, and a packet graph to city weather lookup.",
+    "situation": "The team assignment was a weather lookup web app that had to show advice, a map, and network traffic next to the weather on a single screen.",
+    "task": "The task was to bring a weather API, an LLM, and packet measurements together in a Flask server so that searching for a city shows all of them on one screen.",
     "actions": [
       "Looked up temperature, humidity, wind speed, and precipitation through a weather API",
       "Suggested similar cities when a city name is mistyped",
-      "Generated advice on activities and clothing suited to the weather with an LLM",
-      "Showed the location on a map from its coordinates, and implemented screen styling and search history",
-      "Measured packets per second with Scapy and displayed them as a graph"
+      "Generated activity and clothing advice for the weather with an LLM",
+      "Placed the location on a map from its coordinates, and implemented the page styling and search history",
+      "Measured packets per second with Scapy and plotted them as a graph"
     ],
     "results": [
-      "Completed a web app in which weather lookup, AI advice, the map, and the packet graph work on one screen"
+      "Finished a web app where weather lookup, AI advice, the map, and the packet graph work together on one screen"
     ],
-    "competency": "I learned how to bring external APIs together with Flask and the basics of network packet capture."
+    "competency": "I learned how to combine external APIs in Flask and picked up the basics of network packet capture."
   },
   "mars-rover-isaac-sim": {
     "category": "Doosan Robotics ROKEY Bootcamp",
