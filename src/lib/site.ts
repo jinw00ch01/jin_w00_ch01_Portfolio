@@ -4,8 +4,8 @@ import { htmlLang, locales, type Locale } from "@/i18n/config";
 /**
  * 사이트의 공개 주소(끝에 "/" 없음).
  *
- * 1. NEXT_PUBLIC_SITE_URL: 직접 정한 주소. 커스텀 도메인을 붙이면 이 값을 그 도메인으로 바꾼다.
- * 2. VERCEL_PROJECT_PRODUCTION_URL: Vercel 이 빌드할 때 넣어 주는 운영 주소. 따로 설정할 것이 없다.
+ * 1. NEXT_PUBLIC_SITE_URL: 직접 정한 주소. 운영 도메인과 다른 주소를 대표로 쓸 때만 넣는다.
+ * 2. VERCEL_PROJECT_PRODUCTION_URL: Vercel 이 빌드할 때 넣어 주는 운영 주소. 커스텀 도메인이 있으면 그중 가장 짧은 것(지금은 jinw00ch01.com)이 들어온다.
  * 3. 둘 다 없으면 로컬 개발 주소.
  */
 export function getSiteUrl(): string {

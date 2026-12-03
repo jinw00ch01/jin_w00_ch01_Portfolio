@@ -2,6 +2,8 @@
 
 Notion 스타일의 취업용 포트폴리오 사이트입니다. 영어, 한국어, 중국어(간체), 일본어 네 가지 언어로 볼 수 있고 기본 언어는 영어입니다. 내용은 GitHub 리포지토리를 분석해 만든 STAR 시트를 근거로 합니다.
 
+공개 주소: https://jinw00ch01.com
+
 ## 실행
 
 ```bash
@@ -143,7 +145,10 @@ Vercel 에 배포합니다. 리포지토리를 Vercel 프로젝트에 연결해 
 
 - `vercel.json`: 프레임워크(Next.js), 서버 함수 지역(서울 `icn1`), 보안 응답 헤더.
 - 처음 연결할 때: Vercel 에서 **Add New → Project** 로 이 리포지토리를 가져오고, 설정은 그대로 둔 채 **Deploy** 를 누릅니다.
-- 커스텀 도메인: Vercel 의 **Project Settings → Domains** 에서 도메인을 추가하고, 안내에 나오는 DNS 레코드를 도메인 구입처에 넣습니다. 그다음 `NEXT_PUBLIC_SITE_URL` 을 새 주소로 바꾸고 다시 배포합니다.
+- 도메인: `jinw00ch01.com` 을 Cloudflare 에서 구입해 DNS 도 Cloudflare 에서 관리합니다.
+  - Vercel 프로젝트의 **Domains** 에 `jinw00ch01.com`(Production)과 `www.jinw00ch01.com`(`jinw00ch01.com` 으로 308 리디렉션)을 등록했습니다. `jin-w00-ch01-portfolio.vercel.app` 주소도 그대로 열립니다.
+  - Cloudflare DNS 에는 `@` 와 `www` 두 이름 모두 Vercel 이 안내한 값으로 CNAME 을 넣었습니다. Proxy status 는 **DNS only**(회색) 여야 합니다. 주황색(Proxied)으로 바꾸면 Vercel 이 인증서를 받지 못합니다.
+  - 사이트 주소는 Vercel 이 빌드 때 넣어 주는 `VERCEL_PROJECT_PRODUCTION_URL`(가장 짧은 커스텀 운영 도메인)을 쓰므로 `NEXT_PUBLIC_SITE_URL` 은 비워 둡니다. 도메인을 바꾼 뒤에는 한 번 다시 배포해야 사이트맵과 대표 주소에 새 도메인이 반영됩니다.
 
 ## 환경 변수
 
@@ -151,7 +156,7 @@ Vercel 의 **Project Settings → Environment Variables** 에 넣습니다. 로�
 
 | 이름 | 용도 |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | 사이트 공개 주소. 공유 미리보기, 언어별 대체 주소, 사이트맵을 절대 주소로 만드는 데 씁니다. Vercel 에서는 비워 두면 운영 주소가 자동으로 쓰입니다. 커스텀 도메인을 붙이면 그 주소를 넣습니다. |
+| `NEXT_PUBLIC_SITE_URL` | 사이트 공개 주소. 공유 미리보기, 언어별 대체 주소, 사이트맵을 절대 주소로 만드는 데 씁니다. Vercel 에서는 비워 두면 운영 도메인(지금은 `jinw00ch01.com`)이 자동으로 쓰입니다. 다른 주소를 대표 주소로 쓰고 싶을 때만 넣습니다. |
 | `RESEND_API_KEY` | 문의 메일 전송용 Resend 키. |
 | `CONTACT_TO_EMAIL` | 문의를 받을 주소. 도메인 인증 전에는 Resend 에 가입한 주소만 받을 수 있습니다. |
 | `CONTACT_FROM_EMAIL` | (선택) 보내는 주소. 비워 두면 Resend 의 시험용 주소로 보냅니다. |
