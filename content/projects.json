@@ -348,6 +348,15 @@
         "caption": "노드 구성도. 웹에서 넣은 주문은 Supabase를 거쳐 작업 관리 노드로 들어가고, 작업 관리 노드가 인식 노드와 로봇 제어 노드를 부릅니다."
       },
       {
+        "id": "dataset-labeling",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/dataset-labeling.png",
+        "width": 1297,
+        "height": 972,
+        "section": "action",
+        "caption": "Roboflow에서 라벨링을 마친 이미지 목록. 견과류마다 외곽을 따라 종류별 색으로 표시했고, 떨어져 있는 장면과 붙어 있는 장면을 함께 담았습니다."
+      },
+      {
         "id": "detection-samples-obb",
         "type": "image",
         "src": "/projects/voice-nut-pick-and-place/detection-samples-obb.jpg",
@@ -451,6 +460,16 @@
         "section": "action",
         "wide": true,
         "caption": "지금 집는 견과류의 종류에 따라 화면의 지형과 색이 바뀝니다."
+      },
+      {
+        "id": "inventory-logs",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/inventory-logs.png",
+        "width": 1646,
+        "height": 787,
+        "section": "action",
+        "wide": true,
+        "caption": "Supabase의 재고 변경 이력. 집기에 성공할 때마다 한 행이 쌓이고, 처음 집은 것과 검증 단계에서 다시 집은 것이 사유로 구분됩니다."
       },
       {
         "id": "conveyor-event-gate",

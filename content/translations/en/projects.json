@@ -184,6 +184,7 @@
       "system-architecture": "System architecture. The web app and the robot are connected through Supabase, and the detection model runs in a Docker container.",
       "service-flow-timeline": "Order processing flow. It moves through standby, voice input, recommendation, dispatch, the task loop, verification, and completion.",
       "node-architecture": "Node architecture. An order placed on the web goes through Supabase to the task manager node, which calls the perception node and the robot control node.",
+      "dataset-labeling": "Images labeled in Roboflow. Each nut is outlined in a color for its type, and the set mixes scenes where the nuts are apart with scenes where they touch.",
       "detection-samples-obb": "Test predictions from the oriented box model. Boxes tilt with each nut, and touching nuts are separated one by one. The top row comes from a capture session not used in training.",
       "perception-pipeline": "Perception pipeline. Oriented boxes are detected in the color image and duplicates are removed, then depth and the hand-eye transform give the position in the robot base frame and the grip angle.",
       "robodk-safety-zone": "The robot and workbench were loaded into RoboDK to check the workspace. The red boxes are the danger zones.",
@@ -195,6 +196,7 @@
       "verification-flow": "Verification after a pick. Everything is detected again to see whether the count of the target type went down, and if it did not, the retry policy takes over.",
       "web-ui-idle-and-working": "Web screens. The left one waits for the wake word, and the right one shows the spoken order, the recommended combination, and the nut being picked while the robot works.",
       "web-ui-nut-themes": "The terrain and colors on screen change with the type of nut being picked.",
+      "inventory-logs": "Stock change log in Supabase. Each successful pick adds a row, and the reason column tells first picks from refill picks made during verification.",
       "conveyor-event-gate": "Conveyor event gate. The conveyor runs for a set time only when the robot is inside the place area and the gripper has opened.",
       "detection-aabb-per-class": "Per-class test metrics of the first model (axis-aligned boxes). Cashew recall lagged behind the other types.",
       "detection-obb-per-class": "Per-class test metrics of the oriented box model. Cashew recall rose to the level of the other types."
