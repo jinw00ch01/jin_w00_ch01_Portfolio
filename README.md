@@ -22,6 +22,7 @@ Next.js(App Router), TypeScript, Tailwind CSS v4. 모든 페이지는 빌드할 
 ## 폴더 구조
 
 ```
+public/projects/<slug>/      프로젝트 상세 페이지에 넣는 그림과 짧은 영상
 content/                     사이트에 실리는 내용 (콘텐츠 담당)
   projects.json              프로젝트 목록. 한국어 원본
   profile.json               소개, 학력, 링크, 기술 스택. 한국어 원본
@@ -30,7 +31,7 @@ src/
   app/[lang]/                페이지. 주소가 /en, /ko, /zh, /ja 로 시작
     page.tsx                 홈
     projects/page.tsx        프로젝트 데이터베이스 (갤러리·표, 분야 필터)
-    projects/[slug]/page.tsx 프로젝트 상세 (속성 + STAR 본문)
+    projects/[slug]/page.tsx 프로젝트 상세 (영상 + 속성 + STAR 본문과 그림)
     skills/page.tsx          기술 스택
     contact/page.tsx         연락처와 문의 양식
   app/api/contact/route.ts   문의 양식이 호출하는 주소 (백엔드 담당)
@@ -64,11 +65,44 @@ STAR 시트의 한 행이 배열의 한 항목입니다. 타입 정의는 `src/l
 | `situation`, `task` | 내용_상황(S), 내용_목표/문제/과업(T) | 문자열 |
 | `actions`, `results` | 내용_행동(A), 내용_결과(R) | 문자열 배열. 글머리표 하나가 항목 하나 |
 | `competency` | 내용_획득역량(C) | 문자열 |
-| `links` | | `{ "repo": "...", "demo": "...", "video": "..." }`. 없는 것은 생략 |
+| `links` | | `{ "repo": "...", "demo": "...", "video": "..." }`. 없는 것은 생략. `video` 가 YouTube 주소면 상세 페이지 맨 위에 영상이 들어감 |
+| `media` | | 본문에 넣는 사진, 도식, 짧은 영상의 배열. 없으면 생략. 아래 "그림과 영상" 참고 |
 
 STAR 다섯 칸이 모두 비어 있으면 상세 페이지에 "정리하는 중" 안내가 나옵니다.
 
 `featured` 가 `true` 인 프로젝트는 홈에서 분야별로 묶여 나옵니다. 분야마다 비중이 비슷해 보이도록 개수를 맞춰 주세요. 프로젝트 목록은 주소의 `?sector=<분야>` 와 `?view=table` 로 분야와 보기 방식을 지정할 수 있습니다.
+
+### 그림과 영상: `media`
+
+파일은 `public/projects/<slug>/` 에 두고, `content/projects.json` 의 `media` 에 한 장씩 적습니다. 타입 정의는 `src/lib/types.ts` 의 `ProjectMedia` 입니다.
+
+```json
+{
+  "id": "system-architecture",
+  "type": "image",
+  "src": "/projects/fairy-pancake-workshop/system-architecture.jpg",
+  "width": 852,
+  "height": 375,
+  "section": "task",
+  "wide": true,
+  "caption": "시스템 구성도. ..."
+}
+```
+
+| 필드 | 형식 |
+| --- | --- |
+| `id` | 영문 소문자, 숫자, 하이픈. 한 프로젝트 안에서 중복 금지. 번역 파일이 이 값으로 설명을 찾음 |
+| `type` | `image`(jpg, png, webp) 또는 `clip`(mp4). `clip` 은 소리 없이 되풀이해 재생됨 |
+| `src` | `/projects/<slug>/파일이름`. 파일 이름도 영문 소문자, 숫자, 하이픈 |
+| `poster` | `clip` 이 재생되기 전에 보이는 그림. `clip` 에는 필수 |
+| `width`, `height` | 원본 픽셀 수 |
+| `section` | `situation`, `task`, `action`, `result` 중 하나. 그 구역의 글 바로 아래에 나옴 |
+| `wide` | `true` 면 본문 폭을 다 씀. 생략하면 넓은 화면에서 두 장씩 나란히 놓임 |
+| `caption` | 그림 아래 설명. 대체 텍스트로도 쓰임 |
+
+- 움직이는 장면은 GIF 대신 mp4 로 바꿔 `clip` 으로 넣습니다. 용량이 훨씬 작습니다.
+- 다른 사람 얼굴이 나온 사진은 그 부분을 잘라 내거나 쓰지 않습니다.
+- 설명에도 본문과 같은 규칙을 적용합니다. 구체적인 수치는 넣지 않습니다.
 
 ### 번역: `content/translations/{en,zh,ja}/projects.json`
 
@@ -84,6 +118,8 @@ slug 를 키로 하고, 번역할 필드만 적습니다. 적지 않은 필드�
 ```
 
 번역할 수 있는 필드는 `category`, `role`, `title`, `summary`, `softSkills`, `hardSkills`, `competencies`, `situation`, `task`, `actions`, `results`, `competency` 입니다. 배열은 통째로 바뀝니다.
+
+그림 설명은 `"media": { "<id>": "번역한 설명" }` 으로 적습니다. 빠진 id 는 한국어 설명이 그대로 나옵니다.
 
 ### 프로필: `content/profile.json`
 
