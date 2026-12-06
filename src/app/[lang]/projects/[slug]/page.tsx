@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MediaGrid, VideoEmbed } from "@/components/media";
 import { Callout, PageBody, PageHeader, SectionHeading } from "@/components/page";
 import { sectorColors, Tag } from "@/components/tag";
 import { locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { requireLocale } from "@/i18n/server";
-import { formatPeriod, getProject, getProjects, getProjectSlugs, hasStar } from "@/lib/content";
+import {
+  formatPeriod,
+  getProject,
+  getProjects,
+  getProjectSlugs,
+  hasStar,
+  youtubeId,
+} from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
+import type { MediaSection } from "@/lib/types";
 
 type Props = PageProps<"/[lang]/projects/[slug]">;
 
@@ -78,6 +87,9 @@ export default async function ProjectPage({ params }: Props) {
     { href: project.links.demo, label: labels.links.demo },
     { href: project.links.video, label: labels.links.video },
   ].filter((link): link is { href: string; label: string } => Boolean(link.href));
+  const videoId = youtubeId(project.links.video);
+  const mediaIn = (section: MediaSection) =>
+    (project.media ?? []).filter((item) => item.section === section);
 
   return (
     <PageBody>
@@ -87,6 +99,8 @@ export default async function ProjectPage({ params }: Props) {
         </Link>
       </nav>
       <PageHeader icon={project.icon ?? "📄"} title={project.title} description={project.summary} />
+
+      {videoId && <VideoEmbed id={videoId} title={`${labels.links.video}: ${project.title}`} />}
 
       <dl className="border-y border-line py-2">
         <Property label={labels.properties.sector}>
@@ -136,24 +150,28 @@ export default async function ProjectPage({ params }: Props) {
             <>
               <SectionHeading>{labels.sections.situation}</SectionHeading>
               <p>{project.situation}</p>
+              <MediaGrid items={mediaIn("situation")} />
             </>
           )}
           {project.task && (
             <>
               <SectionHeading>{labels.sections.task}</SectionHeading>
               <p>{project.task}</p>
+              <MediaGrid items={mediaIn("task")} />
             </>
           )}
           {project.actions.length > 0 && (
             <>
               <SectionHeading>{labels.sections.action}</SectionHeading>
               <Bullets items={project.actions} />
+              <MediaGrid items={mediaIn("action")} />
             </>
           )}
           {project.results.length > 0 && (
             <>
               <SectionHeading>{labels.sections.result}</SectionHeading>
               <Bullets items={project.results} />
+              <MediaGrid items={mediaIn("result")} />
             </>
           )}
           {project.competency && (

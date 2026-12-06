@@ -273,26 +273,52 @@
       "Gripper-based tool changing",
       "Protective and emergency stop detection and recovery",
       "Customer kiosk and admin dashboard",
-      "Central coordinate management and per-step standalone tools"
+      "Central coordinate management and per-step standalone tools",
+      "Requirements and test design following the V-model",
+      "Safety zone setup for a collaborative workspace"
     ],
-    "situation": "Gripping, pressing, flipping, squeezing, and sprinkling are all different motions, more than a single end effector could easily cover. The dough is soft and takes a different shape each time, so position control alone could not handle it. The robot works next to people, so it needed a way to carry on after a stop, and customers and staff needed screens to order and watch without touching the robot.",
-    "task": "The goal was for one robot to finish the whole process by switching tools, while ordering, progress tracking, and stop recovery happen from web screens without anyone touching the robot.",
+    "situation": "Cooking pancakes keeps a person at the grill the whole time, the hot plate is a hazard, and toppings make the process more involved. Handing the job to a robot was not simple either: gripping, pressing, flipping, squeezing, and sprinkling are all different motions, more than a single end effector could easily cover. The dough is soft and takes a different shape each time, so position control alone could not handle it. The robot works next to people, so it needed a way to carry on after a stop, and customers and staff needed screens to order and watch without touching the robot.",
+    "task": "The goal was for one robot to finish the whole process by switching tools, while ordering, progress tracking, and stop recovery happen from web screens without anyone touching the robot. The requirements were split into order intake, real-time feedback, tool use, repeated work, extra work for toppings, exception handling, and safety, and following the V-model each one was paired with the test stage that would check it.",
     "actions": [
+      "Followed the V-model from requirements, system architecture, and flow chart and screen design through implementation to unit, integration, system, and acceptance testing",
       "Built a tool-changing structure in which the robot picks up, uses, and puts back the tongs, press, spatula, sauce bottle, and powder shaker itself, using combinations of gripper width presets",
       "Made the press push with a target force, and made the flip stay against the grill surface at low stiffness before turning the pancake with a fast swing and a spline sweep",
       "Dispensed sauce by squeezing the bottle with the gripper along a spiral path, and sprinkled powder by turning the shaker over and shaking it periodically",
+      "Tuned each step in unit tests: the grip and tong placement for holding the dough, the pressing force, the path for setting down the plate, the spatula coordinates, the squeeze on the sauce bottle, and the axes and range for shaking the powder",
       "Merged the per-step scripts that had been run separately, refactored them into helpers, managers, and tasks layers, and kept the coordinates in one place",
       "Built the Firebase backend that links the web and the robot, a customer kiosk with topping selection, progress animation, and voice guidance, and an admin dashboard for ordering, pausing, and releasing stops",
+      "Split the backend into a task node and a control node so that pause and resume commands still get through while a motion is running",
       "Detected protective and emergency stops by polling the robot state, and added staged recovery, gripper state restoration, and motion retry",
+      "Divided the workspace into a reduced collision sensitivity zone, a space limit zone, and a collaborative workspace, with a lower force limit and higher collision sensitivity where people share the space",
       "Wrote development tools such as standalone step runners, automatic Tool/TCP verification, and a robot monitor GUI"
     ],
     "results": [
       "Demonstrated the whole process on the real robot, from web order to completion",
       "Pause and resume, and recovery after real contact and emergency stops, work on the real robot",
+      "Confirmed the recovery procedure in system testing: a detected collision raises an error notice on the kiosk, an admin clears it from the admin screen, and the kiosk returns to the customer screen",
+      "Summarized the path from project background to safety zone acceptance testing in a presentation deck and a demo video",
       "Documented requirements, architecture, process flow, safety and recovery, testing, and a retrospective",
       "Recorded the limits: no unit tests or CI, reliance on taught coordinates, and no web authentication"
     ],
-    "competency": "I designed force control and stop recovery for a collaborative robot myself, and saw that keeping robot calls in one place makes it easier to add exception handling."
+    "competency": "I designed force control and stop recovery for a collaborative robot myself, and saw that keeping robot calls in one place makes it easier to add exception handling.",
+    "media": {
+      "system-architecture": "System architecture. The web screens and the control PC talk through Firebase over Wi-Fi, and the control PC connects to the robot and gripper over Ethernet.",
+      "flow-chart": "Process flow chart. It starts with a web order and goes through dough placement, pressing, plate setting, flipping, plating, sauce, and powder.",
+      "node-architecture": "Node architecture. The task node owns the tool manager and the per-step tasks, and every robot call goes through IOManager.",
+      "kiosk-robot-sync": "The kiosk progress screen (bottom right) advances together with the robot. The demo used a model pancake made of yellow clay.",
+      "kiosk-order": "Kiosk order screens. The customer picks eat-in or takeout on the start screen, then chooses syrup and powder.",
+      "kiosk-progress": "Kiosk progress screens. The picture and message change at each step, from order confirmation to sprinkling powder.",
+      "plate-good-case": "Plate setting. The motion was simplified so the plate no longer touches the other tools.",
+      "flip-to-plate": "The spatula lifts the pancake, flips it, and moves it to the plate.",
+      "spatula-coordinates": "Points tried on a grid while finding the spatula coordinates.",
+      "topping": "The powder shaker is tilted over the plate and shaken. The sauce was applied in the previous step.",
+      "press-force-profile": "Force record during pressing. After touching the dough, the press pushes to the target force and holds it, then lifts and shakes the tool off.",
+      "backend-threads": "Threads and nodes in the backend: a main thread reading the command queue, a task thread running the process, a thread checking robot state, and a thread spinning the control node.",
+      "safety-zones": "Safety zones. Blue is the reduced collision sensitivity zone, red is the space limit zone, and yellow is the collaborative workspace.",
+      "admin-recovery": "The kiosk error notice and the admin screen when a collision is detected.",
+      "final-plate": "The plate at the end of the process, with sauce and powder on the model pancake.",
+      "ui-cobot-integration": "Integration test: checking that an order sent from the web screen moves the robot."
+    }
   },
   "dacon-afda-dashcam": {
     "category": "Competition",

@@ -5,7 +5,35 @@ export type SectorId = (typeof sectorIds)[number];
 export type ProjectLinks = {
   repo?: string;
   demo?: string;
+  /** YouTube 주소를 넣으면 상세 페이지 맨 위에 영상이 들어간다. */
   video?: string;
+};
+
+/** 그림을 놓을 수 있는 본문 구역. 그 구역의 글 바로 아래에 나온다. */
+export const mediaSections = ["situation", "task", "action", "result"] as const;
+export type MediaSection = (typeof mediaSections)[number];
+
+/** image 는 사진이나 도식, clip 은 소리 없이 되풀이해 재생하는 짧은 영상(mp4) */
+export const mediaTypes = ["image", "clip"] as const;
+export type MediaType = (typeof mediaTypes)[number];
+
+/** 상세 페이지 본문에 넣는 그림 한 장 */
+export type ProjectMedia = {
+  /** 번역 파일에서 설명을 찾는 키. 한 프로젝트 안에서 겹치면 안 된다. */
+  id: string;
+  type: MediaType;
+  /** public/ 아래 경로. "/projects/<slug>/파일" 형태 */
+  src: string;
+  /** clip 이 재생되기 전에 보이는 그림. clip 에는 꼭 넣는다. */
+  poster?: string;
+  /** 원본의 가로·세로 픽셀 수. 자리를 미리 잡는 데 쓴다. */
+  width: number;
+  height: number;
+  section: MediaSection;
+  /** true 면 본문 폭을 다 쓰고, 아니면 넓은 화면에서 두 장씩 나란히 놓인다. */
+  wide?: boolean;
+  /** 그림 아래 설명. 대체 텍스트로도 쓴다. */
+  caption: string;
 };
 
 /**
@@ -51,6 +79,8 @@ export type Project = {
   /** (내용_획득역량(C)) */
   competency: string;
   links: ProjectLinks;
+  /** 본문에 넣는 사진, 도식, 짧은 영상. 없으면 생략 */
+  media?: ProjectMedia[];
 };
 
 /** 번역 파일에서 덮어쓸 수 있는 프로젝트 필드 */
@@ -70,7 +100,10 @@ export const translatableProjectKeys = [
 ] as const;
 export type ProjectTranslation = Partial<
   Pick<Project, (typeof translatableProjectKeys)[number]>
->;
+> & {
+  /** 그림 설명은 그림의 id 로 찾아 덮어쓴다. */
+  media?: Record<string, string>;
+};
 
 export type SkillGroup = {
   id: string;

@@ -1,5 +1,7 @@
 import { sourceLocale, type Locale } from "@/i18n/config";
 import {
+  mediaSections,
+  mediaTypes,
   sectorIds,
   translatableProjectKeys,
   type Profile,
@@ -33,10 +35,48 @@ const profileTranslations: Record<TranslatedLocale, ProfileTranslation> = {
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const periodPattern = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;
+const mediaPathPattern = /^\/projects\/[a-z0-9-]+\/[a-z0-9-]+\.(jpg|png|webp|mp4)$/;
+
+/** 프로젝트의 media 를 검사하고, 번역 검사에 쓸 id 목록을 돌려준다. */
+function checkMedia(project: Project, where: string): Set<string> {
+  const ids = new Set<string>();
+  for (const item of project.media ?? []) {
+    const at = `${where} media "${item.id ?? "id 없음"}"`;
+    if (!item.id || !slugPattern.test(item.id)) {
+      throw new Error(`${at}: id 는 영문 소문자, 숫자, 하이픈만 쓸 수 있습니다.`);
+    }
+    if (ids.has(item.id)) {
+      throw new Error(`${at}: id 가 중복되었습니다.`);
+    }
+    ids.add(item.id);
+    if (!mediaTypes.includes(item.type)) {
+      throw new Error(`${at}: type 은 ${mediaTypes.join(", ")} 중 하나여야 합니다.`);
+    }
+    if (!mediaSections.includes(item.section)) {
+      throw new Error(`${at}: section 은 ${mediaSections.join(", ")} 중 하나여야 합니다.`);
+    }
+    for (const path of item.type === "clip" ? [item.src, item.poster] : [item.src]) {
+      if (!path || !mediaPathPattern.test(path)) {
+        throw new Error(`${at}: 파일 경로는 "/projects/<slug>/파일이름.확장자" 형태여야 합니다.`);
+      }
+    }
+    if (item.type === "clip" !== item.src.endsWith(".mp4")) {
+      throw new Error(`${at}: clip 은 mp4, image 는 jpg·png·webp 파일이어야 합니다.`);
+    }
+    if (!(item.width > 0) || !(item.height > 0)) {
+      throw new Error(`${at}: width 와 height 는 원본 픽셀 수여야 합니다.`);
+    }
+    if (!item.caption) {
+      throw new Error(`${at}: caption 이 비어 있습니다.`);
+    }
+  }
+  return ids;
+}
 
 /** content/projects.json 을 읽으면서 형식을 검사한다. 어긋나면 빌드가 멈춘다. */
 function loadProjects(): Project[] {
   const seen = new Set<string>();
+  const mediaIds = new Map<string, Set<string>>();
   const projects = (projectsSource as unknown[]).map((raw, index) => {
     const project = raw as Project;
     const where = `content/projects.json[${index}] (${project.slug ?? "slug 없음"})`;
@@ -59,14 +99,19 @@ function loadProjects(): Project[] {
         throw new Error(`${where}: ${key} 는 "YYYY-MM" 또는 "YYYY-MM-DD" 형식이거나 null 이어야 합니다.`);
       }
     }
+    mediaIds.set(project.slug, checkMedia(project, where));
     return project;
   });
   for (const [locale, table] of Object.entries(projectTranslations)) {
-    for (const slug of Object.keys(table)) {
+    for (const [slug, translation] of Object.entries(table)) {
+      const file = `content/translations/${locale}/projects.json`;
       if (!seen.has(slug)) {
-        throw new Error(
-          `content/translations/${locale}/projects.json: "${slug}" 에 해당하는 프로젝트가 없습니다.`,
-        );
+        throw new Error(`${file}: "${slug}" 에 해당하는 프로젝트가 없습니다.`);
+      }
+      for (const id of Object.keys(translation.media ?? {})) {
+        if (!mediaIds.get(slug)?.has(id)) {
+          throw new Error(`${file}: "${slug}" 에 media "${id}" 가 없습니다.`);
+        }
       }
     }
   }
@@ -85,12 +130,17 @@ function localizeProject(project: Project, locale: Locale): Project {
   if (locale === sourceLocale) return project;
   const translation = projectTranslations[locale][project.slug];
   if (!translation) return project;
-  const overrides: ProjectTranslation = {};
+  const overrides: Partial<Project> = {};
   for (const key of translatableProjectKeys) {
     const value = translation[key];
     if (hasValue(value)) Object.assign(overrides, { [key]: value });
   }
-  return { ...project, ...overrides };
+  const captions = translation.media;
+  const media = project.media?.map((item) => ({
+    ...item,
+    caption: captions?.[item.id] || item.caption,
+  }));
+  return { ...project, ...overrides, ...(media && { media }) };
 }
 
 export function getProjects(locale: Locale): Project[] {
@@ -126,6 +176,15 @@ export function getProfile(locale: Locale): Profile {
     ...overrides,
     skills: profile.skills.map((group) => ({ ...group, ...skills?.[group.id] })),
   };
+}
+
+/** YouTube 주소에서 영상 id 를 꺼낸다. YouTube 주소가 아니면 undefined */
+export function youtubeId(url: string | undefined): string | undefined {
+  if (!url) return undefined;
+  const match = url.match(
+    /^https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})(?:[?&#]|$)/,
+  );
+  return match?.[1];
 }
 
 /** STAR 본문이 하나라도 채워졌는지 여부 */

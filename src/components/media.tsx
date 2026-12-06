@@ -1,0 +1,99 @@
+import Image from "next/image";
+import type { ProjectMedia } from "@/lib/types";
+
+/** 상세 페이지 맨 위에 넣는 YouTube 영상. 쿠키를 쓰지 않는 주소로 불러온다. */
+export function VideoEmbed({ id, title }: { id: string; title: string }) {
+  return (
+    <div className="mb-8 overflow-hidden rounded-lg bg-surface shadow-card">
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${id}`}
+        title={title}
+        loading="lazy"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+        className="block aspect-video w-full border-0"
+      />
+    </div>
+  );
+}
+
+type Placement = "wide" | "half" | "alone";
+
+const placementClass: Record<Placement, string | undefined> = {
+  wide: "sm:col-span-2",
+  half: undefined,
+  // 짝이 없는 좁은 그림은 한 줄을 차지하되 가운데에 반 폭으로 놓는다.
+  alone: "sm:col-span-2 sm:mx-auto sm:w-1/2",
+};
+
+/** 넓은 화면의 두 칸짜리 줄에서 각 그림이 놓일 자리를 정한다. */
+function place(items: ProjectMedia[]): Placement[] {
+  const placements: Placement[] = [];
+  let column = 0;
+  items.forEach((item, index) => {
+    if (item.wide) {
+      placements.push("wide");
+      column = 0;
+      return;
+    }
+    const next = items[index + 1];
+    if (column === 0 && (!next || next.wide)) {
+      placements.push("alone");
+      return;
+    }
+    placements.push("half");
+    column = column === 0 ? 1 : 0;
+  });
+  return placements;
+}
+
+function Figure({ item, placement }: { item: ProjectMedia; placement: Placement }) {
+  const wide = placement === "wide";
+  return (
+    <figure className={placementClass[placement]}>
+      {item.type === "clip" ? (
+        <video
+          width={item.width}
+          height={item.height}
+          poster={item.poster}
+          aria-label={item.caption}
+          autoPlay
+          loop
+          muted
+          playsInline
+          controls
+          preload="metadata"
+          className="block h-auto w-full rounded-md bg-surface shadow-card"
+        >
+          <source src={item.src} type="video/mp4" />
+        </video>
+      ) : (
+        <a href={item.src} target="_blank" rel="noreferrer" className="block">
+          <Image
+            src={item.src}
+            alt={item.caption}
+            width={item.width}
+            height={item.height}
+            sizes={wide ? "(min-width: 768px) 688px, 100vw" : "(min-width: 640px) 336px, 100vw"}
+            className="block h-auto w-full rounded-md bg-surface shadow-card"
+          />
+        </a>
+      )}
+      <figcaption className="mt-2 text-center text-xs leading-5 text-muted">{item.caption}</figcaption>
+    </figure>
+  );
+}
+
+/** 본문 한 구역 아래에 놓는 그림 묶음. 넓은 화면에서는 두 장씩 나란히 놓인다. */
+export function MediaGrid({ items }: { items: ProjectMedia[] }) {
+  if (items.length === 0) return null;
+  const placements = place(items);
+  return (
+    <div className="mt-5 grid grid-cols-1 items-start gap-x-4 gap-y-6 sm:grid-cols-2">
+      {items.map((item, index) => (
+        <Figure key={item.id} item={item} placement={placements[index]} />
+      ))}
+    </div>
+  );
+}

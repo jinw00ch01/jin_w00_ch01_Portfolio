@@ -448,7 +448,7 @@
       "ROS 2 Humble",
       "Python",
       "Doosan M0609",
-      "Digital I/O Gripper",
+      "OnRobot RG2 (Digital I/O)",
       "Firebase Realtime Database",
       "HTML/CSS/JavaScript",
       "Web Speech API"
@@ -459,29 +459,194 @@
       "그리퍼 기반 도구 교환",
       "보호정지·비상정지 감지와 복구",
       "고객 키오스크와 관리자 대시보드",
-      "좌표 중앙 관리와 단계별 단독 실행 도구"
+      "좌표 중앙 관리와 단계별 단독 실행 도구",
+      "V 모델에 따른 요구사항·테스트 설계",
+      "협동 작업 공간의 안전 구역 설정"
     ],
-    "situation": "집기, 누르기, 뒤집기, 짜기, 뿌리기는 동작이 저마다 달라 말단 장치 하나로 감당하기 어려웠습니다. 반죽은 무르고 매번 모양이 달라 위치 제어만으로는 다룰 수 없었습니다. 사람 옆에서 움직이는 로봇이라 멈춘 뒤 이어서 작업하는 절차가 필요했고, 고객과 관리자가 로봇을 직접 만지지 않고 주문하고 지켜볼 화면도 있어야 했습니다.",
-    "task": "로봇 한 대가 도구를 바꿔 가며 전 공정을 마치고, 주문, 진행 확인, 정지 후 복구는 로봇에 손대지 않고 웹 화면에서 할 수 있게 만드는 것이 목표였습니다.",
+    "situation": "팬케이크를 굽는 자리에는 사람이 늘 붙어 있어야 하고, 불판은 뜨거워 위험하며, 토핑이 붙으면 조리 과정이 더 복잡해집니다. 이 일을 로봇에 맡기려 해도 집기, 누르기, 뒤집기, 짜기, 뿌리기는 동작이 저마다 달라 말단 장치 하나로 감당하기 어려웠습니다. 반죽은 무르고 매번 모양이 달라 위치 제어만으로는 다룰 수 없었습니다. 사람 옆에서 움직이는 로봇이라 멈춘 뒤 이어서 작업하는 절차가 필요했고, 고객과 관리자가 로봇을 직접 만지지 않고 주문하고 지켜볼 화면도 있어야 했습니다.",
+    "task": "로봇 한 대가 도구를 바꿔 가며 전 공정을 마치고, 주문, 진행 확인, 정지 후 복구는 로봇에 손대지 않고 웹 화면에서 할 수 있게 만드는 것이 목표였습니다. 요구사항은 주문 접수, 실시간 피드백, 도구 사용, 반복 작업, 토핑에 따른 추가 작업, 예외 대응, 안전으로 나눠 세웠고, V 모델에 따라 요구사항마다 확인할 테스트 단계를 정했습니다.",
     "actions": [
+      "요구사항 정의, 시스템 구성, 순서도와 화면 설계, 구현, 단위·통합·시스템·인수 테스트를 V 모델 순서로 진행",
       "그리퍼 폭 프리셋을 조합해 집게, 프레스, 뒤집개, 소스병, 가루통을 로봇이 직접 집어 쓰고 제자리에 돌려놓는 도구 교환 구조 구현",
       "프레스는 목표 힘으로 누르게 하고, 뒤집기는 낮은 강성으로 그릴 면에 밀착한 뒤 빠른 스윙과 스플라인 스윕으로 넘기게 구현",
       "소스는 그리퍼로 병을 조이며 나선 경로로 뿌리고, 가루는 통을 뒤집어 주기적으로 흔들어 뿌리도록 구현",
+      "단계별 단위 테스트에서 반죽을 잡는 그립과 집게 배치, 프레스가 누르는 힘, 접시를 놓는 경로, 뒤집개 좌표, 소스병을 누르는 힘, 가루통을 흔드는 축과 범위를 조정",
       "단계별로 따로 돌던 스크립트를 합친 뒤 helpers, managers, tasks 계층으로 리팩터링하고 좌표를 한 곳에서 관리",
       "Firebase로 웹과 로봇을 잇는 백엔드, 토핑 선택·진행 애니메이션·음성 안내가 있는 고객 키오스크, 주문·일시정지·정지 해제를 하는 관리자 대시보드 구현",
+      "백엔드를 태스크 노드와 제어 노드로 나눠, 모션이 도는 중에도 일시정지와 재개 명령이 전달되도록 구성",
       "로봇 상태를 폴링해 보호정지와 비상정지를 감지하고, 단계적 복구, 그리퍼 상태 복원, 모션 재시도 구현",
+      "작업 공간을 충돌 민감도 감소 구역, 공간 제한 구역, 협업 작업 공간으로 나누고, 사람과 함께 쓰는 공간은 힘 제한을 낮추고 충돌 민감도를 높여 설정",
       "단계 단독 실행, Tool/TCP 자동 검증, 로봇 모니터 GUI 같은 개발 지원 도구 작성"
     ],
     "results": [
       "웹 주문부터 완료까지 전 공정을 실제 로봇으로 시연",
       "일시정지와 재개, 실제 접촉과 비상정지 뒤의 복구가 실제 로봇에서 동작",
+      "충돌이 감지되면 키오스크에 오류 알림을 띄우고, 관리자가 관리자 화면에서 해제한 뒤 고객 화면으로 돌아가는 복구 절차를 시스템 테스트에서 확인",
+      "기획 배경부터 안전 구역 인수 테스트까지의 과정을 발표 자료와 시연 영상으로 정리",
       "요구사항, 아키텍처, 공정 흐름, 안전·복구, 테스트, 회고를 문서로 정리",
       "단위 테스트와 CI가 없고, 티칭 좌표에 의존하며, 웹 인증이 없다는 한계를 기록"
     ],
     "competency": "협동로봇의 힘 제어와 정지 후 복구를 직접 설계했고, 로봇 호출을 한 곳으로 모아 두면 예외 처리를 늘리기 쉽다는 것을 확인했습니다.",
     "links": {
-      "repo": "https://github.com/jinw00ch01/ROKEY7_FIRST_PROJECT"
-    }
+      "repo": "https://github.com/jinw00ch01/ROKEY7_FIRST_PROJECT",
+      "video": "https://youtu.be/jMjsvoHvxIU"
+    },
+    "media": [
+      {
+        "id": "system-architecture",
+        "type": "image",
+        "src": "/projects/fairy-pancake-workshop/system-architecture.jpg",
+        "width": 852,
+        "height": 375,
+        "section": "task",
+        "wide": true,
+        "caption": "시스템 구성도. 웹 화면과 제어 PC는 Firebase를 사이에 두고 무선으로, 제어 PC와 로봇·그리퍼는 이더넷으로 이어집니다."
+      },
+      {
+        "id": "flow-chart",
+        "type": "image",
+        "src": "/projects/fairy-pancake-workshop/flow-chart.jpg",
+        "width": 537,
+        "height": 470,
+        "section": "task",
+        "caption": "공정 순서도. 웹 주문에서 시작해 반죽 배치, 누르기, 접시 세팅, 뒤집기, 플레이팅, 소스, 가루 순서로 진행합니다."
+      },
+      {
+        "id": "node-architecture",
+        "type": "image",
+        "src": "/projects/fairy-pancake-workshop/node-architecture.png",
+        "width": 2048,
+        "height": 2027,
+        "section": "task",
+        "wide": true,
+        "caption": "노드 구성도. 태스크 노드 아래에 도구 관리자와 단계별 태스크가 있고, 로봇 호출은 모두 IOManager를 거칩니다."
+      },
+      {
+        "id": "kiosk-robot-sync",
+        "type": "clip",
+        "src": "/projects/fairy-pancake-workshop/kiosk-robot-sync.mp4",
+        "poster": "/projects/fairy-pancake-workshop/kiosk-robot-sync.jpg",
+        "width": 720,
+        "height": 404,
+        "section": "action",
+        "wide": true,
+        "caption": "키오스크 진행 화면(오른쪽 아래)과 로봇 공정이 함께 넘어갑니다. 시연에는 노란색 점토로 만든 모형 팬케이크를 썼습니다."
+      },
+      {
+        "id": "kiosk-order",
+        "type": "image",
+        "src": "/projects/fairy-pancake-workshop/kiosk-order.jpg",
+        "width": 1728,
+        "height": 498,
+        "section": "action",
+        "wide": true,
+        "caption": "키오스크 주문 화면. 시작 화면에서 먹고 가기나 포장을 고른 뒤 시럽과 가루를 고릅니다."
+      },
+      {
+        "id": "kiosk-progress",
+        "type": "image",
+        "src": "/projects/fairy-pancake-workshop/kiosk-progress.jpg",
+        "width": 1534,
+        "height": 418,
+        "section": "action",
+        "wide": true,
+        "caption": "키오스크 진행 화면. 주문 확인부터 가루 뿌리기까지 단계가 바뀔 때마다 그림과 문구가 바뀝니다."
+      },
+      {
+        "id": "plate-good-case",
+        "type": "image",
+        "src": "/projects/fairy-pancake-workshop/plate-good-case.jpg",
+        "width": 985,
+        "height": 720,
+        "section": "action",
+        "caption": "접시 세팅. 접시가 다른 도구에 닿지 않도록 모션을 간결하게 고쳤습니다."
+      },
+      {
+        "id": "flip-to-plate",
+        "type": "clip",
+        "src": "/projects/fairy-pancake-workshop/flip-to-plate.mp4",
+        "poster": "/projects/fairy-pancake-workshop/flip-to-plate.jpg",
+        "width": 608,
+        "height": 404,
+        "section": "action",
+        "caption": "뒤집개로 팬케이크를 떠서 뒤집고 접시로 옮깁니다."
+      },
+      {
+        "id": "spatula-coordinates",
+        "type": "image",
+        "src": "/projects/fairy-pancake-workshop/spatula-coordinates.jpg",
+        "width": 1280,
+        "height": 721,
+        "section": "action",
+        "caption": "뒤집개 좌표를 잡으려고 격자 위에서 시도한 지점을 표시했습니다."
+      },
+      {
+        "id": "topping",
+        "type": "clip",
+        "src": "/projects/fairy-pancake-workshop/topping.mp4",
+        "poster": "/projects/fairy-pancake-workshop/topping.jpg",
+        "width": 720,
+        "height": 404,
+        "section": "action",
+        "caption": "가루통을 접시 위에서 기울여 흔듭니다. 소스는 앞 단계에서 뿌린 상태입니다."
+      },
+      {
+        "id": "press-force-profile",
+        "type": "image",
+        "src": "/projects/fairy-pancake-workshop/press-force-profile.png",
+        "width": 1400,
+        "height": 646,
+        "section": "action",
+        "wide": true,
+        "caption": "프레스 구간의 힘 기록. 반죽에 닿은 뒤 목표 힘까지 눌러 유지하고, 뗀 다음에는 도구를 텁니다."
+      },
+      {
+        "id": "backend-threads",
+        "type": "image",
+        "src": "/projects/fairy-pancake-workshop/backend-threads.png",
+        "width": 2048,
+        "height": 789,
+        "section": "action",
+        "wide": true,
+        "caption": "백엔드의 스레드와 노드. 명령 큐를 읽는 메인 스레드, 공정을 실행하는 태스크 스레드, 로봇 상태를 확인하는 스레드, 제어 노드를 돌리는 스레드로 나뉩니다."
+      },
+      {
+        "id": "safety-zones",
+        "type": "image",
+        "src": "/projects/fairy-pancake-workshop/safety-zones.jpg",
+        "width": 888,
+        "height": 509,
+        "section": "action",
+        "caption": "안전 구역. 파란색은 충돌 민감도 감소 구역, 빨간색은 공간 제한 구역, 노란색은 협업 작업 공간입니다."
+      },
+      {
+        "id": "admin-recovery",
+        "type": "image",
+        "src": "/projects/fairy-pancake-workshop/admin-recovery.jpg",
+        "width": 612,
+        "height": 389,
+        "section": "action",
+        "caption": "충돌이 감지됐을 때의 키오스크 오류 알림과 관리자 화면."
+      },
+      {
+        "id": "final-plate",
+        "type": "image",
+        "src": "/projects/fairy-pancake-workshop/final-plate.jpg",
+        "width": 620,
+        "height": 459,
+        "section": "result",
+        "caption": "공정이 끝난 접시. 모형 팬케이크 위에 소스와 가루가 올라가 있습니다."
+      },
+      {
+        "id": "ui-cobot-integration",
+        "type": "image",
+        "src": "/projects/fairy-pancake-workshop/ui-cobot-integration.jpg",
+        "width": 800,
+        "height": 450,
+        "section": "result",
+        "caption": "웹 화면에서 보낸 주문으로 로봇이 움직이는지 확인하는 통합 테스트 장면."
+      }
+    ]
   },
   {
     "no": 10,
