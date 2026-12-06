@@ -142,6 +142,7 @@
     ],
     "competencies": [
       "Oriented box detection and multi-frame fusion",
+      "Comparing and selecting detection models",
       "Hand-eye based 3D coordinate transform",
       "Motion sequences and workspace guard",
       "Pushing clusters apart and recount-and-refill",
@@ -149,24 +150,55 @@
       "Real-time database session and stock deduction",
       "Conveyor integration"
     ],
-    "situation": "Nuts are small, look alike, point every which way, and often touch, so an axis-aligned box could not tell which way to grip them. Coordinates computed from frames taken while the robot was moving missed, and a nut dropped in transit could still end as a success, a silent failure. Freely spoken orders also had to be turned into quantities the robot could execute.",
-    "task": "The goal was to run the whole flow, from taking the order to announcing completion, as one ROS 2 system on the real robot, and to send out exactly the types and counts that were ordered.",
+    "situation": "The plan was an unattended nut dispenser, a machine for places such as kiosks, office lounges, and gym vending corners that serves a combination suited to the user's job and how full they feel. It handles almonds, cashews, pistachios, and walnuts, which are small, look alike, point every which way, and often touch. An axis-aligned box could not tell which way to grip them, and with touching nuts the gripper fingers tended to knock the neighbor and miss. Coordinates computed from frames taken while the robot was moving missed, and a nut dropped in transit could still end as a success, a silent failure. Freely spoken orders also had to be turned into quantities the robot could execute.",
+    "task": "The goal was to run the whole flow, from taking the order to announcing completion, as one ROS 2 system on the real robot, and to send out exactly the types and counts that were ordered. The conversation goes from the wake word to a question about the job, a question about fullness, and a recommended combination, and that combination becomes the robot's task list as is. The demo was meant to bring precise picking, speech recognition, a language model, and vision together, on a structure that could take more items later.",
     "actions": [
-      "Collected images tagged with the TCP pose, trained YOLOv8-OBB, and fused detections across frames to stabilize center, size, and angle",
-      "Computed base-frame coordinates from the median depth inside the oriented box, pinhole back-projection, and the hand-eye matrix, and redesigned perception as request and response so that only frames captured after the request are used",
-      "Implemented the motion sequence from approach to return and Modbus TCP gripper control, with a workspace check before each motion",
-      "Wrote a task policy that picks the largest area first, pushes touching nuts apart with the gripper closed, and compares counts before and after to pick again for any shortfall",
-      "Built the in-browser voice conversation, from wake word and recording to transcription, LLM analysis, and speech synthesis, along with a 3D web view, and checked model output against an allowlist",
+      "Collected images tagged with the TCP pose and trained detection models. Because the axis-aligned model needed a separate grip-angle calculation and merged touching nuts into one box, switched to an oriented box model (YOLOv8-OBB)",
+      "Saw in the confusion matrix that cashews were confused with other types and with the background, and shot additional mixed scenes with more cashews to strengthen the data",
+      "Trained a larger model for comparison and, since the gain in precision was small, kept the lighter, faster-training model for operation. Set a conservative confidence threshold to cut down wrong picks",
+      "Fused detections across frames to stabilize center, size, and angle, and redesigned perception as request and response so that only frames captured after the request are used",
+      "Computed base-frame coordinates from the median depth inside the oriented box, pinhole back-projection, and the hand-eye matrix, aligned the grip angle so the gripper closes across the short axis, and applied per-type offsets",
+      "Implemented the motion sequence from approach to return and Modbus TCP gripper control, with a workspace check before each motion. Loaded the robot and workbench into RoboDK to check the workspace and danger zones",
+      "Implemented cluster separation: the gap between two oriented boxes decides whether nuts are touching, and the robot comes down on the side not blocked by a neighbor and pushes them apart with the gripper closed",
+      "Wrote a verification and refill policy that picks the largest area first and compares counts before and after to pick again for any shortfall",
+      "Built the in-browser voice conversation, from wake word and recording to transcription, LLM analysis, and speech synthesis. It asks about job and fullness to recommend a combination and amount, falls back to a randomly chosen combination or a normal amount when an answer is not understood, and checks model output against an allowlist",
+      "Built a 3D web view that shows the robot's current step in real time and changes color with the nut being picked. The screen carries only the key information, and the reason for the recommendation is spoken",
       "Implemented a real-time session in which the web and the robot read and write the same Supabase row, and an RPC that deducts stock",
-      "Drove the Arduino stepper conveyor through a topic, and set up launch files, shared configuration, mock and real switching, and a Docker runtime",
+      "Drove the Arduino stepper conveyor through a topic, tied so that it runs only when the robot has opened the gripper at the place position",
+      "Set up launch files, shared configuration, and mock and real switching, and ran the detection node in a Docker container",
       "Wrote up how problems such as an executor deadlock, a QoS mismatch, and frames captured in motion were solved"
     ],
     "results": [
       "The detection model reached high accuracy on the test set",
+      "After the switch to the oriented box model, cashew recall went up and the grip angle came straight from the model output",
       "Demonstrated the full flow on the real robot, from voice order to picking, conveyor, and completion display",
-      "Most unit tests, the web type check, and the build pass"
+      "Presented real-robot footage of pick and place for each nut type, refill picks for a shortfall, and pushing touching nuts apart",
+      "Most unit tests, the web type check, and the build pass",
+      "Listed next steps: low-stock alerts, offsets that vary with type and size, and splitting nodes into separate containers"
     ],
-    "competency": "I learned that perception accuracy depends on matching the moment a frame is captured with the robot pose, and I now trace ROS 2 executor and QoS problems back to their cause."
+    "competency": "I learned that perception accuracy depends on matching the moment a frame is captured with the robot pose, and I now trace ROS 2 executor and QoS problems back to their cause. When choosing a detection model, I weighed accuracy together with training time, model size, and the post-processing left for later stages.",
+    "media": {
+      "gripper-over-nuts": "Nuts on the work plate under the gripper. They are small and point in different directions, so the grip angle has to be known.",
+      "detection-overlap-error": "Detections on touching nuts. Boxes overlap and low-confidence detections are mixed in.",
+      "workspace": "Hardware setup. The collaborative robot, its gripper with a camera mounted on it, the work plate, and the conveyor share one workbench.",
+      "system-architecture": "System architecture. The web app and the robot are connected through Supabase, and the detection model runs in a Docker container.",
+      "service-flow-timeline": "Order processing flow. It moves through standby, voice input, recommendation, dispatch, the task loop, verification, and completion.",
+      "node-architecture": "Node architecture. An order placed on the web goes through Supabase to the task manager node, which calls the perception node and the robot control node.",
+      "detection-samples-obb": "Test predictions from the oriented box model. Boxes tilt with each nut, and touching nuts are separated one by one. The top row comes from a capture session not used in training.",
+      "perception-pipeline": "Perception pipeline. Oriented boxes are detected in the color image and duplicates are removed, then depth and the hand-eye transform give the position in the robot base frame and the grip angle.",
+      "robodk-safety-zone": "The robot and workbench were loaded into RoboDK to check the workspace. The red boxes are the danger zones.",
+      "task-manager-flow": "Task manager flow. Orders go into a queue, and the state machine calls detection, target selection, pick and place, and the retry policy in turn.",
+      "cluster-gap": "Gap between two oriented boxes. If the gap is below the threshold, the nuts are judged to be touching.",
+      "cluster-entry-point": "Choosing the entry point. The gripper comes straight down on the side that is not blocked by a neighboring nut.",
+      "cluster-push-scene": "Cluster separation demo. With the gripper closed, the robot pushes touching nuts apart.",
+      "refill-pick": "Refill pick demo. If the recount comes up short, the robot picks the same type again.",
+      "verification-flow": "Verification after a pick. Everything is detected again to see whether the count of the target type went down, and if it did not, the retry policy takes over.",
+      "web-ui-idle-and-working": "Web screens. The left one waits for the wake word, and the right one shows the spoken order, the recommended combination, and the nut being picked while the robot works.",
+      "web-ui-nut-themes": "The terrain and colors on screen change with the type of nut being picked.",
+      "conveyor-event-gate": "Conveyor event gate. The conveyor runs for a set time only when the robot is inside the place area and the gripper has opened.",
+      "detection-aabb-per-class": "Per-class test metrics of the first model (axis-aligned boxes). Cashew recall lagged behind the other types.",
+      "detection-obb-per-class": "Per-class test metrics of the oriented box model. Cashew recall rose to the level of the other types."
+    }
   },
   "dacon-robot-world-model": {
     "category": "Competition",

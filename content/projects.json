@@ -245,10 +245,12 @@
       "Supabase",
       "OpenAI Whisper · GPT-4o",
       "ElevenLabs TTS",
-      "Docker"
+      "Docker",
+      "RoboDK"
     ],
     "competencies": [
       "회전 박스 검출과 다중 프레임 융합",
+      "검출 모델 비교 실험과 선택",
       "Hand-Eye 기반 3D 좌표 변환",
       "모션 시퀀스와 작업 영역 가드",
       "군집 분리 밀기와 개수 재확인 보충",
@@ -256,27 +258,229 @@
       "실시간 DB 세션과 재고 차감",
       "컨베이어 연동"
     ],
-    "situation": "견과류는 작고 서로 비슷한 데다 방향이 제각각이고 붙어 있을 때가 많아, 축 정렬 박스로는 어느 방향으로 집어야 할지 알 수 없었습니다. 로봇이 움직이는 동안 찍힌 영상으로 좌표를 계산하면 빗나갔고, 옮기다 떨어뜨려도 성공으로 끝나는 조용한 실패도 있었습니다. 자유롭게 말한 주문을 로봇이 수행할 수 있는 수량으로 바꾸는 일도 필요했습니다.",
-    "task": "주문 접수부터 완료 안내까지를 실제 로봇에서 하나의 ROS 2 시스템으로 돌리고, 주문한 종류와 개수를 그대로 맞춰 내보내는 것이 목표였습니다.",
+    "situation": "사람 없이 운영하는 견과류 디스펜서를 기획했습니다. 키오스크나 오피스 라운지, 헬스장 자판기 같은 자리에서 사용자의 직업과 포만감에 맞는 조합을 내주는 장치입니다. 다루는 견과류는 아몬드, 캐슈넛, 피스타치오, 호두로, 작고 서로 비슷한 데다 방향이 제각각이고 붙어 있을 때가 많습니다. 축 정렬 박스로는 어느 방향으로 집어야 할지 알 수 없었고, 붙어 있는 알은 그리퍼 손가락이 옆 알을 건드려 놓치기 쉬웠습니다. 로봇이 움직이는 동안 찍힌 영상으로 좌표를 계산하면 빗나갔고, 옮기다 떨어뜨려도 성공으로 끝나는 조용한 실패도 있었습니다. 자유롭게 말한 주문을 로봇이 수행할 수 있는 수량으로 바꾸는 일도 필요했습니다.",
+    "task": "주문 접수부터 완료 안내까지를 실제 로봇에서 하나의 ROS 2 시스템으로 돌리고, 주문한 종류와 개수를 그대로 맞춰 내보내는 것이 목표였습니다. 대화는 호출어, 직업 질문, 포만감 질문, 조합 추천 순서로 잡았고, 추천한 조합이 그대로 로봇의 작업 목록이 되게 했습니다. 정밀한 집기와 음성 인식, 언어 모델, 영상 인식을 한 시연으로 묶으면서, 나중에 품목을 늘릴 수 있는 구조를 갖추려 했습니다.",
     "actions": [
-      "TCP 좌표가 붙은 이미지를 모아 YOLOv8-OBB를 학습하고, 여러 프레임의 검출을 융합해 중심, 크기, 각도를 안정화",
-      "회전 박스 안쪽 깊이의 중앙값, 핀홀 역투영, Hand-Eye 행렬로 베이스 좌표를 구하고, 요청 이후에 찍힌 프레임만 쓰도록 인식을 요청-응답 방식으로 재설계",
-      "접근부터 복귀까지의 모션 시퀀스와 Modbus TCP 그리퍼 제어를 구현하고, 움직이기 전에 작업 영역을 검사",
-      "면적이 큰 것부터 집고, 붙은 견과류는 그리퍼를 닫은 채 밀어 떼어 놓으며, 작업 전후 개수를 비교해 모자란 만큼 다시 집는 작업 정책 구현",
-      "브라우저에서 호출어, 녹음, 전사, LLM 분석, 음성 합성으로 이어지는 음성 대화와 3D 웹 화면을 만들고, 모델 출력은 허용 목록으로 검증",
+      "TCP 좌표가 붙은 이미지를 모아 검출 모델을 학습. 축 정렬 박스 모델은 집는 각도를 따로 계산해야 하고 붙은 견과류를 한 박스로 묶어, 회전 박스 모델(YOLOv8-OBB)로 전환",
+      "혼동 행렬에서 캐슈넛이 다른 종류나 배경과 섞이는 것을 확인하고, 캐슈넛 비중을 높인 혼합 장면을 추가로 촬영해 데이터 보강",
+      "더 큰 모델도 학습해 비교했고, 정밀도 차이가 작아 가볍고 학습이 빠른 모델을 운영 모델로 선택. 잘못 집는 일을 줄이려고 신뢰도 임계값은 보수적으로 설정",
+      "여러 프레임의 검출을 융합해 중심, 크기, 각도를 안정화하고, 요청 이후에 찍힌 프레임만 쓰도록 인식을 요청-응답 방식으로 재설계",
+      "회전 박스 안쪽 깊이의 중앙값, 핀홀 역투영, Hand-Eye 행렬로 베이스 좌표를 구하고, 그리퍼가 짧은 축을 가로질러 잡도록 각도를 맞춘 뒤 종류별 보정값 적용",
+      "접근부터 복귀까지의 모션 시퀀스와 Modbus TCP 그리퍼 제어를 구현하고, 움직이기 전에 작업 영역을 검사. RoboDK에 로봇과 작업대를 올려 작업 영역과 위험 구역 확인",
+      "두 회전 박스 사이의 간격으로 붙어 있는지 판정하고, 이웃이 막지 않는 쪽으로 내려가 그리퍼를 닫은 채 밀어 떼어 놓는 군집 분리 구현",
+      "면적이 큰 것부터 집고, 작업 전후 개수를 비교해 모자란 만큼 다시 집는 검증과 보충 정책 구현",
+      "브라우저에서 호출어, 녹음, 전사, LLM 분석, 음성 합성으로 이어지는 음성 대화 구현. 직업과 포만감을 물어 조합과 양을 추천하고, 답을 알아듣지 못하면 임의로 고른 조합이나 보통 양으로 진행하며, 모델 출력은 허용 목록으로 검증",
+      "로봇의 진행 단계를 실시간으로 보여 주고 지금 집는 견과류에 따라 색이 바뀌는 3D 웹 화면 구현. 화면에는 핵심 정보만 두고 추천 이유는 음성으로 안내",
       "웹과 로봇이 Supabase의 같은 행을 읽고 쓰는 실시간 세션과 재고를 차감하는 RPC 구현",
-      "Arduino 스텝모터 컨베이어를 토픽으로 구동하고, launch, 공유 설정, mock·real 전환, Docker 실행 환경 구성",
+      "Arduino 스텝모터 컨베이어를 토픽으로 구동하고, 로봇이 내려놓는 자리에서 그리퍼를 열었을 때만 돌도록 연동",
+      "launch, 공유 설정, mock·real 전환을 구성하고, 검출 노드는 Docker 컨테이너에서 실행",
       "실행기 교착, QoS 불일치, 이동 중 프레임 같은 문제를 어떻게 풀었는지 문서로 남김"
     ],
     "results": [
       "검출 모델이 테스트 세트에서 높은 정확도 기록",
+      "회전 박스 모델로 바꾼 뒤 캐슈넛 재현율이 올라갔고, 집는 각도를 모델 출력에서 바로 얻음",
       "음성 주문부터 집기, 컨베이어, 완료 표시까지 실제 로봇으로 통합 시연",
-      "단위 테스트 대부분과 웹 타입 검사, 빌드 통과"
+      "견과류를 종류마다 집어 옮기는 장면, 모자란 만큼 다시 집는 보충, 붙은 견과류를 밀어 떼는 군집 분리를 실제 로봇 영상으로 발표",
+      "단위 테스트 대부분과 웹 타입 검사, 빌드 통과",
+      "재고 부족 알림, 종류와 크기에 따라 달라지는 보정, 노드별 컨테이너 분리를 다음 단계로 정리"
     ],
-    "competency": "인식 정확도는 영상을 찍은 시점과 로봇 자세를 맞추는 데서 갈린다는 것을 배웠고, ROS 2 실행기와 QoS 문제는 원인부터 짚어 분석하게 되었습니다.",
+    "competency": "인식 정확도는 영상을 찍은 시점과 로봇 자세를 맞추는 데서 갈린다는 것을 배웠고, ROS 2 실행기와 QoS 문제는 원인부터 짚어 분석하게 되었습니다. 검출 모델을 고를 때는 정확도와 함께 학습 시간, 모델 크기, 뒤 단계의 후처리 부담을 같이 놓고 판단했습니다.",
     "links": {
-      "repo": "https://github.com/jinw00ch01/ROKEY7_SECOND_PROJECT"
-    }
+      "repo": "https://github.com/jinw00ch01/ROKEY7_SECOND_PROJECT",
+      "video": "https://youtu.be/r4ntO0uRgcE"
+    },
+    "media": [
+      {
+        "id": "gripper-over-nuts",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/gripper-over-nuts.jpg",
+        "width": 800,
+        "height": 450,
+        "section": "situation",
+        "caption": "작업판 위의 견과류와 그리퍼. 알이 작고 방향이 제각각이라 집는 각도를 알아야 합니다."
+      },
+      {
+        "id": "detection-overlap-error",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/detection-overlap-error.jpg",
+        "width": 519,
+        "height": 286,
+        "section": "situation",
+        "caption": "붙어 있는 견과류의 검출 화면. 박스가 겹치고 신뢰도가 낮은 검출이 섞여 나옵니다."
+      },
+      {
+        "id": "workspace",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/workspace.jpg",
+        "width": 1200,
+        "height": 900,
+        "section": "task",
+        "caption": "장비 구성. 협동로봇과 그리퍼, 그리퍼에 단 카메라, 작업판, 컨베이어가 한 작업대에 놓여 있습니다."
+      },
+      {
+        "id": "system-architecture",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/system-architecture.jpg",
+        "width": 1800,
+        "height": 835,
+        "section": "task",
+        "wide": true,
+        "caption": "시스템 구성도. 웹 화면과 로봇은 Supabase를 사이에 두고 이어지고, 검출 모델은 Docker 컨테이너에서 돕니다."
+      },
+      {
+        "id": "service-flow-timeline",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/service-flow-timeline.png",
+        "width": 1500,
+        "height": 647,
+        "section": "task",
+        "wide": true,
+        "caption": "주문 처리 흐름. 대기, 음성 입력, 추천, 작업 전달, 작업 루프, 검증, 완료 순서로 넘어갑니다."
+      },
+      {
+        "id": "node-architecture",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/node-architecture.jpg",
+        "width": 1524,
+        "height": 2048,
+        "section": "task",
+        "wide": true,
+        "caption": "노드 구성도. 웹에서 넣은 주문은 Supabase를 거쳐 작업 관리 노드로 들어가고, 작업 관리 노드가 인식 노드와 로봇 제어 노드를 부릅니다."
+      },
+      {
+        "id": "detection-samples-obb",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/detection-samples-obb.jpg",
+        "width": 1920,
+        "height": 720,
+        "section": "action",
+        "wide": true,
+        "caption": "회전 박스 모델의 테스트 예측. 박스가 견과류의 방향을 따라 기울고, 붙어 있는 알도 하나씩 나뉩니다. 윗줄은 학습에 쓰지 않은 촬영분입니다."
+      },
+      {
+        "id": "perception-pipeline",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/perception-pipeline.jpg",
+        "width": 2048,
+        "height": 521,
+        "section": "action",
+        "wide": true,
+        "caption": "인식 파이프라인. 컬러 영상에서 회전 박스를 검출해 중복을 정리하고, 깊이와 Hand-Eye 변환으로 로봇 기준 좌표와 집는 각도를 구합니다."
+      },
+      {
+        "id": "robodk-safety-zone",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/robodk-safety-zone.jpg",
+        "width": 800,
+        "height": 413,
+        "section": "action",
+        "caption": "RoboDK에 로봇과 작업대를 올려 작업 영역을 확인했습니다. 붉은 상자가 위험 구역입니다."
+      },
+      {
+        "id": "task-manager-flow",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/task-manager-flow.jpg",
+        "width": 2048,
+        "height": 446,
+        "section": "action",
+        "wide": true,
+        "caption": "작업 관리자의 흐름. 주문을 큐에 넣고, 상태 머신이 검출, 대상 선택, 집어 옮기기, 재시도 정책을 차례로 부릅니다."
+      },
+      {
+        "id": "cluster-gap",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/cluster-gap.jpg",
+        "width": 1407,
+        "height": 768,
+        "section": "action",
+        "caption": "두 회전 박스 사이의 간격. 간격이 기준에 못 미치면 붙어 있는 것으로 판정합니다."
+      },
+      {
+        "id": "cluster-entry-point",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/cluster-entry-point.jpg",
+        "width": 1024,
+        "height": 559,
+        "section": "action",
+        "caption": "진입점 고르기. 이웃 견과류가 막고 있는 쪽을 피해 그리퍼를 수직으로 내립니다."
+      },
+      {
+        "id": "cluster-push-scene",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/cluster-push-scene.jpg",
+        "width": 640,
+        "height": 360,
+        "section": "action",
+        "caption": "군집 분리 시연. 그리퍼를 닫은 채 붙어 있는 견과류를 밀어 떼어 놓습니다."
+      },
+      {
+        "id": "refill-pick",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/refill-pick.jpg",
+        "width": 640,
+        "height": 360,
+        "section": "action",
+        "caption": "보충 집기 시연. 다시 세어 개수가 모자라면 같은 종류를 다시 집습니다."
+      },
+      {
+        "id": "verification-flow",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/verification-flow.jpg",
+        "width": 2048,
+        "height": 337,
+        "section": "action",
+        "wide": true,
+        "caption": "집은 뒤의 검증. 전체를 다시 검출해 목표 종류의 개수가 줄었는지 보고, 줄지 않았으면 재시도 정책으로 넘깁니다."
+      },
+      {
+        "id": "web-ui-idle-and-working",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/web-ui-idle-and-working.jpg",
+        "width": 2020,
+        "height": 480,
+        "section": "action",
+        "wide": true,
+        "caption": "웹 화면. 왼쪽은 호출어를 기다리는 대기 화면이고, 오른쪽은 로봇이 동작하는 동안 주문 문장과 추천 조합, 지금 집는 견과류를 보여 주는 화면입니다."
+      },
+      {
+        "id": "web-ui-nut-themes",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/web-ui-nut-themes.jpg",
+        "width": 1800,
+        "height": 1040,
+        "section": "action",
+        "wide": true,
+        "caption": "지금 집는 견과류의 종류에 따라 화면의 지형과 색이 바뀝니다."
+      },
+      {
+        "id": "conveyor-event-gate",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/conveyor-event-gate.jpg",
+        "width": 2048,
+        "height": 507,
+        "section": "action",
+        "wide": true,
+        "caption": "컨베이어 이벤트 게이트. 로봇이 내려놓는 자리 안에 있고 그리퍼가 열렸을 때만 컨베이어를 정해진 시간 동안 돌립니다."
+      },
+      {
+        "id": "detection-aabb-per-class",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/detection-aabb-per-class.jpg",
+        "width": 1200,
+        "height": 720,
+        "section": "result",
+        "caption": "첫 모델(축 정렬 박스)의 종류별 테스트 지표. 캐슈넛 재현율이 다른 종류에 못 미쳤습니다."
+      },
+      {
+        "id": "detection-obb-per-class",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/detection-obb-per-class.jpg",
+        "width": 1200,
+        "height": 720,
+        "section": "result",
+        "caption": "회전 박스 모델의 종류별 테스트 지표. 캐슈넛 재현율이 다른 종류와 비슷한 수준으로 올라왔습니다."
+      }
+    ]
   },
   {
     "no": 6,
