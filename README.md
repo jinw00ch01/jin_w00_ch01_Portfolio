@@ -65,7 +65,7 @@ STAR 시트의 한 행이 배열의 한 항목입니다. 타입 정의는 `src/l
 | `situation`, `task` | 내용_상황(S), 내용_목표/문제/과업(T) | 문자열 |
 | `actions`, `results` | 내용_행동(A), 내용_결과(R) | 문자열 배열. 글머리표 하나가 항목 하나 |
 | `competency` | 내용_획득역량(C) | 문자열 |
-| `links` | | `{ "repo": "...", "demo": "...", "video": "..." }`. 없는 것은 생략. `video` 가 YouTube 주소면 상세 페이지 맨 위에 영상이 들어감 |
+| `links` | | `{ "repo": "...", "demo": "...", "video": "...", "videoPoster": "..." }`. 없는 것은 생략. `video` 에 YouTube 주소나 `public` 안의 mp4 경로(`/projects/<slug>/demo.mp4`)를 넣으면 상세 페이지 맨 위에 영상이 들어감. mp4 일 때는 `videoPoster` 에 재생 전 그림 경로를 넣을 수 있음 |
 | `media` | | 본문에 넣는 사진, 도식, 짧은 영상의 배열. 없으면 생략. 아래 "그림과 영상" 참고 |
 
 STAR 다섯 칸이 모두 비어 있으면 상세 페이지에 "정리하는 중" 안내가 나옵니다.

@@ -73,6 +73,18 @@ function checkMedia(project: Project, where: string): Set<string> {
   return ids;
 }
 
+/** links.video 가 YouTube 주소나 public 안의 mp4 경로인지, videoPoster 가 그림 경로인지 검사한다. */
+function checkVideo(project: Project, where: string) {
+  const { video, videoPoster } = project.links ?? {};
+  const file = videoFile(video);
+  if (video && !youtubeId(video) && !file) {
+    throw new Error(`${where}: links.video 는 YouTube 주소나 "/projects/<slug>/파일이름.mp4" 경로여야 합니다.`);
+  }
+  if (videoPoster && (!file || !mediaPathPattern.test(videoPoster) || videoPoster.endsWith(".mp4"))) {
+    throw new Error(`${where}: links.videoPoster 는 video 가 mp4 경로일 때만 쓰고, jpg·png·webp 경로여야 합니다.`);
+  }
+}
+
 /** content/projects.json 을 읽으면서 형식을 검사한다. 어긋나면 빌드가 멈춘다. */
 function loadProjects(): Project[] {
   const seen = new Set<string>();
@@ -99,6 +111,7 @@ function loadProjects(): Project[] {
         throw new Error(`${where}: ${key} 는 "YYYY-MM" 또는 "YYYY-MM-DD" 형식이거나 null 이어야 합니다.`);
       }
     }
+    checkVideo(project, where);
     mediaIds.set(project.slug, checkMedia(project, where));
     return project;
   });
@@ -185,6 +198,11 @@ export function youtubeId(url: string | undefined): string | undefined {
     /^https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})(?:[?&#]|$)/,
   );
   return match?.[1];
+}
+
+/** public 안의 mp4 경로면 그대로 돌려준다. 아니면 undefined */
+export function videoFile(path: string | undefined): string | undefined {
+  return path && mediaPathPattern.test(path) && path.endsWith(".mp4") ? path : undefined;
 }
 
 /** STAR 본문이 하나라도 채워졌는지 여부 */

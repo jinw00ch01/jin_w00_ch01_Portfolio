@@ -18,6 +18,25 @@ export function VideoEmbed({ id, title }: { id: string; title: string }) {
   );
 }
 
+/** 상세 페이지 맨 위에 넣는 mp4 영상. 소리가 있으므로 저절로 재생하지 않는다. */
+export function VideoFile({ src, poster, title }: { src: string; poster?: string; title: string }) {
+  return (
+    <div className="mb-8 overflow-hidden rounded-lg bg-surface shadow-card">
+      <video
+        poster={poster}
+        aria-label={title}
+        controls
+        playsInline
+        preload="metadata"
+        className="block aspect-video w-full bg-surface"
+      >
+        <source src={src} type="video/mp4" />
+        <a href={src}>{title}</a>
+      </video>
+    </div>
+  );
+}
+
 type Placement = "wide" | "half" | "alone";
 
 const placementClass: Record<Placement, string | undefined> = {
