@@ -191,7 +191,7 @@
       "task-manager-flow": "Task manager flow. Orders go into a queue, and the state machine calls detection, target selection, pick and place, and the retry policy in turn.",
       "cluster-gap": "Gap between two oriented boxes. If the gap is below the threshold, the nuts are judged to be touching.",
       "cluster-entry-point": "Choosing the entry point. The gripper comes straight down on the side that is not blocked by a neighboring nut.",
-      "cluster-push-scene": "Cluster separation demo. With the gripper closed, the robot pushes touching nuts apart.",
+      "cluster-push-demo": "Cluster detection and push separation on the real robot. With the gripper closed, the robot pushes touching nuts apart, then picks them one at a time and places them on the conveyor.",
       "refill-pick": "Refill pick demo. If the recount comes up short, the robot picks the same type again.",
       "verification-flow": "Verification after a pick. Everything is detected again to see whether the count of the target type went down, and if it did not, the retry policy takes over.",
       "web-ui-idle-and-working": "Web screens. The left one waits for the wake word, and the right one shows the spoken order, the recommended combination, and the nut being picked while the robot works.",
