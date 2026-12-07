@@ -123,7 +123,7 @@
       "Mobile app integration"
     ],
     "situation": "Planning a trip meant looking up flights, lodging, and routes on separate services and fitting them together. An AI-generated itinerary was no help if its places and travel times did not match reality.",
-    "task": "The goal was to bring flight search, lodging search, itinerary generation, and a map into one service, and to make the AI's itineraries fit real places and travel times. Users had to be able to save, edit, and share itineraries under their account, on both web and mobile.",
+    "task": "The aim was to bring flight search, lodging search, itinerary generation, and a map into one service and make the AI's itineraries fit real places and travel times. Saved itineraries had to be editable and shareable under each account and open on both web and mobile.",
     "actions": [
       "Generated personalized itineraries with Gemini, and handled long-running generation requests asynchronously with WebSocket and SQS",
       "Connected Amadeus flight search and Booking.com hotel search through Lambda, with support for multiple flights, multiple stays, and date synchronization",
@@ -155,7 +155,7 @@
       "Deployment"
     ],
     "situation": "Keeping student, course, enrollment, and grade data in separate places makes lookups and statistics tedious.",
-    "task": "The goal was to put this data behind one API, limit lookups and statistics to authenticated users, and deploy the result.",
+    "task": "I decided to put this data behind one API, limit lookups and statistics to authenticated users, and take it through to deployment.",
     "actions": [
       "Implemented a custom user model and JWT authentication",
       "Wrote CRUD, search, and sorting APIs for students, courses, enrollments, and grades",
@@ -166,7 +166,7 @@
       "Finished a student management system with authenticated APIs and a dashboard",
       "Documented the API endpoints and the database models"
     ],
-    "competency": "I learned to design authentication and a domain model with Django REST Framework and connect them to a React frontend."
+    "competency": "I learned to attach JWT authentication to a custom User model and to write Django REST Framework APIs that aggregate across several models, such as grade distributions and per-course statistics."
   },
   "voice-nut-pick-and-place": {
     "category": "Doosan Robotics ROKEY Bootcamp",
@@ -188,7 +188,7 @@
       "Conveyor integration"
     ],
     "situation": "The plan was an unattended nut dispenser, a machine for places such as kiosks, office lounges, and gym vending corners that serves a combination suited to the user's job and how full they feel. It handles almonds, cashews, pistachios, and walnuts, which are small, look alike, point every which way, and often touch. An axis-aligned box could not tell which way to grip them, and with touching nuts the gripper fingers tended to knock the neighbor and miss. Coordinates computed from frames taken while the robot was moving missed, and a nut dropped in transit could still end as a success, a silent failure. Freely spoken orders also had to be turned into quantities the robot could execute.",
-    "task": "The goal was to run the whole flow, from taking the order to announcing completion, as one ROS 2 system on the real robot, and to send out exactly the types and counts that were ordered. The conversation goes from the wake word to a question about the job, a question about fullness, and a recommended combination, and that combination becomes the robot's task list as is. The demo was meant to bring precise picking, speech recognition, a language model, and vision together, on a structure that could take more items later.",
+    "task": "The whole flow, from taking the order to announcing completion, had to run as one ROS 2 system on the real robot and send out exactly the types and counts that were ordered. The conversation goes from the wake word to a question about the job, a question about fullness, and a recommended combination, and that combination becomes the robot's task list as is. The demo was meant to bring precise picking, speech recognition, a language model, and vision together, on a structure that could take more items later.",
     "actions": [
       "Collected images tagged with the TCP pose and trained detection models. Because the axis-aligned model needed a separate grip-angle calculation and merged touching nuts into one box, switched to an oriented box model (YOLOv8-OBB)",
       "Saw in the confusion matrix that cashews were confused with other types and with the background, and shot additional mixed scenes with more cashews to strengthen the data",
@@ -257,7 +257,7 @@
       "Pre-registered experiments"
     ],
     "situation": "The evaluation scenes did not appear in the training data, so the model had to produce video that follows the given actions in scenes it had never seen. The only GPU available was a laptop with little memory.",
-    "task": "I had to fine-tune a pretrained video generation model within that memory limit and use my own scorer to filter candidates, with the aim of lowering the leaderboard score, where lower is better.",
+    "task": "I had to fine-tune a pretrained video generation model within that small memory budget and submit only candidates that passed my own scorer, to bring the leaderboard score down. In this competition a lower score is better.",
     "actions": [
       "Split the AI agents into a lead role and a validation and data role, and kept the main decisions and submissions for myself",
       "Built a holdout split by uploader and an in-house scorer based on an inverse dynamics model",
@@ -287,7 +287,7 @@
       "Cloud deployment"
     ],
     "situation": "News keeps pouring in, and reading it one article at a time to judge the tone of each is hard.",
-    "task": "The goal was to combine article collection, summarization and sentiment analysis, and the search and filter screens into one service and take it all the way to deployment.",
+    "task": "I set out to combine article collection, summarization and sentiment analysis, and the search and filter screens into one service, with tests and deployment running automatically.",
     "actions": [
       "Wrote a FastAPI backend that collects articles from a news API and summarizes them and analyzes their sentiment with Gemini",
       "Managed the PostgreSQL schema and migrations with SQLAlchemy and Alembic",
@@ -298,7 +298,7 @@
       "Finished a service covering collection, analysis, reading, and deployment in a short time",
       "Documented the environment variables and the deployment steps"
     ],
-    "competency": "Connecting the backend, frontend, database, CI/CD, and deployment on my own taught me the full-stack workflow from start to finish."
+    "competency": "Handling everything from collection to deployment on my own, I got used to managing schema changes with Alembic migrations and tests and deployment with GitHub Actions."
   },
   "library-management": {
     "category": "Hansung University course project",
@@ -316,7 +316,7 @@
       "Role-specific screens"
     ],
     "situation": "The data behind a library, such as books, members, loans, content, and suppliers, is spread across many related entities.",
-    "task": "The goal was to organize that data into a relational schema and build a system on top of it, through to the screens, where patrons and staff each have the features they need.",
+    "task": "I decided to organize the data into a relational schema and build separate screens on top of it for patrons and for staff.",
     "actions": [
       "Designed the MySQL schema and implemented the Express API",
       "Added sign-up and login for patrons and staff, and editing of member information",
@@ -326,7 +326,7 @@
     "results": [
       "Finished a working system for managing members, books, loans and returns, content, reviews, and suppliers"
     ],
-    "competency": "I learned to design the relationships between many entities as a schema and carry that schema through the API to the screens."
+    "competency": "I designed the relationships between many entities as a schema and carried that schema through the API to the screens, doing every step myself."
   },
   "fairy-pancake-workshop": {
     "category": "Doosan Robotics ROKEY Bootcamp",
@@ -349,7 +349,7 @@
       "Safety zone setup for a collaborative workspace"
     ],
     "situation": "Cooking pancakes keeps a person at the grill the whole time, the hot plate is a hazard, and toppings make the process more involved. Handing the job to a robot was not simple either: gripping, pressing, flipping, squeezing, and sprinkling are all different motions, more than a single end effector could easily cover. The dough is soft and takes a different shape each time, so position control alone could not handle it. The robot works next to people, so it needed a way to carry on after a stop, and customers and staff needed screens to order and watch without touching the robot.",
-    "task": "The goal was for one robot to finish the whole process by switching tools, while ordering, progress tracking, and stop recovery happen from web screens without anyone touching the robot. The requirements were split into order intake, real-time feedback, tool use, repeated work, extra work for toppings, exception handling, and safety, and following the V-model each one was paired with the test stage that would check it.",
+    "task": "One robot had to finish the whole process by switching tools, and people had to be able to order, track progress, and recover from a stop from web screens alone, without touching the robot. The requirements were split into order intake, real-time feedback, tool use, repeated work, extra work for toppings, exception handling, and safety, and following the V-model each one was paired with the test stage that would check it.",
     "actions": [
       "Followed the V-model from requirements, system architecture, and flow chart and screen design through implementation to unit, integration, system, and acceptance testing",
       "Built a tool-changing structure in which the robot picks up, uses, and puts back the tongs, press, spatula, sauce bottle, and powder shaker itself, using combinations of gripper width presets",
@@ -438,7 +438,7 @@
       "Moving an API server to serverless"
     ],
     "situation": "Road traffic regulations are long and their wording is hard to follow, so a general-purpose chatbot could answer without any basis or give a wrong answer.",
-    "task": "The goal was a chatbot that shows the sources it found in the regulation documents with every answer, and the backend and chat screen had to be finished in a short time.",
+    "task": "Every answer had to come with sources from the regulation documents, and the backend and chat screen had to be finished in a short time.",
     "actions": [
       "Set up the regulation documents as a Bedrock Knowledge Base",
       "Implemented a chat API that takes a question, searches the Knowledge Base, and returns the LLM answer with the search results",
@@ -448,7 +448,7 @@
     "results": [
       "The chatbot answers questions and shows the sources it retrieved"
     ],
-    "competency": "I learned how to set up RAG on a managed Knowledge Base and how to move a FastAPI server onto Lambda to run it serverless."
+    "competency": "I learned to set up RAG by loading the regulation documents into a Bedrock Knowledge Base, and went through moving a FastAPI server onto Lambda functions to run it serverless."
   },
   "spring-product-management": {
     "category": "Hansung University course project",
@@ -464,7 +464,7 @@
       "Entity and repository design"
     ],
     "situation": "The final assignment for a web framework course called for a web application with authentication and authorization.",
-    "task": "The task was to implement sign-up, login, product management that depends on permissions, and an admin screen.",
+    "task": "Specifically, it required sign-up, login, and product management and admin screens whose access depends on the user's permissions.",
     "actions": [
       "Designed the User, Role, and Product entities and their JPA repositories",
       "Implemented login, role-based access control, and access-denied handling with Spring Security",
@@ -562,7 +562,7 @@
       "Diary history management"
     ],
     "situation": "Writing down the day's feelings does not make it easy to look back on them and sort them out alone.",
-    "task": "The goal was to let users write a diary entry, get the AI's analysis, and keep past entries under their account to read again.",
+    "task": "I wanted users to get the AI's analysis as soon as they write an entry, with past entries kept under their account to read again at any time.",
     "actions": [
       "Implemented sign-up, login, token refresh, account deletion, and JWT authentication middleware",
       "Built the APIs and screens for writing entries and viewing recent entries and history",
@@ -573,7 +573,7 @@
     "results": [
       "Finished a working service covering sign-up, diary writing, AI analysis, and history"
     ],
-    "competency": "I learned how to fit LLM API calls into a service with user accounts and how to implement authentication with access and refresh tokens."
+    "competency": "I learned to fit LLM API calls into the flow that runs from sign-up to saving an entry, and implemented authentication that issues a new access token from a refresh token when the old one expires."
   },
   "weather-app": {
     "category": "Hansung University team project",
@@ -590,8 +590,8 @@
       "Search history",
       "Network packet count visualization"
     ],
-    "situation": "The team assignment was a weather lookup web app that had to show advice, a map, and network traffic next to the weather on a single screen.",
-    "task": "The task was to bring a weather API, an LLM, and packet measurements together in a Flask server so that searching for a city shows all of them on one screen.",
+    "situation": "The team assignment required a weather lookup app that also included AI advice, a map, and a display of network traffic.",
+    "task": "The plan was for one Flask server to gather the weather API response, the LLM's advice, and the packet measurements, and show them together when a user searches for a city.",
     "actions": [
       "Looked up temperature, humidity, wind speed, and precipitation through a weather API",
       "Suggested similar cities when a city name is mistyped",
@@ -602,7 +602,7 @@
     "results": [
       "Finished a web app where weather lookup, AI advice, the map, and the packet graph work together on one screen"
     ],
-    "competency": "I learned how to combine external APIs in Flask and picked up the basics of network packet capture."
+    "competency": "I learned to combine weather API and LLM calls in one Flask server, and got a first look at network packet capture by counting packets per second with Scapy."
   },
   "mars-rover-isaac-sim": {
     "category": "Doosan Robotics ROKEY Bootcamp",
@@ -624,7 +624,7 @@
       "Real-time Web HUD"
     ],
     "situation": "Wheeled rovers had to recognize minerals, approach and collect them, and return to base. The team split into environment, perception and manipulation, navigation, integration, and localization tracks that were developed in parallel.",
-    "task": "The goal was to tie what each track built into one mission loop, so that several rovers on one map could run from exploration to return autonomously.",
+    "task": "What each track built had to be tied into one mission loop, so that several rovers on one map could go from exploration back to base on their own.",
     "actions": [
       "Built the procedural terrain, the base camp, and a rover model with an embedded action graph, and set up a Mars gravity test environment",
       "Trained a YOLOv8 mineral detection model, estimated coordinates by depth back-projection, and implemented pick & place with DLS-IK based arm control",
@@ -643,7 +643,7 @@
   "stock-emotional-analysis": {
     "category": "Hansung University team project",
     "title": "News and Social Media Driven Investment Insight System",
-    "summary": "A team project that runs sentiment analysis on news and on tweets by influential figures, combines the scores with stock price series to classify price direction, and presents the result on the web as investment insight.",
+    "summary": "A team project that runs sentiment analysis on news and on tweets by influential figures, combines the scores with stock price series to classify price direction, and shows the result on the web along with investment advice.",
     "softSkills": [
       "Collaboration",
       "Data-driven thinking",
@@ -658,8 +658,8 @@
       "Company name to ticker conversion",
       "Real-time investment advice web app"
     ],
-    "situation": "News and statements by influential figures move stock prices, but individual investors had a hard time reading those signals systematically.",
-    "task": "The goal was to use sentiment scores together with price series to classify whether a stock would go up, stay flat, or go down, and to let individual investors check the result on the web.",
+    "situation": "News and statements by influential figures move stock prices, but individual investors cannot read every article and tweet and weigh them against the price.",
+    "task": "The aim was to feed sentiment scores and price series in together, classify whether a stock would go up, stay flat, or go down, and show the result to individual investors on the web.",
     "actions": [
       "Collected financial news, tweets by influential figures, hourly stock prices, and technical indicators",
       "Scored news with FinBERT and tweets with VADER, and labeled each item up, flat, or down from the price movement that followed it",
@@ -691,7 +691,7 @@
       "Custom 2D viewport"
     ],
     "situation": "While preparing for a robot engineer role centered on process review and POC work, I decided to implement the operating flow of an industrial robot controller myself.",
-    "task": "The goal was a desktop app that shows the operating state and safety conditions at a glance and blocks operation when the conditions are not met.",
+    "task": "I aimed for a desktop app that puts the operation mode, servo state, and emergency stop status on one screen and blocks operation when the conditions are not met.",
     "actions": [
       "Implemented MANUAL, AUTO, and REMOTE mode switching, Servo ON/OFF, and the emergency stop and reset interlocks",
       "Implemented BASE, TOOL, and WORLD frame and jog step selection, with per-axis jogging that updates the TCP coordinates",
@@ -721,7 +721,7 @@
       "Class imbalance handling"
     ],
     "situation": "The training data carried labels only for whole documents, but evaluation was per paragraph. Most of the data was in Korean.",
-    "task": "I had to build a model that predicts how likely each paragraph is to be AI-written, and push the evaluation metric up.",
+    "task": "Using only document-level labels, I had to predict how likely each paragraph was to be AI-written and push the evaluation metric up.",
     "actions": [
       "Ran the baseline, then made a first submission with a RoBERTa-based classifier",
       "Weighted the classes to handle the imbalance, and stabilized training with learning rate tuning and gradient clipping",
@@ -729,7 +729,7 @@
       "Built an ensemble of transformer and boosting models with a post-processing pipeline"
     ],
     "results": [
-      "Secured a reference score with the first submission based on a pretrained language model",
+      "Secured a reference score with a first submission from the RoBERTa classifier",
       "Completed the pipeline design for a second approach that accounts for the difference in label units"
     ],
     "competency": "I learned to break a problem into a hierarchy when the labeled unit differs from the evaluated unit, and got hands-on experience fine-tuning Korean pretrained models."
@@ -752,7 +752,7 @@
       "Quaternions"
     ],
     "situation": "When I started preparing for the practical exam, the comments in the public examples were mostly symbols and hard to follow for a first-time reader.",
-    "task": "The goal was to rewrite every public example so that someone could study it alone.",
+    "task": "I set out to rewrite every one of the public examples as an explanation someone could follow alone.",
     "actions": [
       "Wrote an explanation for each episode covering the concept, equations, hand calculation, code walkthrough, and common mistakes",
       "Drew concept figures, result plots, and flowcharts from my own calculations",
@@ -782,7 +782,7 @@
       "tf.data pipeline"
     ],
     "situation": "The original notebook used small batches and a slow data pipeline, so training took a long time.",
-    "task": "The goal was a working classifier and a training pipeline fast enough to make full use of a high-end GPU.",
+    "task": "After building the classifier, the next step was to rework the training pipeline so it could make full use of a high-end GPU.",
     "actions": [
       "Designed a CNN made of Conv2D, BatchNorm, and Dropout layers",
       "Applied stratified K-fold cross-validation and shift augmentation",
@@ -791,7 +791,7 @@
     "results": [
       "Completed two notebooks: the original and a GPU-optimized version"
     ],
-    "competency": "I learned how to find and reduce bottlenecks in a GPU training pipeline."
+    "competency": "I learned to find and reduce bottlenecks in GPU training by looking at data loading, batch size, and numeric precision."
   },
   "turtlebot-guide-kiosk": {
     "category": "Doosan Robotics ROKEY Bootcamp",
@@ -810,7 +810,7 @@
       "Package and branch collaboration rules"
     ],
     "situation": "At the start there was neither a structure for coordinating the robots' states and missions nor a way for passengers to enter a destination.",
-    "task": "The task was to set up the skeleton for robot state management and mission coordination, and to attach a kiosk UI that visually impaired passengers can also use by voice.",
+    "task": "The plan was to set up the skeleton for robot state management and mission coordination first, then add a kiosk UI that visually impaired passengers could use by voice alone.",
     "actions": [
       "Implemented a per-robot state manager, a mission coordinator, and a mock robot for testing without hardware",
       "Set collaboration rules such as per-part folders, personal branches with pull requests, and the ROS 2 package layout",
@@ -841,7 +841,7 @@
       "Mask R-CNN"
     ],
     "situation": "Vision-based projects required an understanding of how the object detection model families differ.",
-    "task": "The goal was to run the main detection and segmentation models myself, both for inference and for training.",
+    "task": "I wanted to run the main detection and segmentation models, from Faster R-CNN to Mask R-CNN, both for inference and for training on custom data.",
     "actions": [
       "Worked through Selective Search, IoU, and the structure of the Pascal VOC dataset",
       "Ran inference with Faster R-CNN, SSD, YOLO, and EfficientDet, and trained them on custom data",
@@ -869,7 +869,7 @@
       "Mission launch configuration"
     ],
     "situation": "The CCTV and the robot camera see vehicles from different viewpoints, so each needed its own detection model, and the whole team had to work on the same network and workspace.",
-    "task": "The task was to run the mission on a TurtleBot4 from CCTV detection through dispatch to vehicle detection and distance measurement.",
+    "task": "CCTV detection, robot dispatch, vehicle detection, and distance measurement had to run as one mission on a TurtleBot4.",
     "actions": [
       "Collected training data with a capture package for webcam and OAK-D images, and trained separate YOLO models for the top view and the robot's view",
       "Implemented a node that undocks and drives to the watch point with Nav2 when a vehicle shows up in the USB CCTV feed",
@@ -880,7 +880,7 @@
       "Completed a mission package that runs from CCTV detection to dispatch and on-robot detection",
       "Moving the hard-coded camera and coordinate constants into parameters and improving distance accuracy were left open"
     ],
-    "competency": "I learned how a TurtleBot4 is set up to communicate over the network and how several people share one workspace."
+    "competency": "I learned how a Discovery Server ties a TurtleBot4 and the team's PCs into one network, and how to agree on install scripts and branch rules up front when several people share one workspace."
   },
   "deep-learning-basic": {
     "category": "Self-study",
@@ -898,7 +898,7 @@
       "EfficientNet and ViT ensemble"
     ],
     "situation": "I had little hands-on experience with a deep learning framework.",
-    "task": "The goal was to get comfortable with PyTorch, from the basics through transfer learning.",
+    "task": "I aimed to learn PyTorch by writing the code by hand, from tensor operations through transfer learning.",
     "actions": [
       "Worked with tensors, automatic differentiation, and gradient descent, and implemented a DNN",
       "Solved regression, binary classification, and multi-class classification examples",
@@ -908,7 +908,7 @@
     "results": [
       "Organized the practice notebooks from the basics through transfer learning"
     ],
-    "competency": "I learned how to define and train a model in PyTorch, and the basics of transfer learning."
+    "competency": "I got comfortable defining models and writing training loops in PyTorch, and covered the basics of transfer learning by fine-tuning pretrained models."
   },
   "ml-basic": {
     "category": "Self-study",
@@ -925,8 +925,8 @@
       "Hyperparameter tuning",
       "Stacking"
     ],
-    "situation": "Before taking on AI projects, I needed a systematic foundation in machine learning.",
-    "task": "The goal was to cover machine learning broadly by running the textbook examples myself, in order.",
+    "situation": "Before taking on AI projects, I needed to go through the basics of machine learning thoroughly, at least once.",
+    "task": "I decided to run the textbook's examples in order, from the first chapter to the last.",
     "actions": [
       "Practiced data handling with NumPy and pandas",
       "Solved classification problems with scikit-learn, such as survival prediction and diabetes prediction",
@@ -936,6 +936,6 @@
     "results": [
       "Organized practice notebooks covering the whole textbook"
     ],
-    "competency": "I built a foundation in evaluating classification models, ensembling, and tuning."
+    "competency": "Working through the examples, I learned which metrics to use for evaluating classifiers and how to apply ensembles and hyperparameter tuning."
   }
 }
