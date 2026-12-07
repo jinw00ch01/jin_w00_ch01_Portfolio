@@ -1,22 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <!--
-    사이트 심볼: 아이디 jinw00ch01 의 "00" 을 눈으로 쓴 로봇 얼굴.
+    사이트 심볼: 아이디 jinw00ch01 의 첫 글자 j. 점을 로봇 관절(조인트)처럼 강조색으로 찍었다.
     이미지는 CSS 변수를 읽지 못하므로 globals.css 의 토큰 값(fg, bg, surface, accent)을 옮겨 적었다.
-    브라우저가 어두운 테마면 머리를 밝게, 눈을 어둡게 뒤집는다.
+    브라우저가 어두운 테마면 바탕을 밝게, 글자를 어둡게 뒤집는다.
     모양을 바꾸면 favicon.ico 와 apple-icon.png 도 같은 모양으로 다시 만든다.
   -->
   <style>
-    .head { fill: #37352f; }
-    .eye { stroke: #ffffff; }
-    .antenna { fill: #2383e2; }
+    .tile { fill: #37352f; }
+    .stroke { stroke: #ffffff; }
+    .joint { fill: #2383e2; }
     @media (prefers-color-scheme: dark) {
-      .head { fill: #f7f7f5; }
-      .eye { stroke: #37352f; }
+      .tile { fill: #f7f7f5; }
+      .stroke { stroke: #37352f; }
     }
   </style>
-  <rect class="antenna" x="14.8" y="4" width="2.4" height="4.5" />
-  <circle class="antenna" cx="16" cy="3.5" r="3" />
-  <rect class="head" x="2" y="8" width="28" height="22" rx="6" />
-  <rect class="eye" x="7" y="13" width="6" height="12" rx="3" fill="none" stroke-width="2" />
-  <rect class="eye" x="19" y="13" width="6" height="12" rx="3" fill="none" stroke-width="2" />
+  <rect class="tile" width="32" height="32" rx="7" />
+  <path class="stroke" d="M22 14v6a6 6 0 0 1-12 0" fill="none" stroke-width="4" stroke-linecap="round" />
+  <circle class="joint" cx="22" cy="7.2" r="3.2" />
 </svg>
