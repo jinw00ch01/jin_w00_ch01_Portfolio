@@ -414,13 +414,15 @@
         "caption": "진입점 고르기. 이웃 견과류가 막고 있는 쪽을 피해 그리퍼를 수직으로 내립니다."
       },
       {
-        "id": "cluster-push-scene",
-        "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/cluster-push-scene.jpg",
-        "width": 640,
-        "height": 360,
+        "id": "cluster-push-demo",
+        "type": "clip",
+        "src": "/projects/voice-nut-pick-and-place/cluster-push-demo.mp4",
+        "poster": "/projects/voice-nut-pick-and-place/cluster-push-demo.jpg",
+        "width": 960,
+        "height": 540,
         "section": "action",
-        "caption": "군집 분리 시연. 그리퍼를 닫은 채 붙어 있는 견과류를 밀어 떼어 놓습니다."
+        "wide": true,
+        "caption": "군집 판정과 밀어서 분리의 실제 예시 영상. 붙어 있는 견과류를 그리퍼를 닫은 채 밀어 떼어 놓은 뒤, 하나씩 집어 컨베이어 위에 내려놓습니다."
       },
       {
         "id": "refill-pick",
