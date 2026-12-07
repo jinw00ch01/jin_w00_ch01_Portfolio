@@ -5,8 +5,13 @@ export type SectorId = (typeof sectorIds)[number];
 export type ProjectLinks = {
   repo?: string;
   demo?: string;
-  /** YouTube 주소를 넣으면 상세 페이지 맨 위에 영상이 들어간다. */
+  /**
+   * 상세 페이지 맨 위에 들어가는 영상. YouTube 주소나
+   * public 안의 mp4 경로("/projects/<slug>/파일이름.mp4")를 넣는다.
+   */
   video?: string;
+  /** video 가 mp4 경로일 때 재생 전에 보일 그림. 같은 형태의 jpg·png·webp 경로 */
+  videoPoster?: string;
 };
 
 /** 그림을 놓을 수 있는 본문 구역. 그 구역의 글 바로 아래에 나온다. */

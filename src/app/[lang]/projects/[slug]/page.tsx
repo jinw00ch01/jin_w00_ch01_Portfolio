@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MediaGrid, VideoEmbed } from "@/components/media";
+import { MediaGrid, VideoEmbed, VideoFile } from "@/components/media";
 import { Callout, PageBody, PageHeader, SectionHeading } from "@/components/page";
 import { sectorColors, Tag } from "@/components/tag";
 import { locales } from "@/i18n/config";
@@ -13,6 +13,7 @@ import {
   getProjects,
   getProjectSlugs,
   hasStar,
+  videoFile,
   youtubeId,
 } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
@@ -88,6 +89,8 @@ export default async function ProjectPage({ params }: Props) {
     { href: project.links.video, label: labels.links.video },
   ].filter((link): link is { href: string; label: string } => Boolean(link.href));
   const videoId = youtubeId(project.links.video);
+  const videoSrc = videoFile(project.links.video);
+  const videoTitle = `${labels.links.video}: ${project.title}`;
   const mediaIn = (section: MediaSection) =>
     (project.media ?? []).filter((item) => item.section === section);
 
@@ -100,7 +103,8 @@ export default async function ProjectPage({ params }: Props) {
       </nav>
       <PageHeader icon={project.icon ?? "📄"} title={project.title} description={project.summary} />
 
-      {videoId && <VideoEmbed id={videoId} title={`${labels.links.video}: ${project.title}`} />}
+      {videoId && <VideoEmbed id={videoId} title={videoTitle} />}
+      {videoSrc && <VideoFile src={videoSrc} poster={project.links.videoPoster} title={videoTitle} />}
 
       <dl className="border-y border-line py-2">
         <Property label={labels.properties.sector}>
