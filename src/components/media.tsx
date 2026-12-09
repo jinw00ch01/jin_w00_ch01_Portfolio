@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { RichText } from "@/components/rich-text";
+import { plainText } from "@/lib/rich-text";
 import type { ProjectMedia } from "@/lib/types";
 
 /** 상세 페이지 맨 위에 넣는 YouTube 영상. 쿠키를 쓰지 않는 주소로 불러온다. */
@@ -69,6 +71,8 @@ function place(items: ProjectMedia[]): Placement[] {
 
 function Figure({ item, placement }: { item: ProjectMedia; placement: Placement }) {
   const wide = placement === "wide";
+  // 대체 텍스트에는 링크를 걸 수 없으므로 보이는 글만 넣는다.
+  const label = plainText(item.caption);
   return (
     <figure className={placementClass[placement]}>
       {item.type === "clip" ? (
@@ -76,7 +80,7 @@ function Figure({ item, placement }: { item: ProjectMedia; placement: Placement 
           width={item.width}
           height={item.height}
           poster={item.poster}
-          aria-label={item.caption}
+          aria-label={label}
           autoPlay
           loop
           muted
@@ -91,7 +95,7 @@ function Figure({ item, placement }: { item: ProjectMedia; placement: Placement 
         <a href={item.src} target="_blank" rel="noreferrer" className="block">
           <Image
             src={item.src}
-            alt={item.caption}
+            alt={label}
             width={item.width}
             height={item.height}
             sizes={wide ? "(min-width: 768px) 688px, 100vw" : "(min-width: 640px) 336px, 100vw"}
@@ -99,7 +103,9 @@ function Figure({ item, placement }: { item: ProjectMedia; placement: Placement 
           />
         </a>
       )}
-      <figcaption className="mt-2 text-center text-xs leading-5 text-muted">{item.caption}</figcaption>
+      <figcaption className="mt-2 text-center text-xs leading-5 text-muted">
+        <RichText text={item.caption} />
+      </figcaption>
     </figure>
   );
 }

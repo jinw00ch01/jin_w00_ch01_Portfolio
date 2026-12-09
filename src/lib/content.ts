@@ -1,4 +1,5 @@
 import { sourceLocale, type Locale } from "@/i18n/config";
+import { hasBrokenLink, hasLink } from "./rich-text";
 import {
   mediaSections,
   mediaTypes,
@@ -36,6 +37,34 @@ const profileTranslations: Record<TranslatedLocale, ProfileTranslation> = {
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const periodPattern = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;
 const mediaPathPattern = /^\/projects\/[a-z0-9-]+\/[a-z0-9-]+\.(jpg|png|webp|mp4)$/;
+
+/** 글 속 링크(`[보이는 글](https://주소)`)를 쓸 수 있는 필드. 카드와 미리보기에 나오는 title, summary 는 뺀다. */
+const linkableKeys = ["situation", "task", "actions", "results", "competency"] as const;
+
+/**
+ * 글 속 링크 문법을 검사한다. 원본과 번역 양쪽에 쓴다.
+ * title 과 summary 에는 링크를 쓸 수 없고, 나머지 글의 링크는 https 주소여야 한다.
+ */
+function checkLinks(
+  fields: Partial<Pick<Project, "title" | "summary" | (typeof linkableKeys)[number]>>,
+  captions: string[],
+  where: string,
+) {
+  for (const key of ["title", "summary"] as const) {
+    const value = fields[key];
+    if (value && (hasLink(value) || hasBrokenLink(value))) {
+      throw new Error(`${where}: ${key} 에는 링크를 넣을 수 없습니다.`);
+    }
+  }
+  const texts = [...linkableKeys.flatMap((key) => fields[key] ?? []), ...captions];
+  for (const text of texts) {
+    if (hasBrokenLink(text)) {
+      throw new Error(
+        `${where}: 링크는 "[보이는 글](https://주소)" 형태로 적습니다. 주소에는 공백과 괄호를 쓸 수 없습니다: ${text}`,
+      );
+    }
+  }
+}
 
 /** 프로젝트의 media 를 검사하고, 번역 검사에 쓸 id 목록을 돌려준다. */
 function checkMedia(project: Project, where: string): Set<string> {
@@ -113,6 +142,7 @@ function loadProjects(): Project[] {
     }
     checkVideo(project, where);
     mediaIds.set(project.slug, checkMedia(project, where));
+    checkLinks(project, (project.media ?? []).map((item) => item.caption), where);
     return project;
   });
   for (const [locale, table] of Object.entries(projectTranslations)) {
@@ -126,6 +156,7 @@ function loadProjects(): Project[] {
           throw new Error(`${file}: "${slug}" 에 media "${id}" 가 없습니다.`);
         }
       }
+      checkLinks(translation, Object.values(translation.media ?? {}), `${file} (${slug})`);
     }
   }
   return projects.sort((a, b) => a.no - b.no);

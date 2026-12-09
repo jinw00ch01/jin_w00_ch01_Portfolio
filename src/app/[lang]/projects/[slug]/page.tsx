@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MediaGrid, VideoEmbed, VideoFile } from "@/components/media";
 import { Callout, PageBody, PageHeader, SectionHeading } from "@/components/page";
+import { RichText } from "@/components/rich-text";
 import { sectorColors, Tag } from "@/components/tag";
 import { locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -65,7 +66,9 @@ function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="list-disc space-y-1.5 pl-5">
       {items.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item}>
+          <RichText text={item} />
+        </li>
       ))}
     </ul>
   );
@@ -153,14 +156,18 @@ export default async function ProjectPage({ params }: Props) {
           {project.situation && (
             <>
               <SectionHeading>{labels.sections.situation}</SectionHeading>
-              <p>{project.situation}</p>
+              <p>
+                <RichText text={project.situation} />
+              </p>
               <MediaGrid items={mediaIn("situation")} />
             </>
           )}
           {project.task && (
             <>
               <SectionHeading>{labels.sections.task}</SectionHeading>
-              <p>{project.task}</p>
+              <p>
+                <RichText text={project.task} />
+              </p>
               <MediaGrid items={mediaIn("task")} />
             </>
           )}
@@ -182,7 +189,9 @@ export default async function ProjectPage({ params }: Props) {
             <>
               <SectionHeading>{labels.sections.competency}</SectionHeading>
               <Callout icon="🌱">
-                <p>{project.competency}</p>
+                <p>
+                  <RichText text={project.competency} />
+                </p>
               </Callout>
             </>
           )}
