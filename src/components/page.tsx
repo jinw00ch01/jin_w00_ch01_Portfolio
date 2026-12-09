@@ -7,13 +7,13 @@ export function PageBody({ children, wide = false }: { children: React.ReactNode
   );
 }
 
-/** Notion 페이지 머리말: 큰 이모지 아이콘, 제목, 한 줄 설명 */
+/** Notion 페이지 머리말: 큰 아이콘(이모지, 홈은 사이트 심볼), 제목, 한 줄 설명 */
 export function PageHeader({
   icon,
   title,
   description,
 }: {
-  icon?: string;
+  icon?: React.ReactNode;
   title: string;
   description?: string;
 }) {

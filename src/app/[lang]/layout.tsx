@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Sidebar, type NavItem } from "@/components/sidebar";
+import { SiteSymbol } from "@/components/site-symbol";
 import { ThemeKeeper } from "@/components/theme-keeper";
 import { htmlLang, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -65,7 +66,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           <Sidebar
             locale={locale}
             title={dict.site.title}
-            icon={profile.icon ?? "📁"}
+            icon={<SiteSymbol className="block" />}
             items={items}
             github={
               profile.links.github
