@@ -145,7 +145,7 @@
   "wind-road": {
     "category": "汉城大学 团队项目",
     "title": "Wind Road：AI 定制旅行行程生成平台",
-    "summary": "输入旅行风格、时间、人数、航班和住宿后，AI 会按真实地点和移动时间排出行程的无服务器旅行平台。",
+    "summary": "用一句话写下旅行条件，选好航班和住宿，Gemini 就会排出按日期划分的行程，之后可以在地图上修改、保存和分享的无服务器旅行平台。",
     "softSkills": [
       "协作",
       "持续改进",
@@ -154,27 +154,56 @@
     "competencies": [
       "基于 LLM 的行程生成",
       "无服务器架构",
+      "异步请求处理",
       "航班与住宿搜索对接",
       "地图可视化",
       "会员认证与用户同步",
       "行程保存、管理与分享",
       "移动应用对接"
     ],
-    "situation": "制定旅行计划时，要在多个服务里分别查航班、住宿和路线，再拼到一起。AI 生成的行程如果和真实地点、移动时间对不上，也没法用。",
-    "task": "要把航班搜索、住宿搜索、行程生成和地图集中到一个服务里，并让 AI 排出的行程符合真实地点和移动时间。行程保存在账号下后要能修改、分享，在 Web 和移动端都能打开。",
+    "situation": "生成行程要等模型响应很久，单个 REST 请求会超过 API 的响应时限。航班和住宿的各家供应商返回的格式、货币和时间基准都不一样，模型返回的 JSON 一长就会在中途被截断。后端还不能有常驻服务器，要由五个人分头部署在 AWS 的无服务器服务上。",
+    "task": "行程必须符合所选航班的到达时间以及所选住宿的入住时间和位置。即使生成耗时较长，画面也不能断开，还要显示进度；生成的行程要能在地图上修改，并一路走到保存、分享和标记已支付。Web 和移动应用要使用同一套账号和数据。",
     "actions": [
-      "用 Gemini 生成定制行程，并通过 WebSocket 和 SQS 异步处理耗时较长的生成请求",
-      "通过 Lambda 对接 Amadeus 航班搜索和 Booking.com 酒店搜索，支持多段航班、多段住宿和日期同步",
-      "在 Mapbox 地图上显示行程和住宿",
-      "实现 Cognito 认证与用户同步，以及在 DynamoDB 中保存、读取和分享行程",
-      "实现首页、旅行规划器、行程管理、购物车、个人主页等 React 界面，并把组件拆分成模块",
-      "在独立仓库中开发使用同一后端的移动应用"
+      "把耗时较长的行程生成请求交给 [WebSocket 处理函数](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_WebSocket/handler/requestPlanHandler.py)放入 SQS，由读取队列的[异步 Lambda](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_WebSocket/travel/createPlanAsync.py) 调用 Gemini，再通过同一连接返回进度和结果",
+      "把用户所选航班和住宿的时间、机场、地址作为[提示词中的约束条件](https://github.com/jinw00ch01/TravelAIPlatform#61-프롬프트-구성)写入，并支持多段航班、多处住宿和附带的照片",
+      "在读取 Lambda 中实现了 [JSON 提取与恢复步骤](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/travel/load_web/load_web.mjs)，模型响应被 Markdown 包裹或中途截断时也能读出",
+      "AI 修改时[只把普通行程发给模型](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_WebSocket/travel/modifyPlanAsync.py)，航班和住宿由浏览器保留，从而缩小了提示词",
+      "通过 Lambda 对接 [Amadeus 航班搜索](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/amadeus/FlightOffersSearch/FlightOffersSearch.mjs)和 [Booking.com 酒店搜索](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/Booking-com/SearchHotelsByCoordinates.mjs)，酒店价格按获取的汇率统一换算成韩元",
+      "把 AI 草稿和已保存的行程放在不同的表里，并把[首次保存](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/travel/save_web/save_web.mjs)和[变更](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/travel/change/changePlanFunction.mjs)拆成不同的 Lambda，以区分所有者和被分享用户的权限",
+      "在 Mapbox 地图上绘制每天的行程和路线，并把变大的规划器界面拆成[组件和自定义 Hook](https://github.com/jinw00ch01/TravelAIPlatform/tree/main/src/pages/TravelPlanner)",
+      "添加住宿时[检查日期重叠和是否超出旅行期间](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/utils/accommodationValidation.js)，行程可以拖动调整顺序",
+      "用 Cognito 处理邮箱注册和社交登录，通过[注册确认触发器](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/Cognito_Trigger_Lambda/user-sync/sync-user.js)同步用户表，前端用静态托管和 CloudFront 部署",
+      "在独立仓库中开发了使用同一套账号和数据表的[移动应用](https://github.com/Euno6910/TravelAIPlatform-Mobile)"
     ],
     "results": [
-      "完成了行程生成、航班与住宿对接、地图显示以及按账号保存和分享均可运行的服务",
-      "公开了演示视频"
+      "通过演示视频确认了完整流程：首页搜索、AI 行程生成、规划器编辑、保存与分享、购物车、带天气的行程管理以及移动应用",
+      "分享做到了按邮箱授权，不支持同时编辑；支付只做了已完成的标记",
+      "基础设施是在控制台里手动搭建的，没有留下模板，也没有加上自动化测试。剩下的工作整理在[局限与下一步](https://github.com/jinw00ch01/TravelAIPlatform#15-한계와-다음-단계)中",
+      "放弃的方案和付出的代价记录在[设计决策](https://github.com/jinw00ch01/TravelAIPlatform#7-주요-설계-결정)中，周报里留下的问题和处理记录在[问题解决案例](https://github.com/jinw00ch01/TravelAIPlatform#8-문제-해결-사례)中"
     ],
-    "competency": "完整走通了从前端经 Lambda 到外部 API 的无服务器请求链路，也学会了在组件不断变大时把它们拆开重构。"
+    "competency": "亲手搭建了这样一种结构：用队列把耗时的任务拆成接收请求的函数和执行处理的函数，再通过 WebSocket 返回结果。把模型输出当作格式可能出错的内容，在读取一侧加了恢复步骤，各个外部 API 不同的货币和时间基准则在 Lambda 中统一。也体会到在控制台里搭建的基础设施容易和模板不一致，很难重新搭起来。",
+    "media": {
+      "system-architecture": "系统构成。浏览器通过 REST 和 WebSocket 两种 API 调用 Lambda，行程的生成和修改放在 SQS 之后处理。",
+      "home-ai-request": "首页的请求框。请求文字、照片以及选好的航班和住宿会一起发送。",
+      "plan-generation-sequence": "AI 行程生成的顺序。虚线是通过 WebSocket 发给浏览器的消息。",
+      "clip-ai-generate": "发送请求后，经过等待画面进入规划器，生成的行程和地图一起打开。",
+      "home-flight-search": "航班搜索窗口。设定往返或单程、舱位等级和是否直飞后，从 Amadeus 的搜索结果中选择。",
+      "home-stay-search": "住宿搜索窗口。展开客房可以看到床型和设施。",
+      "planner-overview": "规划器。日期列表、住宿和航班卡片、行程以及[地图路线](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/components/MapboxComponent.js)都在同一个画面里。",
+      "clip-planner-edit": "在规划器里切换日期，地图会换成当天的路线，行程项目可以删除或修改。",
+      "planner-day-route": "用编号标记和路线把一天的行程连起来。可以选择驾车、步行或公共交通。",
+      "planner-stay-map": "规划器里的住宿搜索。结果可以按价格、评分、距离排序，并以图钉显示在地图上。",
+      "planner-flight-detail": "航班详情。显示航段、机型、票价明细和行李。",
+      "planner-custom-stay": "搜索不到的住宿可以手动填写。它和搜索到的住宿一样要经过[日期检查](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/utils/accommodationValidation.js)。",
+      "planner-ai-edit": "把行程的修改用一句话交给 [AI 助手](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/pages/TravelPlanner/components/AIChatWidget.js)。",
+      "aws-lambda-list": "AWS 控制台里的 Lambda 函数列表。每个功能对应一个函数。",
+      "aws-dynamodb-travel-plans": "存放 AI 生成行程的表。航班和住宿拆成带编号的列保存。",
+      "planner-all-days-map": "把所有日期的行程按日期用不同颜色显示在一张地图上。",
+      "cart-payment-done": "在购物车里点击支付后，行程会变成已支付状态。没有接入真实的支付服务。",
+      "itinerary-weather": "行程管理。已支付的行程通过日历和日期标签显示，每个行程项目都带有对应时间的天气。",
+      "home-tours": "首页上按城市划分的游览和活动。点击卡片会跳到预订页面。",
+      "mobile-screens": "[移动应用](https://github.com/Euno6910/TravelAIPlatform-Mobile)。起始画面、对话式行程生成、行程详情和天气。"
+    }
   },
   "py-sms": {
     "category": "斗山机器人 ROKEY 训练营",
