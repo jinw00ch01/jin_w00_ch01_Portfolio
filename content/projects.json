@@ -455,7 +455,7 @@
     "category": "한성대학교 팀 프로젝트",
     "role": "",
     "title": "Wind Road: AI 맞춤형 여행 일정 생성 플랫폼",
-    "summary": "여행 스타일, 기간, 인원, 항공편, 숙소를 입력하면 AI가 실제 장소와 이동 시간에 맞춰 일정을 짜 주는 서버리스 여행 플랫폼입니다.",
+    "summary": "여행 조건을 문장으로 적고 항공편과 숙소를 고르면 Gemini가 날짜별 일정을 만들고, 그 일정을 지도 위에서 고쳐 저장하고 공유하는 서버리스 여행 플랫폼입니다.",
     "periodStart": "2025-03",
     "periodEnd": "2025-06",
     "softSkills": [
@@ -465,49 +465,248 @@
     ],
     "hardSkills": [
       "React",
+      "Material UI",
       "Tailwind CSS",
-      "React Query",
       "AWS Amplify",
       "AWS Lambda",
       "API Gateway (REST · WebSocket)",
+      "SQS",
       "DynamoDB",
       "Cognito",
-      "SQS",
+      "S3 · CloudFront",
+      "AWS Translate",
       "Node.js",
       "Python",
       "Google Gemini API",
       "Amadeus API",
       "Booking.com API",
-      "Mapbox"
+      "Mapbox",
+      "Google Maps API"
     ],
     "competencies": [
       "LLM 기반 일정 생성",
       "서버리스 아키텍처",
+      "비동기 요청 처리",
       "항공·숙박 검색 연동",
       "지도 시각화",
       "회원 인증과 사용자 동기화",
       "일정 저장·관리·공유",
       "모바일 앱 연동"
     ],
-    "situation": "여행 계획을 세우려면 항공편, 숙소, 동선을 여러 서비스에서 따로 찾아 맞춰야 했습니다. AI가 만든 일정도 실제 장소나 이동 시간과 어긋나면 쓸 수 없었습니다.",
-    "task": "항공편 검색, 숙소 검색, 일정 생성, 지도를 한 서비스에 모으고, AI가 짠 일정이 실제 장소와 이동 시간에 들어맞게 만들려 했습니다. 만든 일정은 계정에 저장해 고치고 공유하며, 웹과 모바일 어디서나 열 수 있어야 했습니다.",
+    "situation": "일정 생성은 모델 응답을 기다리는 시간이 길어서 REST 요청 하나로는 API의 응답 제한 시간을 넘겼습니다. 항공편과 숙소는 공급자마다 응답 형식, 통화, 시각 기준이 달랐고, 모델이 돌려주는 JSON은 길어지면 중간에 잘렸습니다. 백엔드는 상시 서버 없이 AWS 서버리스 구성으로 다섯 명이 나눠 올려야 했습니다.",
+    "task": "사용자가 고른 항공편의 도착 시각과 숙소의 체크인 시각, 위치에 맞는 일정이 나와야 했습니다. 생성이 오래 걸려도 화면이 끊기지 않고 진행 상태를 보여 주게 하고, 만든 일정은 지도에서 고쳐 저장, 공유, 결제 표시까지 이어 가도록 하기로 했습니다. 웹과 모바일 앱은 같은 계정과 데이터를 쓰게 했습니다.",
     "actions": [
-      "Gemini로 맞춤 일정을 생성하고, 오래 걸리는 생성 요청은 WebSocket과 SQS로 비동기 처리",
-      "Amadeus 항공편 검색과 Booking.com 호텔 검색을 Lambda로 연동하고 다중 항공편·다중 숙박과 날짜 동기화 지원",
-      "Mapbox 지도에 일정과 숙소 표시",
-      "Cognito 인증과 사용자 동기화, DynamoDB에 일정 저장·불러오기·공유 구현",
-      "홈, 여행 플래너, 일정 관리, 장바구니, 마이페이지 등 React 화면을 만들고 컴포넌트를 모듈로 분리",
-      "같은 백엔드를 쓰는 모바일 앱을 별도 저장소로 개발"
+      "긴 일정 생성 요청을 [WebSocket 핸들러](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_WebSocket/handler/requestPlanHandler.py)가 SQS에 넣고, 큐를 읽은 [비동기 Lambda](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_WebSocket/travel/createPlanAsync.py)가 Gemini를 호출한 뒤 같은 연결로 진행 상태와 결과를 돌려주도록 구성",
+      "사용자가 고른 항공편과 숙소의 시각, 공항, 주소를 [프롬프트의 제약 조건](https://github.com/jinw00ch01/TravelAIPlatform#61-프롬프트-구성)으로 넣고, 다구간 항공편과 여러 숙소, 첨부 사진까지 반영",
+      "모델 응답이 마크다운에 싸이거나 중간에 잘려도 읽을 수 있게 [JSON 추출과 복구 단계](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/travel/load_web/load_web.mjs)를 불러오기 Lambda에 구현",
+      "AI 수정은 [일반 일정만 모델에 보내고](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_WebSocket/travel/modifyPlanAsync.py) 항공편과 숙소는 브라우저가 보존하게 해 프롬프트 크기를 줄임",
+      "[Amadeus 항공편 검색](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/amadeus/FlightOffersSearch/FlightOffersSearch.mjs)과 [Booking.com 호텔 검색](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/Booking-com/SearchHotelsByCoordinates.mjs)을 Lambda로 연동하고, 호텔 요금은 환율을 받아 원화로 통일",
+      "AI 초안과 저장본을 다른 테이블에 두고, [새 저장](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/travel/save_web/save_web.mjs)과 [변경](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/travel/change/changePlanFunction.mjs)을 다른 Lambda로 나눠 소유자와 공유받은 사용자의 권한을 구분",
+      "Mapbox 지도에 날짜별 일정과 경로를 그리고, 커진 플래너 화면을 [컴포넌트와 커스텀 훅](https://github.com/jinw00ch01/TravelAIPlatform/tree/main/src/pages/TravelPlanner)으로 분리",
+      "숙소를 추가할 때 [날짜 겹침과 여행 기간 초과를 검사](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/utils/accommodationValidation.js)하고, 일정은 끌어서 순서를 바꾸게 구현",
+      "Cognito로 이메일 가입과 소셜 로그인을 처리하고 [가입 확인 트리거](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/Cognito_Trigger_Lambda/user-sync/sync-user.js)로 사용자 테이블을 동기화, 프런트엔드는 정적 호스팅과 CloudFront로 배포",
+      "같은 계정과 테이블을 쓰는 [모바일 앱](https://github.com/Euno6910/TravelAIPlatform-Mobile)을 별도 리포지토리로 개발"
     ],
     "results": [
-      "일정 생성, 항공·숙박 연동, 지도 표시, 계정별 저장과 공유가 동작하는 서비스 완성",
-      "시연 영상 공개"
+      "홈 검색, AI 일정 생성, 플래너 편집, 저장과 공유, 장바구니, 일정 관리와 날씨, 모바일 앱까지 이어지는 흐름을 시연 영상으로 확인",
+      "공유는 이메일 기준 권한까지 구현했고 동시 편집은 지원하지 않으며, 결제는 완료 표시만 처리",
+      "인프라를 콘솔에서 직접 구성해 템플릿으로 남기지 못했고 자동화한 테스트도 붙이지 못함. 남은 일은 [한계와 다음 단계](https://github.com/jinw00ch01/TravelAIPlatform#15-한계와-다음-단계)에 정리",
+      "버린 대안과 치른 대가는 [설계 결정](https://github.com/jinw00ch01/TravelAIPlatform#7-주요-설계-결정)에, 주간 보고서에 남긴 문제와 조치는 [문제 해결 사례](https://github.com/jinw00ch01/TravelAIPlatform#8-문제-해결-사례)에 기록"
     ],
-    "competency": "프런트엔드에서 Lambda를 거쳐 외부 API까지 이어지는 서버리스 요청 흐름을 처음부터 끝까지 다뤘고, 점점 커지는 컴포넌트를 나누는 리팩터링도 익혔습니다.",
+    "competency": "오래 걸리는 작업은 요청을 받는 함수와 처리하는 함수를 큐로 나누고 결과를 WebSocket으로 돌려주는 구성을 직접 만들어 봤습니다. 모델 출력은 형식이 깨질 수 있다고 보고 읽는 쪽에 복구 단계를 두었고, 외부 API마다 다른 통화와 시각 기준은 Lambda에서 맞췄습니다. 콘솔에서 만든 인프라는 템플릿과 어긋나기 쉽고 다시 세우기 어렵다는 것도 겪었습니다.",
     "links": {
       "repo": "https://github.com/jinw00ch01/TravelAIPlatform",
-      "video": "https://youtu.be/RzQJm9uAX0c"
-    }
+      "video": "/projects/wind-road/demo.mp4",
+      "videoPoster": "/projects/wind-road/demo-poster.jpg"
+    },
+    "media": [
+      {
+        "id": "system-architecture",
+        "type": "image",
+        "src": "/projects/wind-road/system-architecture.png",
+        "width": 2000,
+        "height": 867,
+        "section": "task",
+        "wide": true,
+        "caption": "시스템 구성. 브라우저가 REST와 WebSocket 두 API로 Lambda를 부르고, 일정 생성과 수정은 SQS 뒤에서 처리합니다."
+      },
+      {
+        "id": "home-ai-request",
+        "type": "image",
+        "src": "/projects/wind-road/home-ai-request.jpg",
+        "width": 1600,
+        "height": 806,
+        "section": "task",
+        "caption": "홈 화면의 요청 상자. 요청 문장, 사진, 고른 항공편과 숙소가 함께 전송됩니다."
+      },
+      {
+        "id": "plan-generation-sequence",
+        "type": "image",
+        "src": "/projects/wind-road/plan-generation-sequence.png",
+        "width": 2000,
+        "height": 706,
+        "section": "action",
+        "wide": true,
+        "caption": "AI 일정 생성 순서. 점선은 WebSocket으로 브라우저에 가는 메시지입니다."
+      },
+      {
+        "id": "clip-ai-generate",
+        "type": "clip",
+        "src": "/projects/wind-road/clip-ai-generate.mp4",
+        "poster": "/projects/wind-road/clip-ai-generate-poster.jpg",
+        "width": 1280,
+        "height": 800,
+        "section": "action",
+        "caption": "요청을 보내면 대기 화면을 거쳐 플래너로 넘어가고, 만든 일정이 지도와 함께 열립니다."
+      },
+      {
+        "id": "home-flight-search",
+        "type": "image",
+        "src": "/projects/wind-road/home-flight-search.jpg",
+        "width": 1600,
+        "height": 1186,
+        "section": "action",
+        "caption": "항공편 검색 창. 왕복과 편도, 좌석 등급, 직항 여부를 정해 Amadeus 검색 결과에서 고릅니다."
+      },
+      {
+        "id": "home-stay-search",
+        "type": "image",
+        "src": "/projects/wind-road/home-stay-search.jpg",
+        "width": 1600,
+        "height": 1197,
+        "section": "action",
+        "caption": "숙소 검색 창. 객실을 펼치면 침대 구성과 편의 시설이 나옵니다."
+      },
+      {
+        "id": "planner-overview",
+        "type": "image",
+        "src": "/projects/wind-road/planner-overview.jpg",
+        "width": 1600,
+        "height": 809,
+        "section": "action",
+        "wide": true,
+        "caption": "플래너. 날짜 목록, 숙소와 항공편 카드, 일정, [지도 경로](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/components/MapboxComponent.js)가 한 화면에 있습니다."
+      },
+      {
+        "id": "clip-planner-edit",
+        "type": "clip",
+        "src": "/projects/wind-road/clip-planner-edit.mp4",
+        "poster": "/projects/wind-road/clip-planner-edit-poster.jpg",
+        "width": 1280,
+        "height": 800,
+        "section": "action",
+        "caption": "플래너에서 날짜를 바꾸면 지도가 그날 경로로 바뀌고, 일정을 지우거나 고칠 수 있습니다."
+      },
+      {
+        "id": "planner-day-route",
+        "type": "image",
+        "src": "/projects/wind-road/planner-day-route.jpg",
+        "width": 1600,
+        "height": 624,
+        "section": "action",
+        "caption": "하루 일정을 번호 마커와 경로선으로 잇습니다. 자동차, 도보, 대중교통 가운데 고릅니다."
+      },
+      {
+        "id": "planner-stay-map",
+        "type": "image",
+        "src": "/projects/wind-road/planner-stay-map.jpg",
+        "width": 1600,
+        "height": 810,
+        "section": "action",
+        "caption": "플래너 안의 숙소 검색. 결과를 가격, 평점, 거리로 정렬하고 지도에 핀으로 찍습니다."
+      },
+      {
+        "id": "planner-flight-detail",
+        "type": "image",
+        "src": "/projects/wind-road/planner-flight-detail.jpg",
+        "width": 1600,
+        "height": 1048,
+        "section": "action",
+        "caption": "항공편 상세. 구간, 기종, 요금 내역, 수하물을 보여 줍니다."
+      },
+      {
+        "id": "planner-custom-stay",
+        "type": "image",
+        "src": "/projects/wind-road/planner-custom-stay.jpg",
+        "width": 1600,
+        "height": 838,
+        "section": "action",
+        "caption": "검색에 없는 숙소는 직접 적어 넣습니다. [날짜 검사](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/utils/accommodationValidation.js)는 검색한 숙소와 똑같이 거칩니다."
+      },
+      {
+        "id": "planner-ai-edit",
+        "type": "image",
+        "src": "/projects/wind-road/planner-ai-edit.jpg",
+        "width": 1600,
+        "height": 834,
+        "section": "action",
+        "caption": "[AI 비서](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/pages/TravelPlanner/components/AIChatWidget.js)에게 문장으로 일정 수정을 맡깁니다."
+      },
+      {
+        "id": "aws-lambda-list",
+        "type": "image",
+        "src": "/projects/wind-road/aws-lambda-list.jpg",
+        "width": 1600,
+        "height": 736,
+        "section": "action",
+        "caption": "AWS 콘솔의 Lambda 함수 목록. 기능 하나에 함수 하나를 두었습니다."
+      },
+      {
+        "id": "aws-dynamodb-travel-plans",
+        "type": "image",
+        "src": "/projects/wind-road/aws-dynamodb-travel-plans.jpg",
+        "width": 1600,
+        "height": 773,
+        "section": "action",
+        "caption": "AI가 만든 계획을 담는 테이블. 항공편과 숙소를 번호 붙은 열로 나눠 저장합니다."
+      },
+      {
+        "id": "planner-all-days-map",
+        "type": "image",
+        "src": "/projects/wind-road/planner-all-days-map.jpg",
+        "width": 1170,
+        "height": 1252,
+        "section": "result",
+        "caption": "모든 날짜의 일정을 날짜별 색으로 한 지도에 표시합니다."
+      },
+      {
+        "id": "cart-payment-done",
+        "type": "image",
+        "src": "/projects/wind-road/cart-payment-done.jpg",
+        "width": 1600,
+        "height": 787,
+        "section": "result",
+        "caption": "장바구니에서 결제를 누르면 계획이 결제 완료 상태가 됩니다. 실제 결제 대행사와는 연결하지 않았습니다."
+      },
+      {
+        "id": "itinerary-weather",
+        "type": "image",
+        "src": "/projects/wind-road/itinerary-weather.jpg",
+        "width": 1600,
+        "height": 802,
+        "section": "result",
+        "caption": "일정 관리. 결제한 계획을 달력과 날짜 탭으로 보여 주고, 일정마다 그 시각의 날씨를 붙입니다."
+      },
+      {
+        "id": "home-tours",
+        "type": "image",
+        "src": "/projects/wind-road/home-tours.jpg",
+        "width": 1600,
+        "height": 683,
+        "section": "result",
+        "caption": "홈 화면의 도시별 투어와 액티비티. 카드를 누르면 예약 페이지로 나갑니다."
+      },
+      {
+        "id": "mobile-screens",
+        "type": "image",
+        "src": "/projects/wind-road/mobile-screens.jpg",
+        "width": 1580,
+        "height": 828,
+        "section": "result",
+        "wide": true,
+        "caption": "[모바일 앱](https://github.com/Euno6910/TravelAIPlatform-Mobile). 시작 화면, 대화형 일정 생성, 일정 상세와 날씨입니다."
+      }
+    ]
   },
   {
     "no": 4,

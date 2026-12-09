@@ -145,7 +145,7 @@
   "wind-road": {
     "category": "Hansung University team project",
     "title": "Wind Road: AI-Powered Personalized Travel Itinerary Platform",
-    "summary": "A serverless travel platform: enter your travel style, dates, party size, flights, and lodging, and AI builds an itinerary around real places and travel times.",
+    "summary": "A serverless travel platform: describe the trip in a sentence, pick flights and stays, and Gemini builds a day-by-day itinerary that you edit on a map, save, and share.",
     "softSkills": [
       "Collaboration",
       "Continuous improvement",
@@ -154,27 +154,56 @@
     "competencies": [
       "LLM-based itinerary generation",
       "Serverless architecture",
+      "Asynchronous request handling",
       "Flight and lodging search integration",
       "Map visualization",
       "Authentication and user sync",
       "Saving, managing, and sharing itineraries",
       "Mobile app integration"
     ],
-    "situation": "Planning a trip meant looking up flights, lodging, and routes on separate services and fitting them together. An AI-generated itinerary was no help if its places and travel times did not match reality.",
-    "task": "The aim was to bring flight search, lodging search, itinerary generation, and a map into one service and make the AI's itineraries fit real places and travel times. Saved itineraries had to be editable and shareable under each account and open on both web and mobile.",
+    "situation": "Generating an itinerary meant waiting on the model for so long that a single REST request ran past the API's response time limit. Flight and lodging providers each returned different formats, currencies, and time conventions, and the model's JSON was cut off when it got long. The backend also had to run without an always-on server, on AWS serverless services deployed by five people in parallel.",
+    "task": "The itinerary had to respect the arrival time of the chosen flight and the check-in time and location of the chosen stay. Even when generation took a while, the screen had to stay connected and show progress, and the resulting itinerary had to carry through to editing on a map, saving, sharing, and being marked as paid. The web app and the mobile app were to use the same accounts and data.",
     "actions": [
-      "Generated personalized itineraries with Gemini, and handled long-running generation requests asynchronously with WebSocket and SQS",
-      "Connected Amadeus flight search and Booking.com hotel search through Lambda, with support for multiple flights, multiple stays, and date synchronization",
-      "Showed itineraries and lodging on a Mapbox map",
-      "Implemented Cognito authentication and user sync, plus saving, loading, and sharing itineraries in DynamoDB",
-      "Built the React screens, including home, travel planner, itinerary management, cart, and my page, and split the components into modules",
-      "Developed a mobile app on the same backend in a separate repository"
+      "Set up long generation requests so that a [WebSocket handler](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_WebSocket/handler/requestPlanHandler.py) puts them on SQS and an [async Lambda](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_WebSocket/travel/createPlanAsync.py) reading the queue calls Gemini, then sends progress and the result back over the same connection",
+      "Put the times, airports, and addresses of the chosen flights and stays into the prompt as [constraints](https://github.com/jinw00ch01/TravelAIPlatform#61-프롬프트-구성), covering multi-leg flights, multiple stays, and attached photos",
+      "Implemented [JSON extraction and recovery steps](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/travel/load_web/load_web.mjs) in the loading Lambda so a response wrapped in markdown or cut off midway can still be read",
+      "For AI edits, [sent only the general schedule to the model](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_WebSocket/travel/modifyPlanAsync.py) and let the browser keep flights and stays, which shrank the prompt",
+      "Connected [Amadeus flight search](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/amadeus/FlightOffersSearch/FlightOffersSearch.mjs) and [Booking.com hotel search](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/Booking-com/SearchHotelsByCoordinates.mjs) through Lambda, and converted hotel prices to Korean won using fetched exchange rates",
+      "Kept AI drafts and saved plans in separate tables, and split [first save](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/travel/save_web/save_web.mjs) and [changes](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/travel/change/changePlanFunction.mjs) into separate Lambdas to tell the owner's permissions from a shared user's",
+      "Drew each day's schedule and route on a Mapbox map, and split the growing planner screen into [components and custom hooks](https://github.com/jinw00ch01/TravelAIPlatform/tree/main/src/pages/TravelPlanner)",
+      "Added a [check for overlapping dates and stays outside the trip](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/utils/accommodationValidation.js) when a stay is added, and made the schedule reorderable by dragging",
+      "Handled email sign-up and social sign-in with Cognito, synced the user table through a [post-confirmation trigger](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/Cognito_Trigger_Lambda/user-sync/sync-user.js), and deployed the frontend with static hosting and CloudFront",
+      "Developed a [mobile app](https://github.com/Euno6910/TravelAIPlatform-Mobile) on the same accounts and tables in a separate repository"
     ],
     "results": [
-      "Finished a working service with itinerary generation, flight and lodging search, map display, and per-account saving and sharing",
-      "Published a demo video"
+      "Confirmed the whole flow in the demo video: home search, AI itinerary generation, planner editing, saving and sharing, the cart, itinerary management with weather, and the mobile app",
+      "Sharing works as email-based permissions without simultaneous editing, and payment only marks a plan as paid",
+      "The infrastructure was built by hand in the console and never captured in a template, and no automated tests were added. What remains is listed under [limits and next steps](https://github.com/jinw00ch01/TravelAIPlatform#15-한계와-다음-단계)",
+      "Rejected alternatives and their costs are recorded under [design decisions](https://github.com/jinw00ch01/TravelAIPlatform#7-주요-설계-결정), and the problems and fixes from the weekly reports under [troubleshooting cases](https://github.com/jinw00ch01/TravelAIPlatform#8-문제-해결-사례)"
     ],
-    "competency": "I worked through the full serverless request path, from the frontend through Lambda to external APIs, and learned to split components as they kept growing."
+    "competency": "I built a setup where a long job is split by a queue into a function that accepts the request and one that does the work, with the result returned over WebSocket. I treated model output as something whose format can break and put recovery steps on the reading side, and I reconciled the currencies and time conventions of different external APIs inside Lambda. I also saw firsthand that infrastructure built in the console drifts from its template and is hard to rebuild.",
+    "media": {
+      "system-architecture": "System architecture. The browser calls Lambda through a REST API and a WebSocket API, and plan generation and modification run behind SQS.",
+      "home-ai-request": "The request box on the home screen. The request text, a photo, and the chosen flights and stays are sent together.",
+      "plan-generation-sequence": "Sequence of AI plan generation. Dashed lines are messages sent to the browser over WebSocket.",
+      "clip-ai-generate": "After the request is sent, a waiting screen leads to the planner, where the generated itinerary opens with the map.",
+      "home-flight-search": "Flight search dialog. You set round trip or one way, cabin class, and nonstop only, then pick from the Amadeus results.",
+      "home-stay-search": "Stay search dialog. Expanding a room shows its bed setup and amenities.",
+      "planner-overview": "The planner. The day list, stay and flight cards, the schedule, and the [map route](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/components/MapboxComponent.js) share one screen.",
+      "clip-planner-edit": "Switching days in the planner moves the map to that day's route, and schedule items can be deleted or edited.",
+      "planner-day-route": "A day's stops are joined by numbered markers and a route line. You choose driving, walking, or transit.",
+      "planner-stay-map": "Stay search inside the planner. Results sort by price, rating, or distance and appear as pins on the map.",
+      "planner-flight-detail": "Flight details: segments, aircraft, fare breakdown, and baggage.",
+      "planner-custom-stay": "A stay that search does not return can be entered by hand. It goes through the same [date check](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/utils/accommodationValidation.js) as a searched stay.",
+      "planner-ai-edit": "The [AI assistant](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/pages/TravelPlanner/components/AIChatWidget.js) takes edit requests written as plain sentences.",
+      "aws-lambda-list": "Lambda functions in the AWS console. Each feature has its own function.",
+      "aws-dynamodb-travel-plans": "The table that holds AI-generated plans. Flights and stays are stored in separate numbered columns.",
+      "planner-all-days-map": "Every day's stops on one map, colored by day.",
+      "cart-payment-done": "Pressing pay in the cart marks the plan as paid. No real payment provider is connected.",
+      "itinerary-weather": "Itinerary management. Paid plans appear with a calendar and day tabs, and each stop carries the weather for its time.",
+      "home-tours": "Tours and activities by city on the home screen. A card opens the booking page.",
+      "mobile-screens": "The [mobile app](https://github.com/Euno6910/TravelAIPlatform-Mobile): start screen, chat-style plan generation, and itinerary details with weather."
+    }
   },
   "py-sms": {
     "category": "Doosan Robotics ROKEY Bootcamp",

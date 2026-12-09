@@ -145,7 +145,7 @@
   "wind-road": {
     "category": "漢城大学 チームプロジェクト",
     "title": "Wind Road：AI によるオーダーメイド旅行日程生成プラットフォーム",
-    "summary": "旅行のスタイル、期間、人数、航空便、宿を入力すると、AI が実在の場所と移動時間に合わせて日程を組むサーバーレスの旅行プラットフォームです。",
+    "summary": "旅行の条件を文章で書き、航空便と宿を選ぶと Gemini が日付ごとの日程を作り、その日程を地図の上で直して保存、共有できるサーバーレスの旅行プラットフォームです。",
     "softSkills": [
       "協業",
       "継続的改善",
@@ -154,27 +154,56 @@
     "competencies": [
       "LLM による日程生成",
       "サーバーレスアーキテクチャ",
+      "非同期リクエスト処理",
       "航空便・宿泊検索の連携",
       "地図での可視化",
       "会員認証とユーザー同期",
       "日程の保存・管理・共有",
       "モバイルアプリとの連携"
     ],
-    "situation": "旅行の計画を立てるには、航空便、宿、移動ルートを複数のサービスで別々に探して組み合わせる必要がありました。AI が作った日程も、実際の場所や移動時間と合わなければ使えませんでした。",
-    "task": "航空便の検索、宿の検索、日程の生成、地図を一つのサービスにまとめ、AI が組んだ日程が実在の場所と移動時間に合うようにしようとしました。作った日程はアカウントに保存して編集・共有でき、Web でもモバイルでも開ける必要がありました。",
+    "situation": "日程の生成はモデルの応答待ちが長く、REST リクエスト一つでは API の応答制限時間を超えていました。航空便と宿は提供元ごとに応答の形式、通貨、時刻の基準が違い、モデルが返す JSON は長くなると途中で切れました。バックエンドは常時稼働のサーバーを置かず、AWS のサーバーレス構成に五人で分担して載せる必要がありました。",
+    "task": "選んだ航空便の到着時刻、宿のチェックイン時刻と場所に合う日程が出てくる必要がありました。生成に時間がかかっても画面が切れずに進行状況を表示し、作った日程は地図で直して保存、共有、決済済みの表示まで続けられるようにすることにしました。Web とモバイルアプリは同じアカウントとデータを使うようにしました。",
     "actions": [
-      "Gemini でオーダーメイドの日程を生成し、時間のかかる生成リクエストは WebSocket と SQS で非同期に処理",
-      "Amadeus の航空便検索と Booking.com のホテル検索を Lambda で連携し、複数の航空便・複数の宿泊と日付の同期に対応",
-      "Mapbox の地図に日程と宿を表示",
-      "Cognito による認証とユーザー同期、DynamoDB への日程の保存・読み込み・共有を実装",
-      "ホーム、旅行プランナー、日程管理、カート、マイページなどの React 画面を作り、コンポーネントをモジュールに分割",
-      "同じバックエンドを使うモバイルアプリを別のリポジトリで開発"
+      "時間のかかる日程生成リクエストを [WebSocket ハンドラー](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_WebSocket/handler/requestPlanHandler.py)が SQS に入れ、キューを読んだ[非同期 Lambda](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_WebSocket/travel/createPlanAsync.py) が Gemini を呼び出し、同じ接続で進行状況と結果を返すように構成",
+      "ユーザーが選んだ航空便と宿の時刻、空港、住所を[プロンプトの制約条件](https://github.com/jinw00ch01/TravelAIPlatform#61-프롬프트-구성)として入れ、複数区間の航空便、複数の宿、添付写真まで反映",
+      "モデルの応答がマークダウンに包まれていたり途中で切れていたりしても読めるよう、読み込み用 Lambda に [JSON の抽出と復旧の手順](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/travel/load_web/load_web.mjs)を実装",
+      "AI による修正では[一般の予定だけをモデルに送り](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_WebSocket/travel/modifyPlanAsync.py)、航空便と宿はブラウザが保持することでプロンプトを小さくした",
+      "[Amadeus の航空便検索](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/amadeus/FlightOffersSearch/FlightOffersSearch.mjs)と [Booking.com のホテル検索](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/Booking-com/SearchHotelsByCoordinates.mjs)を Lambda で連携し、ホテル料金は為替レートを取得して韓国ウォンに統一",
+      "AI の下書きと保存済みの計画を別のテーブルに置き、[新規保存](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/travel/save_web/save_web.mjs)と[変更](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/API%20gateway_REST/travel/change/changePlanFunction.mjs)を別の Lambda に分けて所有者と共有されたユーザーの権限を区別",
+      "Mapbox の地図に日付ごとの予定とルートを描き、大きくなったプランナー画面を[コンポーネントとカスタムフック](https://github.com/jinw00ch01/TravelAIPlatform/tree/main/src/pages/TravelPlanner)に分割",
+      "宿を追加するときに[日付の重なりと旅行期間の超過を検査](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/utils/accommodationValidation.js)し、予定はドラッグで順番を変えられるように実装",
+      "Cognito でメール登録とソーシャルログインを処理し、[登録確認トリガー](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/serverless/Cognito_Trigger_Lambda/user-sync/sync-user.js)でユーザーテーブルを同期、フロントエンドは静的ホスティングと CloudFront でデプロイ",
+      "同じアカウントとテーブルを使う[モバイルアプリ](https://github.com/Euno6910/TravelAIPlatform-Mobile)を別のリポジトリで開発"
     ],
     "results": [
-      "日程生成、航空便・宿泊の連携、地図表示、アカウントごとの保存と共有が動作するサービスを完成",
-      "デモ動画を公開"
+      "ホームでの検索、AI による日程生成、プランナーでの編集、保存と共有、カート、天気付きの日程管理、モバイルアプリまで続く流れをデモ動画で確認",
+      "共有はメールアドレス単位の権限まで実装し、同時編集には対応していない。決済は完了の表示だけを処理",
+      "インフラはコンソールで直接構成したためテンプレートとして残せず、自動テストも付けられなかった。残りの作業は[限界と次の段階](https://github.com/jinw00ch01/TravelAIPlatform#15-한계와-다음-단계)に整理",
+      "捨てた代案と払った代償は[設計上の決定](https://github.com/jinw00ch01/TravelAIPlatform#7-주요-설계-결정)に、週報に残した問題と対処は[問題解決の事例](https://github.com/jinw00ch01/TravelAIPlatform#8-문제-해결-사례)に記録"
     ],
-    "competency": "フロントエンドから Lambda を経て外部 API に至るサーバーレスのリクエストの流れを一通り扱い、大きくなっていくコンポーネントを分割するリファクタリングも身につけました。"
+    "competency": "時間のかかる処理を、リクエストを受ける関数と処理する関数にキューで分け、結果を WebSocket で返す構成を自分たちで作りました。モデルの出力は形式が崩れることがあると考えて読み込み側に復旧の手順を置き、外部 API ごとに違う通貨と時刻の基準は Lambda でそろえました。コンソールで作ったインフラはテンプレートとずれやすく、作り直すのが難しいことも経験しました。",
+    "media": {
+      "system-architecture": "システム構成。ブラウザは REST と WebSocket の二つの API から Lambda を呼び、日程の生成と修正は SQS の後ろで処理します。",
+      "home-ai-request": "ホーム画面のリクエスト欄。依頼文、写真、選んだ航空便と宿が一緒に送られます。",
+      "plan-generation-sequence": "AI による日程生成の流れ。点線は WebSocket でブラウザに届くメッセージです。",
+      "clip-ai-generate": "リクエストを送ると待機画面を経てプランナーに移り、生成された日程が地図と一緒に開きます。",
+      "home-flight-search": "航空便の検索ダイアログ。往復か片道か、座席クラス、直行便のみかを決め、Amadeus の検索結果から選びます。",
+      "home-stay-search": "宿の検索ダイアログ。客室を開くとベッドの構成と設備が表示されます。",
+      "planner-overview": "プランナー。日付の一覧、宿と航空便のカード、日程、[地図上のルート](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/components/MapboxComponent.js)が一つの画面にあります。",
+      "clip-planner-edit": "プランナーで日付を切り替えると地図がその日のルートに変わり、予定を削除したり直したりできます。",
+      "planner-day-route": "一日の予定を番号付きのマーカーとルートの線でつなぎます。車、徒歩、公共交通から選べます。",
+      "planner-stay-map": "プランナー内の宿検索。結果を価格、評価、距離で並べ替え、地図にピンで表示します。",
+      "planner-flight-detail": "航空便の詳細。区間、機材、運賃の内訳、手荷物を表示します。",
+      "planner-custom-stay": "検索に出ない宿は手で入力します。検索した宿と同じ[日付チェック](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/utils/accommodationValidation.js)を通ります。",
+      "planner-ai-edit": "[AI アシスタント](https://github.com/jinw00ch01/TravelAIPlatform/blob/main/src/pages/TravelPlanner/components/AIChatWidget.js)に文章で日程の修正を頼みます。",
+      "aws-lambda-list": "AWS コンソールの Lambda 関数一覧。機能一つにつき関数を一つ置きました。",
+      "aws-dynamodb-travel-plans": "AI が作った計画を入れるテーブル。航空便と宿は番号付きの列に分けて保存します。",
+      "planner-all-days-map": "すべての日の予定を日付ごとの色で一枚の地図に表示します。",
+      "cart-payment-done": "カートで決済を押すと計画が決済済みの状態になります。実際の決済代行会社とはつないでいません。",
+      "itinerary-weather": "日程管理。決済済みの計画をカレンダーと日付タブで表示し、予定ごとにその時刻の天気を付けます。",
+      "home-tours": "ホーム画面の都市別ツアーとアクティビティ。カードを押すと予約ページに移ります。",
+      "mobile-screens": "[モバイルアプリ](https://github.com/Euno6910/TravelAIPlatform-Mobile)。開始画面、対話形式の日程生成、日程の詳細と天気です。"
+    }
   },
   "py-sms": {
     "category": "斗山ロボティクス ROKEY ブートキャンプ",
