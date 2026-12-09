@@ -75,34 +75,72 @@
     "category": "コンペティション",
     "role": "個人参加 · 方針決定、AI エージェント運用、提出判断",
     "title": "合成微細組織画像の硬さ予測ハッカソン",
-    "summary": "合成微細組織画像から硬さを予測する回帰コンペで、データも提出回数も少ないため、すべてのモデルを同じ交差検証の分割で比べながら実験を進めました。",
+    "summary": "合成微細組織画像一枚から硬さを予測する回帰コンペで、ノイズで結晶粒界が見えなくなった画像を読む読み取り用 CNN を作り、提出するファイルは事前登録した基準とネストした交差検証で判定しました。",
     "softSkills": [
       "意思決定",
       "リスク管理",
+      "検証設計",
+      "リソース制約の管理",
       "粘り強さ",
       "振り返り"
     ],
     "competencies": [
       "画像回帰",
       "特徴量設計",
+      "合成劣化データ",
       "ネストした交差検証",
+      "事前登録による検証",
       "ブレンディング",
       "誤差要因の分析"
     ],
-    "situation": "入力はグレースケールの合成微細組織画像一枚でした。学習データは少なく、かなりの割合の画像はノイズが強くて結晶粒界が見えませんでした。一日の提出回数には上限があり、GPU はノート PC 一台だけでした。",
-    "task": "少ないデータでも汎化するモデルを作り、公開リーダーボードで自分で決めた目標スコアを超えようとしました。",
+    "situation": "ラベルのある学習画像は数百枚しかなく、ラベルは材料科学の傾向をまねて合成した値でした。画質は画像ごとに違い、かなりの割合はノイズで結晶粒界が見えませんでした。一日の提出回数には上限があり、公開スコアはテスト画像の一部だけで計算されました。GPU は別のプロジェクトと共用するノート PC 一台で、外部データもテスト画像も学習に使えませんでした（[規則ごとの守り方](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#부록-대회-규칙-준수)）。",
+    "task": "公開リーダーボードで自分で決めた目標スコアを超えつつ、最終順位を決める非公開スコアでも崩れないモデルにする必要がありました。そのためには粒界が見えない画像でも結晶粒径の分布を読めなければならず、少ない提出枠をどのファイルに使うかを決める判定手順も必要でした。",
     "actions": [
-      "データ分析、手作りの特徴量と GBM、事前学習埋め込み、CNN、アンサンブルの複数の路線を並行して推進",
-      "すべてのモデルが同じ交差検証の分割と同じ出力形式を使うよう実験ルールを策定",
-      "一日の提出枠を、安全な候補と攻めた候補に分けて使う原則を策定",
-      "ネストした交差検証のスコアで判断し、残った誤差の出どころを分析"
+      "作業をデータ分析、特徴量と GBM、埋め込み、CNN、アンサンブルの五つの役割のエージェントに分け、すべてのモデルが[同じ交差検証の分割](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/folds.py)と同じ出力形式を使うよう[作業規約](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/CLAUDE.md)を策定",
+      "[リッジフィルタと watershed で結晶粒を分割](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_blocks.py)し、結晶粒数、暗い相と気孔の割合、伸長と配向、画質指標を画像ごとに測る[特徴量抽出器](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/features.py)を作成",
+      "手作りの特徴量モデル、固定埋め込みのヘッド、ファインチューニングした CNN を fold 外予測だけで[非負の重みでブレンド](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/ensemble.py)し、重みの当てはめと候補選びを外側 fold の中でやり直すネストした交差検証で採点",
+      "CNN が特徴量モデルを上回るのは結晶粒が細かくノイズが大きい画像だけだと確かめ、その区間だけ CNN の比重を上げる[区間別ブレンド](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/blend_cells.py)を追加",
+      "公式説明資料にある「粒径分布の均一さ」を、画像を格子状のブロックに分けて測る[ブロック別の結晶粒径不均一度](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#52-블록별-결정립-크기-불균일도-het4)に置き換え、粒界が見える画像に[補正項](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_offset.py)として加算",
+      "粒界が見えない画像のために、きれいな学習画像をノイズ画像のように描き直したコピーで、ブロックごとの値と結晶粒数を読む[読み取り用 CNN](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#53-het-판독기) を学習。硬さのラベルもテスト画像も使わない",
+      "きれいな画像を結晶粒ごとの明るさ、粒界線、気孔に分解して描き直す[劣化シミュレーター](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/tools/fsim/fx_sim.py)を作成。パラメーターの分布は[実際の学習画像の統計だけに合わせた](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/tools/fsim/degrade_sim.py)",
+      "読み取り用 CNN のバックボーンと学習レシピを変えながらノート PC の GPU で順に学習し、シードだけが違うファイルを並べて出さないよう、シードを平均した系列の単位で提出候補を作った。学習計画は[番号付きのセクション](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/notes/handoff/laptop-gpu.md)で管理し、結果はテキストで受け取って[確認してから復元](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/ingest.py)",
+      "きれいな画像には、説明資料の要因をそのまま式にした[線形回帰式](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#54-물리-회귀식-formula7)をブレンドに混合",
+      "新しいアイデアごとに候補と合格基準を結果を見る前に[ファイルに固定](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/d1009/G/PREREG.txt)し、強さだけを変える変更は提出前に止める[判定手順](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#43-제출-파일-판정)を運用",
+      "これまでの公開スコアとファイル間の予測差から、新しいファイルが最高点を上回る確率を見積もる[公開スコア予測モデル](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/d1016/pub/kriging31.py)を作り、攻めた候補の提出順を決定",
+      "ノイズを取り除く[復元 U-Net](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/restore.py) を作って試したが、消えた粒界は戻らなかったため、復元画像から取り直した特徴量だけを残した",
+      "クラウド環境ではいつもの重み配布元に接続できなかったため、GitHub で公開された重みを優先する[ローダー](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/common.py)を作成。公開リポジトリにテスト予測が残らないよう履歴も整理",
+      "効果のなかった試みも含めて[全実験の表](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/experiments/LEADERBOARD.md)と[日付別の記録](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/notes/RESUME.md)に残し、最終ファイルを作ったスクリプトは[手を加えずに保管](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/README.md)"
     ],
     "results": [
-      "参加チームのなかで上位の順位で終了",
-      "公開リーダーボードで目標スコアを達成",
-      "残った誤差の大部分が、画像に含まれる情報の限界から来ていることを分析で確認"
+      "公開リーダーボードで目標スコアを超え、参加チームのなかで上位の順位で終了",
+      "非公開スコアは公開スコアより悪かったが、両方を合わせて換算した値はネストした交差検証のスコアとほぼ同じだった（[比較表](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#84-public과-private)）",
+      "単独の変更で最も大きく改善したのはブロック別の結晶粒径不均一度の補正で、読み取り用 CNN と回帰式がそれに続いた（[スコアが下がった順序](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#82-점수가-내려간-순서)）",
+      "学習に使っていない画像で、読み取り用 CNN の値は元画像で測った値と高い相関を示した",
+      "交差検証だけ良くなり公開スコアが悪化した提出を経験してから、改善が数枚の画像に偏っていないかを見る検査を判定に追加（[問題解決の事例](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#7-문제-해결-사례)）",
+      "あとから高く置いた追加目標には届かなかった。残った誤差の大きな部分が、ノイズで消えた暗い相の割合から来ていることを分析で確認（[残った誤差](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#85-남은-오차)）",
+      "基本実験、提出記録、判定の根拠、効果のなかった試みをすべて公開リポジトリに残した"
     ],
-    "competency": "リーダーボードを追う前に、信頼できる検証スコアを設計しておくべきだと学びました。限られた GPU と提出回数のなかで複数の実験路線を並行して回すやり方も身につけました。"
+    "competency": "最も大きな改善は、データの作られ方を説明した資料を特徴量に置き換えたところから生まれました。直接測れない値は、きれいな画像を劣化させて測定器を学習する方法で扱いました。交差検証の改善が数枚の画像に偏っていると公開スコアで崩れること、強さや重みを公開スコアに合わせるとノイズに合わせることになることを、提出の失敗から学びました。それ以降は候補と基準を先に固定してネストした交差検証で判定し、分析で限界が見えたら GPU と提出枠を検証済みの部分へ回しました。",
+    "media": {
+      "dataset-samples": "学習画像の例。上段は粒界がはっきりした画像で、結晶粒径、暗い相、気孔が画像ごとに違います。下段は結晶粒が伸びて同じ向きに並んだ組織と、画質の悪い例です。右下のようにノイズが強いと結晶粒界が見えません。",
+      "quality-groups": "学習画像の画質の分布。推定ノイズと粒界線の信号対雑音比で、きれいな画像、粒界線が見える中程度のノイズの画像、ノイズの強い画像の三つのグループに分けました。",
+      "prediction-pipeline": "予測パイプライン。すべての画像に基本ブレンドを適用したあと、画質で分けたグループごとに別の補正を加えます。モジュールごとのコードは [README の構成説明](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#31-예측-파이프라인)にあります。",
+      "agent-workflow": "作業の構成。役割を分けたエージェントが同じ形式で結果を残し、アンサンブル担当がそれを集めて提出候補を作ります。目標、提出ファイルの選択、GPU の配分は私が決めました。",
+      "segmentation-steps": "[結晶粒の分割](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_blocks.py)の手順。平滑化、粒界線の応答、内部のシード、watershed 分割を経て、結晶粒を母相、暗い相、気孔、画像の端で切れたものに分けます。",
+      "experiment-cv": "基本実験の交差検証誤差。すべての実験が同じ分割を使い、縦線は系列ごとの最小値です。低いほど良い指標です。",
+      "group-error": "系列ごとに最も良い実験の誤差を画質グループ別に分けたもの。きれいな画像では三つの系列が近く、ノイズの強いグループでは CNN が最も低くなります。",
+      "block-heterogeneity": "結晶粒数がほぼ同じ二枚の画像。右はブロックごとに結晶粒径が大きく違い、[ブロック別の不均一度](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_blocks.py)が高くなります。全体の平均だけを見る特徴量では二枚を区別できません。",
+      "reader-training": "[読み取り用 CNN](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_cnn.py) の学習データ。きれいな学習画像で正解を測り、同じ画像を劣化させたコピーを入力にします。学習した読み取り用 CNN は実際のノイズ画像を読みます。",
+      "scene-decomposition": "[劣化シミュレーター](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/tools/fsim/fx_sim.py)がきれいな画像から残すもの。結晶粒ごとの明るさと照明の曲面、粒界線の深さ、気孔に分解してから描き直し、ノイズを加えます。",
+      "degrade-ladder": "上段はきれいな学習画像一枚をノイズの強さを上げながら劣化させたコピー、下段は同じくらいのノイズの実際の学習画像です。",
+      "reader-heldout": "学習に使っていない fold の画像を劣化させて読み取り用 CNN が読んだ値と、きれいな元画像で測った値の比較。最終ファイルに入った二つの系列です。",
+      "training-curves": "左は読み取り用 CNN の損失項ごとの学習曲線、右は[ファインチューニングした CNN](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/train_cnn.py) の fold ごとの検証誤差です。最後の重みで予測し、チェックポイントは選びません。",
+      "gpu-section": "GPU 学習の一セクションの流れ。ノート PC は学習だけを行って結果をテキストで送り、クラウド側で確認してから事前に決めた基準で判定します。計画書は[こちら](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/notes/handoff/laptop-gpu.md)です。",
+      "submission-gate": "[提出ファイルの判定](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#43-제출-파일-판정)の流れ。候補と基準を先に固定し、強さだけを変える変更は止め、安全条件をすべて通ったファイルと攻めたファイルを分けて選びます。",
+      "restore-before-after": "ノイズの強さが違う学習画像と[復元モデル](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/restore.py)の出力。ノイズは減りますが、入力の時点で消えていた結晶粒界は戻りません。",
+      "lb-progress": "スコアを確認したすべての提出の公開スコア。黒い線はその時点までの最高点、緑の破線は目標スコアです。低いほど良い指標です。各段階の変更は [README の表](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#82-점수가-내려간-순서)にあります。",
+      "cv-vs-public": "提出ファイルのネストした交差検証スコアと公開スコア。赤い縁の二点は、交差検証の判定と公開スコアが食い違った提出です。"
+    }
   },
   "wind-road": {
     "category": "漢城大学 チームプロジェクト",

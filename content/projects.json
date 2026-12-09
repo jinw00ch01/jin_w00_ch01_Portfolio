@@ -203,19 +203,24 @@
     "category": "공모전 · 경진대회",
     "role": "개인 참가 · 방향 설정, AI 에이전트 운영, 제출 판단",
     "title": "합성 미세구조 이미지 경도 예측 해커톤",
-    "summary": "합성 미세구조 이미지로 경도를 예측하는 회귀 대회에서, 데이터와 제출 횟수가 적은 만큼 모든 모델을 같은 교차검증 분할 위에서 비교하며 실험을 운영했습니다.",
+    "summary": "합성 미세구조 이미지 한 장으로 경도를 예측하는 회귀 대회에서, 노이즈로 결정립 경계가 지워진 이미지를 읽는 판독기 CNN을 만들고, 제출 파일은 사전 등록한 기준과 nested 교차검증으로 판정했습니다.",
     "periodStart": "2026-10",
     "periodEnd": "2026-10",
     "softSkills": [
       "의사결정",
       "위험 관리",
+      "검증 설계",
+      "자원 제약 관리",
       "끈기",
       "회고"
     ],
     "hardSkills": [
       "Python",
       "PyTorch",
-      "GBM",
+      "timm",
+      "LightGBM",
+      "scikit-image",
+      "OpenCV",
       "Pretrained Embeddings",
       "CNN",
       "Ensemble"
@@ -223,27 +228,223 @@
     "competencies": [
       "이미지 회귀",
       "특징 공학",
+      "합성 열화 데이터",
       "nested 교차검증",
+      "사전 등록 검증",
       "블렌딩",
       "오차 원인 분석"
     ],
-    "situation": "입력은 흑백 합성 미세구조 이미지 한 장이었습니다. 학습 데이터가 적었고, 상당수 이미지는 노이즈가 심해 결정립 경계가 보이지 않았습니다. 하루 제출 횟수에 제한이 있었고 GPU는 노트북 한 대뿐이었습니다.",
-    "task": "적은 데이터로도 일반화되는 모델을 만들어, 공개 리더보드에서 스스로 정한 목표 점수를 넘기려 했습니다.",
+    "situation": "정답이 있는 학습 이미지는 수백 장뿐이었고, 정답은 재료과학의 경향을 본떠 합성한 값이었습니다. 화질이 이미지마다 달라서 상당수는 노이즈 때문에 결정립 경계가 보이지 않았습니다. 하루 제출 횟수가 정해져 있었고 공개 점수는 시험 이미지의 일부로만 매겨졌습니다. GPU는 다른 프로젝트와 나눠 쓰는 노트북 한 대였고, 외부 데이터와 시험 이미지는 학습에 쓸 수 없었습니다([규칙별로 지킨 방법](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#부록-대회-규칙-준수)).",
+    "task": "공개 리더보드에서 스스로 정한 목표 점수를 넘기되, 최종 순위를 정하는 비공개 점수에서도 무너지지 않는 모델을 만들어야 했습니다. 그러려면 경계가 보이지 않는 이미지에서도 결정립 크기 분포를 읽어야 했고, 적은 제출 기회를 어느 파일에 쓸지 정하는 판정 절차도 필요했습니다.",
     "actions": [
-      "데이터 분석, 수작업 특징과 GBM, 사전학습 임베딩, CNN, 앙상블을 서로 다른 실험 갈래로 나눠 동시에 돌림",
-      "모든 모델이 같은 교차검증 분할과 같은 결과물 형식을 쓰도록 실험 규칙 마련",
-      "하루 제출 기회를 안전한 후보와 과감한 후보에 나눠 쓰는 원칙 수립",
-      "nested 교차검증 점수로 판단하고, 남은 오차가 어디서 오는지 분석"
+      "작업을 데이터 분석, 특징과 GBM, 임베딩, CNN, 앙상블의 다섯 역할 에이전트로 나누고, 모든 모델이 [같은 교차검증 분할](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/folds.py)과 같은 결과물 형식을 쓰도록 [작업 규약](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/CLAUDE.md)을 정함",
+      "[경계선 필터와 watershed로 결정립을 분할](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_blocks.py)해 결정립 수, 어두운 상과 기공의 분율, 신장과 정렬, 화질 지표를 이미지마다 재는 [특징 추출기](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/features.py)를 만듦",
+      "수작업 특징 모델, 고정 임베딩 헤드, 미세조정 CNN을 fold 밖 예측만으로 [음수가 아닌 가중치로 섞고](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/ensemble.py), 가중치와 후보 선택을 바깥 fold 안에서 다시 하는 nested 교차검증으로 점수를 매김",
+      "CNN이 특징 모델을 앞서는 곳이 결정립이 미세하고 노이즈가 큰 이미지뿐임을 확인하고, 그 구간에서만 CNN 비중을 높이는 [구간별 블렌드](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/blend_cells.py)를 추가",
+      "공식 설명 자료가 말한 \"크기 분포의 균일도\"를, 이미지를 격자 블록으로 나눠 잰 [블록별 결정립 크기 불균일도](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#52-블록별-결정립-크기-불균일도-het4)로 옮기고 경계가 보이는 이미지에 [보정항](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_offset.py)으로 더함",
+      "경계가 보이지 않는 이미지를 위해, 깨끗한 학습 이미지를 노이즈 이미지처럼 다시 그린 사본으로 블록별 값과 결정립 수를 읽는 [판독기 CNN](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#53-het-판독기)을 학습. 경도 정답과 시험 이미지는 쓰지 않음",
+      "깨끗한 이미지를 결정립별 밝기, 경계선, 기공으로 분해해 다시 그리는 [열화 시뮬레이터](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/tools/fsim/fx_sim.py)를 만들고, 파라미터 분포는 [실제 학습 이미지의 통계에만 맞춤](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/tools/fsim/degrade_sim.py)",
+      "판독기의 백본과 학습 레시피를 바꿔 가며 노트북 GPU에서 차례로 학습하고, 시드만 다른 파일을 나란히 내지 않도록 시드를 평균한 계열 단위로 제출 후보를 만듦. 학습 계획은 [번호를 붙인 섹션](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/notes/handoff/laptop-gpu.md)으로 관리하고 결과는 텍스트로 받아 [확인한 뒤 복원](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/ingest.py)",
+      "깨끗한 이미지에는 설명 자료의 요인을 그대로 옮긴 [선형 회귀식](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#54-물리-회귀식-formula7)을 블렌드와 섞음",
+      "새 아이디어마다 후보와 통과 기준을 결과를 보기 전에 [파일로 고정](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/d1009/G/PREREG.txt)하고, 강도만 바꾸는 변경은 제출 전에 막는 [판정 절차](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#43-제출-파일-판정)를 운영",
+      "지금까지의 공개 점수와 파일 사이의 예측 차이로 새 파일이 최고점을 넘을 확률을 추정하는 [공개 점수 예측 모델](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/d1016/pub/kriging31.py)을 만들어 과감한 후보의 제출 순서를 정함",
+      "잡음을 걷어내는 [복원 U-Net](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/restore.py)을 만들어 시험했으나 사라진 경계는 돌아오지 않아, 복원 이미지에서 다시 뽑은 특징만 남김",
+      "클라우드 환경에서 평소 쓰는 가중치 저장소에 접속할 수 없어 GitHub에 공개된 가중치를 먼저 쓰는 [로더](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/common.py)를 만들고, 공개 저장소에 시험 예측이 남지 않도록 히스토리를 정리",
+      "효과가 없던 시도까지 [전체 실험 표](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/experiments/LEADERBOARD.md)와 [날짜별 기록](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/notes/RESUME.md)에 남기고, 최종 파일을 만든 스크립트는 [고치지 않은 채 보관](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/README.md)"
     ],
     "results": [
-      "참가 팀 가운데 상위권으로 마감",
-      "공개 리더보드에서 목표 점수 달성",
-      "남은 오차 대부분이 이미지에 담긴 정보의 한계에서 온다는 점을 분석으로 확인"
+      "공개 리더보드에서 목표 점수를 넘기고 참가 팀 가운데 상위권으로 마감",
+      "비공개 점수는 공개 점수보다 나빴지만, 둘을 합쳐 환산한 값은 nested 교차검증 점수와 거의 같았음([비교 표](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#84-public과-private))",
+      "단일 변경으로 가장 큰 개선은 블록별 결정립 크기 불균일도 보정에서 나왔고, 판독기와 회귀식이 그 뒤를 이음([점수가 내려간 순서](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#82-점수가-내려간-순서))",
+      "판독기가 읽은 값은 학습에 쓰지 않은 이미지에서 원본 측정값과 높은 상관을 보임",
+      "교차검증만 좋아지고 공개 점수가 나빠진 제출을 겪은 뒤, 개선이 이미지 몇 장에 몰렸는지 보는 검사를 판정에 넣음([문제 해결 사례](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#7-문제-해결-사례))",
+      "더 높게 잡은 추가 목표에는 닿지 못함. 남은 오차의 큰 몫이 노이즈가 지운 어두운 상 분율에서 나온다는 점을 분석으로 확인([남은 오차](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#85-남은-오차))",
+      "기본 실험, 제출 기록, 판정 근거, 효과가 없던 시도를 모두 공개 저장소에 남김"
     ],
-    "competency": "리더보드 점수를 쫓기 전에 믿을 수 있는 검증 점수부터 설계해야 한다는 점을 배웠습니다. 제한된 GPU와 제출 횟수 안에서 여러 실험 갈래를 함께 운영하는 방법도 익혔습니다.",
+    "competency": "가장 큰 개선은 데이터가 만들어진 방식을 설명한 자료를 특징으로 옮긴 데서 나왔습니다. 직접 잴 수 없는 값은 깨끗한 이미지를 열화시켜 측정기를 학습하는 방법으로 다뤘습니다. 교차검증 개선이 이미지 몇 장에 몰려 있으면 공개 점수에서 무너진다는 것과, 강도나 가중치를 공개 점수에 맞추면 잡음에 맞추게 된다는 것을 제출 실패로 배웠습니다. 그 뒤로는 후보와 기준을 먼저 고정하고 nested 교차검증으로 판정했고, 분석으로 한계가 드러나면 GPU와 제출 기회를 검증된 조각 쪽으로 옮겼습니다.",
     "links": {
       "repo": "https://github.com/jinw00ch01/microstructure-hardness-prediction"
-    }
+    },
+    "media": [
+      {
+        "id": "dataset-samples",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/dataset-samples.png",
+        "width": 1920,
+        "height": 1120,
+        "section": "situation",
+        "wide": true,
+        "caption": "학습 이미지 예시. 윗줄은 경계가 선명한 이미지로 결정립 크기, 어두운 상, 기공이 이미지마다 다릅니다. 아랫줄은 결정립이 늘어나 한쪽으로 정렬된 구조와 화질이 나쁜 경우이고, 오른쪽 아래처럼 노이즈가 심하면 결정립 경계가 보이지 않습니다."
+      },
+      {
+        "id": "quality-groups",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/quality-groups.png",
+        "width": 1856,
+        "height": 688,
+        "section": "situation",
+        "wide": true,
+        "caption": "학습 이미지의 화질 분포. 추정 노이즈와 경계선 신호 대 잡음비로 깨끗한 이미지, 경계선이 보이는 중간 노이즈 이미지, 노이즈가 심한 이미지의 세 무리로 나눴습니다."
+      },
+      {
+        "id": "prediction-pipeline",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/prediction-pipeline.png",
+        "width": 2000,
+        "height": 1445,
+        "section": "task",
+        "wide": true,
+        "caption": "예측 파이프라인. 모든 이미지에 기본 블렌드를 적용한 뒤, 화질로 나눈 무리마다 다른 보정을 더합니다. 모듈별 코드는 [README의 구성 설명](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#31-예측-파이프라인)에 있습니다."
+      },
+      {
+        "id": "agent-workflow",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/agent-workflow.png",
+        "width": 2000,
+        "height": 1612,
+        "section": "task",
+        "wide": true,
+        "caption": "작업 구조. 역할을 나눈 에이전트가 같은 형식의 결과물을 남기고, 앙상블 담당이 이를 모아 제출 후보를 만듭니다. 목표와 제출 파일 선택, GPU 배분은 제가 정했습니다."
+      },
+      {
+        "id": "segmentation-steps",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/segmentation-steps.png",
+        "width": 1824,
+        "height": 1296,
+        "section": "action",
+        "wide": true,
+        "caption": "[결정립 분할](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_blocks.py) 단계. 평활, 경계선 응답, 내부 씨앗, watershed 분할을 거친 뒤 결정립을 기지, 어두운 상, 기공, 가장자리에 잘린 것으로 나눕니다."
+      },
+      {
+        "id": "experiment-cv",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/experiment-cv.png",
+        "width": 1536,
+        "height": 624,
+        "section": "action",
+        "wide": true,
+        "caption": "기본 실험의 교차검증 오차. 모든 실험이 같은 분할을 쓰고, 세로선은 계열별 최저값입니다. 낮을수록 좋습니다."
+      },
+      {
+        "id": "group-error",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/group-error.png",
+        "width": 1376,
+        "height": 640,
+        "section": "action",
+        "wide": true,
+        "caption": "계열별로 가장 좋은 실험의 오차를 화질 무리별로 나눈 것. 깨끗한 이미지에서는 세 계열이 비슷하고, 노이즈가 심한 무리에서는 CNN이 가장 낮습니다."
+      },
+      {
+        "id": "block-heterogeneity",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/block-heterogeneity.png",
+        "width": 1664,
+        "height": 992,
+        "section": "action",
+        "wide": true,
+        "caption": "결정립 수가 거의 같은 두 이미지. 오른쪽은 블록마다 결정립 크기가 크게 달라 [블록별 불균일도](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_blocks.py) 값이 높습니다. 전체 평균만 보는 특징은 둘을 구분하지 못합니다."
+      },
+      {
+        "id": "reader-training",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/reader-training.png",
+        "width": 1920,
+        "height": 752,
+        "section": "action",
+        "wide": true,
+        "caption": "[판독기](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_cnn.py) 학습 데이터. 깨끗한 학습 이미지에서 정답을 재고, 같은 이미지를 열화시킨 사본을 입력으로 씁니다. 학습된 판독기는 실제 노이즈 이미지를 읽습니다."
+      },
+      {
+        "id": "scene-decomposition",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/scene-decomposition.png",
+        "width": 1824,
+        "height": 1280,
+        "section": "action",
+        "wide": true,
+        "caption": "[열화 시뮬레이터](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/tools/fsim/fx_sim.py)가 깨끗한 이미지에서 남기는 것. 결정립별 밝기와 조명 곡면, 경계선 깊이, 기공으로 분해한 뒤 다시 그리고 잡음을 더합니다."
+      },
+      {
+        "id": "degrade-ladder",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/degrade-ladder.png",
+        "width": 2112,
+        "height": 944,
+        "section": "action",
+        "wide": true,
+        "caption": "윗줄은 깨끗한 학습 이미지 한 장을 노이즈 수준을 올려 가며 열화시킨 사본, 아랫줄은 비슷한 노이즈 수준의 실제 학습 이미지입니다."
+      },
+      {
+        "id": "reader-heldout",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/reader-heldout.png",
+        "width": 1696,
+        "height": 784,
+        "section": "action",
+        "wide": true,
+        "caption": "학습에 쓰지 않은 fold의 이미지를 열화시켜 판독기가 읽은 값과, 깨끗한 원본에서 잰 값의 비교. 최종 파일에 들어간 두 계열입니다."
+      },
+      {
+        "id": "training-curves",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/training-curves.png",
+        "width": 1856,
+        "height": 704,
+        "section": "action",
+        "wide": true,
+        "caption": "왼쪽은 판독기의 손실 항별 학습 곡선, 오른쪽은 [미세조정 CNN](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/train_cnn.py)의 fold별 검증 오차입니다. 마지막 가중치로 예측하고 체크포인트를 고르지 않습니다."
+      },
+      {
+        "id": "gpu-section",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/gpu-section.png",
+        "width": 1400,
+        "height": 1634,
+        "section": "action",
+        "caption": "GPU 학습 한 섹션의 흐름. 노트북은 학습만 하고 결과를 텍스트로 보내며, 클라우드 쪽에서 확인한 뒤 미리 정한 기준으로 판정합니다. 계획서는 [여기](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/notes/handoff/laptop-gpu.md)에 있습니다."
+      },
+      {
+        "id": "submission-gate",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/submission-gate.png",
+        "width": 1260,
+        "height": 1788,
+        "section": "action",
+        "caption": "[제출 파일 판정](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#43-제출-파일-판정) 흐름. 후보와 기준을 먼저 고정하고, 강도만 바꾸는 변경은 막고, 안전 조건을 모두 넘은 파일과 과감한 파일을 나눠 고릅니다."
+      },
+      {
+        "id": "restore-before-after",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/restore-before-after.png",
+        "width": 2112,
+        "height": 944,
+        "section": "action",
+        "wide": true,
+        "caption": "노이즈 수준이 다른 학습 이미지와 [복원 모델](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/restore.py)의 결과. 잡음은 줄지만 입력에서 이미 사라진 결정립 경계는 돌아오지 않습니다."
+      },
+      {
+        "id": "lb-progress",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/lb-progress.png",
+        "width": 1856,
+        "height": 800,
+        "section": "result",
+        "wide": true,
+        "caption": "점수를 확인한 제출 전체의 공개 점수. 검은 선은 그때까지의 최고점, 초록 점선은 목표 점수입니다. 낮을수록 좋습니다. 단계별 변경은 [README의 표](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#82-점수가-내려간-순서)에 있습니다."
+      },
+      {
+        "id": "cv-vs-public",
+        "type": "image",
+        "src": "/projects/microstructure-hardness/cv-vs-public.png",
+        "width": 1056,
+        "height": 896,
+        "section": "result",
+        "wide": true,
+        "caption": "제출 파일의 nested 교차검증 점수와 공개 점수. 빨간 테두리 두 점은 교차검증 판정과 공개 점수가 어긋난 제출입니다."
+      }
+    ]
   },
   {
     "no": 3,
