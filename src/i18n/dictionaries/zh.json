@@ -6,9 +6,9 @@
   "nav": {
     "pages": "页面",
     "home": "首页",
-    "projects": "项目",
     "skills": "技术栈",
     "contact": "联系方式",
+    "github": "GitHub 主页",
     "language": "语言",
     "theme": "切换主题",
     "openMenu": "打开菜单",
@@ -17,28 +17,21 @@
   "home": {
     "about": "简介",
     "featured": "重点项目",
-    "sectors": "领域",
-    "viewAll": "查看全部项目",
     "education": "学历",
     "viewSector": "查看该领域的全部项目"
   },
   "projects": {
-    "title": "项目",
-    "description": "收录了 GitHub 仓库中的项目，可按领域筛选，也可切换为表格视图。",
     "gallery": "画廊",
     "table": "表格",
-    "all": "全部",
     "empty": "该领域暂无项目。",
     "columns": {
       "title": "项目名称",
-      "sector": "领域",
       "role": "角色",
       "period": "时间",
       "stack": "技术"
     }
   },
   "project": {
-    "back": "项目列表",
     "previous": "上一个项目",
     "next": "下一个项目",
     "ongoing": "进行中",
@@ -91,19 +84,23 @@
   "sectors": {
     "physical-ai": {
       "name": "Physical AI · 机器人",
+      "short": "Physical AI · 机器人",
       "description": "涉及协作机械臂、移动机器人和仿真漫游车，从感知做到控制的项目"
     },
     "ai-llm": {
       "name": "AI · LLM 服务",
+      "short": "AI · LLM",
       "description": "用语言模型和生成式 AI 实现主要功能的服务"
-    },
-    "web": {
-      "name": "全栈 Web",
-      "description": "以管理系统为主，从数据设计做到界面和部署的 Web 服务"
     },
     "data-ml": {
       "name": "数据 · 机器学习",
+      "short": "数据 · 机器学习",
       "description": "竞赛作品、数据分析和机器学习学习记录"
+    },
+    "web": {
+      "name": "全栈 Web",
+      "short": "全栈",
+      "description": "以管理系统为主，从数据设计做到界面和部署的 Web 服务"
     }
   }
 }

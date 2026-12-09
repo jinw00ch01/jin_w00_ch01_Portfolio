@@ -22,7 +22,7 @@ Next.js(App Router), TypeScript, Tailwind CSS v4. 모든 페이지는 빌드할 
 ## 폴더 구조
 
 ```
-public/projects/<slug>/      프로젝트 상세 페이지에 넣는 그림과 짧은 영상
+public/projects/<slug>/      프로젝트 카드의 대표 그림(thumbnail.jpg)과 상세 페이지에 넣는 그림, 짧은 영상
 content/                     사이트에 실리는 내용 (콘텐츠 담당)
   projects.json              프로젝트 목록. 한국어 원본
   profile.json               소개, 학력, 링크, 기술 스택. 한국어 원본
@@ -30,7 +30,7 @@ content/                     사이트에 실리는 내용 (콘텐츠 담당)
 src/
   app/[lang]/                페이지. 주소가 /en, /ko, /zh, /ja 로 시작
     page.tsx                 홈
-    projects/page.tsx        프로젝트 데이터베이스 (갤러리·표, 분야 필터)
+    [sector]/page.tsx        분야별 프로젝트 목록 (갤러리·표). 주소는 /en/physical-ai 처럼 분야 id
     projects/[slug]/page.tsx 프로젝트 상세 (영상 + 속성 + STAR 본문과 그림)
     skills/page.tsx          기술 스택
     contact/page.tsx         연락처와 문의 양식
@@ -40,7 +40,8 @@ src/
   i18n/                      언어 설정과 화면 고정 문구
   lib/types.ts               데이터 타입
   lib/content.ts             content/ 를 읽고 검사하고 번역을 입히는 곳
-  proxy.ts                   언어 없는 주소를 기본 언어(영어) 주소로 보내는 곳
+  lib/sectors.ts             분야별 아이콘
+  proxy.ts                   언어 없는 주소를 기본 언어(영어) 주소로, 예전 /projects 주소를 분야 페이지로 보내는 곳
 ```
 
 ## 데이터 형식
@@ -53,13 +54,14 @@ STAR 시트의 한 행이 배열의 한 항목입니다. 타입 정의는 `src/l
 | --- | --- | --- |
 | `no` | NO. | 숫자. 목록 정렬 순서 |
 | `slug` | | 주소에 쓰는 식별자. 영문 소문자, 숫자, 하이픈. 중복 금지. 한 번 정하면 바꾸지 않음 |
-| `sector` | | `physical-ai`, `ai-llm`, `web`, `data-ml` 중 하나 |
+| `sector` | | `physical-ai`, `ai-llm`, `data-ml`, `web` 중 하나. 이 값이 분야 페이지 주소가 됨 |
 | `featured` | | `true` 면 홈의 주요 프로젝트에 노출 |
-| `icon` | | 이모지 한 글자 |
+| `icon` | | 이모지 한 글자. 상세 페이지 머리말에 나오고, `thumbnail` 이 없으면 카드에도 나옴 |
+| `thumbnail` | | 카드와 표에 나오는 대표 그림. `/projects/<slug>/thumbnail.jpg`. 아래 "대표 그림" 참고 |
 | `category` | 구분 | 문자열 |
 | `role` | 역할 | 문자열. 팀 프로젝트는 `""` 로 두며, 그러면 화면에 나오지 않음 |
 | `title` | 활동명/과목명/프로젝트명 | 문자열. 필수 |
-| `summary` | | 카드와 미리보기에 쓰는 한 문장 |
+| `summary` | | 카드와 미리보기에 쓰는 한 문장. 분야 페이지 카드에는 이 문장 전체와 `task` 문단이 함께 나옴 |
 | `periodStart`, `periodEnd` | 기간_시작, 기간_종료 | `"YYYY-MM"` 또는 `"YYYY-MM-DD"`. 모르면 `null`. 종료가 `null` 이면 진행 중으로 표시 |
 | `softSkills`, `hardSkills`, `competencies` | 키워드_소프트스킬, 키워드_하드스킬, 키워드_세부 역량 | 문자열 배열 |
 | `situation`, `task` | 내용_상황(S), 내용_목표/문제/과업(T) | 문자열 |
@@ -86,7 +88,21 @@ STAR 다섯 칸이 모두 비어 있으면 상세 페이지에 "정리하는 중
 - 번역 파일에도 같은 문법으로 적습니다. 주소는 언어마다 같게 둡니다.
 - 그림의 대체 텍스트에는 링크를 벗긴 글자만 들어갑니다. `src/lib/rich-text.ts` 가 문법을 읽고 `src/components/rich-text.tsx` 의 `RichText` 가 그립니다.
 
-`featured` 가 `true` 인 프로젝트는 홈에서 분야별로 묶여 나옵니다. 분야마다 비중이 비슷해 보이도록 개수를 맞춰 주세요. 프로젝트 목록은 주소의 `?sector=<분야>` 와 `?view=table` 로 분야와 보기 방식을 지정할 수 있습니다.
+`featured` 가 `true` 인 프로젝트는 홈에서 분야별로 묶여 나옵니다. 분야마다 비중이 비슷해 보이도록 개수를 맞춰 주세요.
+
+### 분야 페이지
+
+왼쪽 메뉴의 분야 항목은 `/<언어>/<분야 id>` 로 갑니다(예: `/en/physical-ai`). 그 분야의 프로젝트가 `no` 순서로 나오고, `?view=table` 을 붙이면 표로 보입니다. 프로젝트 상세의 이전·다음도 같은 분야 안에서만 넘어갑니다.
+
+전체 목록 페이지(`/projects`)는 없앴습니다. 예전 주소로 들어오면 `src/proxy.ts` 가 `/projects?sector=<분야>` 는 그 분야 페이지로, `/projects` 는 홈의 주요 프로젝트 자리(`#projects`)로 보냅니다. 프로젝트 상세 주소(`/projects/<slug>`)는 그대로입니다.
+
+### 대표 그림: `thumbnail`
+
+카드 위쪽과 표의 제목 앞에 나오는 그림입니다. 프로젝트에서 실제로 쓴 사진, 화면, 그래프 가운데 한눈에 들어오는 단순한 것을 고릅니다.
+
+- 파일은 `public/projects/<slug>/thumbnail.jpg` 이고 가로세로 비율은 16:9, 가로는 960px 이하입니다. 원본을 잘라 따로 저장합니다. 카드에서는 칸을 채우도록 잘려 보입니다(`object-cover`).
+- 사람 얼굴이나 이름이 보이는 그림은 쓰지 않습니다.
+- 그림이 없는 프로젝트는 `thumbnail` 을 생략합니다. 그러면 분야 색 바탕에 `icon` 이 나옵니다.
 
 ### 그림과 영상: `media`
 
@@ -143,7 +159,7 @@ slug 를 키로 하고, 번역할 필드만 적습니다. 적지 않은 필드�
 
 ### 분야를 늘릴 때
 
-세 곳을 함께 고칩니다: `src/lib/types.ts` 의 `sectorIds`, `src/i18n/dictionaries/*.json` 네 파일의 `sectors`, `src/components/tag.tsx` 의 `sectorColors`.
+네 곳을 함께 고칩니다: `src/lib/types.ts` 의 `sectorIds`(이 순서가 왼쪽 메뉴와 홈의 순서), `src/i18n/dictionaries/*.json` 네 파일의 `sectors`(`name` 은 페이지 제목, `short` 는 왼쪽 메뉴에 쓰는 짧은 이름, `description` 은 한 줄 설명), `src/components/tag.tsx` 의 `sectorColors`, `src/lib/sectors.ts` 의 `sectorIcons`. 분야 id 는 `/en/<id>` 주소가 되므로 `projects`, `skills`, `contact` 와 겹치지 않게 짓습니다.
 
 ## 다국어 규칙
 
@@ -159,11 +175,12 @@ slug 를 키로 하고, 번역할 필드만 적습니다. 적지 않은 필드�
 
 Notion 페이지처럼 보이게 하는 기준입니다.
 
+- **왼쪽 메뉴:** 홈, 분야 네 곳, 기술 스택, 연락처 순서입니다. 프로젝트 상세를 볼 때는 그 프로젝트의 분야가 켜집니다. 맨 아래에는 GitHub 프로필로 가는 큰 버튼을 둡니다. 주소는 `content/profile.json` 의 `links.github` 입니다.
 - **구조:** 왼쪽에 페이지 목록, 오른쪽에 본문. 본문은 가운데 정렬된 좁은 단(글 페이지는 `max-w-3xl`, 목록 페이지는 `max-w-5xl`)입니다. `PageBody` 와 `PageHeader` 를 씁니다.
 - **페이지 머리말:** 큰 이모지 아이콘, 굵은 제목, 회색 한 줄 설명 순서입니다.
 - **색:** `src/app/globals.css` 의 토큰만 씁니다. 클래스로는 `bg-bg`, `bg-surface`, `text-fg`, `text-muted`, `text-faint`, `border-line`, `bg-hover`, `bg-active`, `bg-callout`, `text-accent` 입니다. 색상 값을 컴포넌트에 직접 쓰지 않습니다.
 - **태그:** 분야는 정해진 색, 기술 키워드는 회색입니다. `Tag` 컴포넌트를 씁니다.
-- **카드:** 테두리 대신 옅은 그림자(`shadow-card`)를 쓰고, 모서리는 `rounded-lg` 입니다.
+- **카드:** 테두리 대신 옅은 그림자(`shadow-card`)를 쓰고, 모서리는 `rounded-lg` 입니다. 위쪽에 대표 그림(16:9)을 두고, 분야 페이지에서는 두 칸으로 넓게 놓아 설명을 길게 보여 줍니다. 홈에서는 세 칸으로 작게 놓습니다.
 - **글꼴:** 기기 기본 글꼴을 씁니다. 네 언어를 모두 다뤄야 해서 웹폰트는 받지 않습니다.
 - **다크 모드:** `<html data-theme="dark">` 로 켭니다. 토큰이 알아서 바뀌므로 `dark:` 접두사는 아이콘 전환 같은 예외에만 씁니다. 고른 테마는 `localStorage` 의 `theme` 에 저장하고, `src/lib/theme.ts` 의 `themeScript`(첫 화면)와 `ThemeKeeper`(언어 전환 뒤)가 다시 적용합니다. `<html>` 에 `data-theme` 을 직접 적지 않습니다.
 - **반응형:** 화면 폭 768px 미만에서는 페이지 목록이 서랍으로 바뀝니다. 가로 스크롤이 생기면 안 되고, 표만 자기 영역 안에서 가로로 넘깁니다.

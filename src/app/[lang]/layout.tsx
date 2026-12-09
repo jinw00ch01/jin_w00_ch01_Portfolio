@@ -4,9 +4,10 @@ import { ThemeKeeper } from "@/components/theme-keeper";
 import { htmlLang, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { requireLocale } from "@/i18n/server";
-import { getProfile } from "@/lib/content";
+import { getActiveSectors, getProfile, getSectorProjects } from "@/lib/content";
 import { getSiteUrl, pageMetadata } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
+import { sectorIcons } from "@/lib/sectors";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -41,7 +42,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
   const items: NavItem[] = [
     { href: `/${locale}`, icon: "🏠", label: dict.nav.home },
-    { href: `/${locale}/projects`, icon: "🗂️", label: dict.nav.projects },
+    ...getActiveSectors().map((id) => ({
+      href: `/${locale}/${id}`,
+      icon: sectorIcons[id],
+      label: dict.sectors[id].short,
+      // 프로젝트 상세를 보고 있을 때도 그 분야 메뉴가 켜지게 한다.
+      children: getSectorProjects(locale, id).map((project) => `/${locale}/projects/${project.slug}`),
+    })),
     { href: `/${locale}/skills`, icon: "🛠️", label: dict.nav.skills },
     { href: `/${locale}/contact`, icon: "📬", label: dict.nav.contact },
   ];
@@ -60,6 +67,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             title={dict.site.title}
             icon={profile.icon ?? "📁"}
             items={items}
+            github={
+              profile.links.github
+                ? { href: profile.links.github, label: dict.nav.github, handle: profile.handle }
+                : undefined
+            }
             labels={{
               pages: dict.nav.pages,
               language: dict.nav.language,

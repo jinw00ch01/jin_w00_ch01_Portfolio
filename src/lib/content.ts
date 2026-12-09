@@ -140,6 +140,9 @@ function loadProjects(): Project[] {
         throw new Error(`${where}: ${key} 는 "YYYY-MM" 또는 "YYYY-MM-DD" 형식이거나 null 이어야 합니다.`);
       }
     }
+    if (project.thumbnail && (!mediaPathPattern.test(project.thumbnail) || project.thumbnail.endsWith(".mp4"))) {
+      throw new Error(`${where}: thumbnail 은 "/projects/<slug>/파일이름.jpg" 같은 그림 경로여야 합니다.`);
+    }
     checkVideo(project, where);
     mediaIds.set(project.slug, checkMedia(project, where));
     checkLinks(project, (project.media ?? []).map((item) => item.caption), where);
@@ -198,6 +201,11 @@ export function getProject(locale: Locale, slug: string): Project | undefined {
 
 export function getProjectSlugs(): string[] {
   return projects.map((project) => project.slug);
+}
+
+/** 한 분야의 프로젝트를 목록 순서대로 돌려준다. */
+export function getSectorProjects(locale: Locale, sector: SectorId): Project[] {
+  return getProjects(locale).filter((project) => project.sector === sector);
 }
 
 export function getFeaturedProjects(locale: Locale): Project[] {

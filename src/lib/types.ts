@@ -1,5 +1,8 @@
-/** 분야. 화면 이름과 설명은 src/i18n/dictionaries 의 sectors 에 있다. */
-export const sectorIds = ["physical-ai", "ai-llm", "web", "data-ml"] as const;
+/**
+ * 분야. 화면 이름과 설명은 src/i18n/dictionaries 의 sectors 에 있다.
+ * 이 순서가 왼쪽 메뉴와 홈의 분야 순서가 되고, 값은 분야 페이지의 주소("/en/physical-ai")가 된다.
+ */
+export const sectorIds = ["physical-ai", "ai-llm", "data-ml", "web"] as const;
 export type SectorId = (typeof sectorIds)[number];
 
 export type ProjectLinks = {
@@ -55,6 +58,11 @@ export type Project = {
   featured?: boolean;
   /** 페이지 아이콘으로 쓰는 이모지 한 글자 */
   icon?: string;
+  /**
+   * 카드와 목록에 쓰는 대표 그림. "/projects/<slug>/thumbnail.jpg" 형태의 16:9 그림이다.
+   * 없으면 카드에 icon 이 대신 나온다.
+   */
+  thumbnail?: string;
   /** (구분) */
   category: string;
   /** (역할) 개인 프로젝트에만 쓴다. 팀 프로젝트는 빈 문자열로 두면 화면에 나오지 않는다. */

@@ -6,9 +6,9 @@
   "nav": {
     "pages": "ページ",
     "home": "ホーム",
-    "projects": "プロジェクト",
     "skills": "技術スタック",
     "contact": "連絡先",
+    "github": "GitHub プロフィール",
     "language": "言語",
     "theme": "テーマ切り替え",
     "openMenu": "メニューを開く",
@@ -17,28 +17,21 @@
   "home": {
     "about": "自己紹介",
     "featured": "主なプロジェクト",
-    "sectors": "分野",
-    "viewAll": "すべてのプロジェクトを見る",
     "education": "学歴",
     "viewSector": "この分野のプロジェクトをすべて見る"
   },
   "projects": {
-    "title": "プロジェクト",
-    "description": "GitHub リポジトリにあるプロジェクトをまとめました。分野で絞り込んだり、表に切り替えたりできます。",
     "gallery": "ギャラリー",
     "table": "表",
-    "all": "すべて",
     "empty": "この分野にはまだプロジェクトがありません。",
     "columns": {
       "title": "プロジェクト名",
-      "sector": "分野",
       "role": "役割",
       "period": "期間",
       "stack": "技術"
     }
   },
   "project": {
-    "back": "プロジェクト一覧",
     "previous": "前のプロジェクト",
     "next": "次のプロジェクト",
     "ongoing": "進行中",
@@ -91,19 +84,23 @@
   "sectors": {
     "physical-ai": {
       "name": "Physical AI · ロボティクス",
+      "short": "Physical AI · ロボティクス",
       "description": "協働ロボット、移動ロボット、シミュレーション上のローバーを、認識から制御まで扱ったプロジェクト"
     },
     "ai-llm": {
       "name": "AI · LLM サービス",
+      "short": "AI · LLM",
       "description": "言語モデルと生成 AI で主な機能を作ったサービス"
-    },
-    "web": {
-      "name": "フルスタック Web",
-      "description": "管理システムを中心に、データ設計から画面、デプロイまで扱った Web サービス"
     },
     "data-ml": {
       "name": "データ · ML",
+      "short": "データ · ML",
       "description": "コンペ参加作、データ分析、機械学習の学習記録"
+    },
+    "web": {
+      "name": "フルスタック Web",
+      "short": "フルスタック",
+      "description": "管理システムを中心に、データ設計から画面、デプロイまで扱った Web サービス"
     }
   }
 }

@@ -6,9 +6,9 @@
   "nav": {
     "pages": "Pages",
     "home": "Home",
-    "projects": "Projects",
-    "skills": "Tech stack",
+    "skills": "Tech Stack",
     "contact": "Contact",
+    "github": "GitHub Profile",
     "language": "Language",
     "theme": "Toggle theme",
     "openMenu": "Open menu",
@@ -17,28 +17,21 @@
   "home": {
     "about": "About",
     "featured": "Featured projects",
-    "sectors": "Areas",
-    "viewAll": "View all projects",
     "education": "Education",
     "viewSector": "View all projects in this area"
   },
   "projects": {
-    "title": "Projects",
-    "description": "Projects from my GitHub repositories. Filter by area or switch to the table view.",
     "gallery": "Gallery",
     "table": "Table",
-    "all": "All",
     "empty": "No projects in this area yet.",
     "columns": {
       "title": "Project",
-      "sector": "Area",
       "role": "Role",
       "period": "Period",
       "stack": "Stack"
     }
   },
   "project": {
-    "back": "All projects",
     "previous": "Previous project",
     "next": "Next project",
     "ongoing": "Ongoing",
@@ -67,7 +60,7 @@
     }
   },
   "skills": {
-    "title": "Tech stack",
+    "title": "Tech Stack",
     "description": "Technologies I have used in projects, grouped by area."
   },
   "contact": {
@@ -91,19 +84,23 @@
   "sectors": {
     "physical-ai": {
       "name": "Physical AI · Robotics",
+      "short": "Physical AI · Robotics",
       "description": "Collaborative robot arms, mobile robots, and simulated rovers, from perception to control"
     },
     "ai-llm": {
       "name": "AI · LLM services",
+      "short": "AI · LLM",
       "description": "Services whose main features run on language models and generative AI"
-    },
-    "web": {
-      "name": "Full-stack web",
-      "description": "Web services, mostly management systems, from data design to UI and deployment"
     },
     "data-ml": {
       "name": "Data · ML",
+      "short": "Data · ML",
       "description": "Competition entries, data analysis, and machine learning study notes"
+    },
+    "web": {
+      "name": "Full-stack web",
+      "short": "Full-stack",
+      "description": "Web services, mostly management systems, from data design to UI and deployment"
     }
   }
 }

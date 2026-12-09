@@ -11,7 +11,7 @@ import { requireLocale } from "@/i18n/server";
 import {
   formatPeriod,
   getProject,
-  getProjects,
+  getSectorProjects,
   getProjectSlugs,
   hasStar,
   videoFile,
@@ -82,7 +82,8 @@ export default async function ProjectPage({ params }: Props) {
   const dict = getDictionary(locale);
   const labels = dict.project;
   const period = formatPeriod(project, labels.ongoing);
-  const all = getProjects(locale);
+  // 이전·다음은 같은 분야 안에서만 넘긴다. 왼쪽 메뉴와 목록이 분야별이기 때문이다.
+  const all = getSectorProjects(locale, project.sector);
   const index = all.findIndex((item) => item.slug === project.slug);
   const previous = index > 0 ? all[index - 1] : undefined;
   const next = index < all.length - 1 ? all[index + 1] : undefined;
@@ -100,8 +101,8 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <PageBody>
       <nav className="pt-6 text-sm text-muted">
-        <Link href={`/${locale}/projects`} className="rounded px-1 hover:bg-hover">
-          ← {labels.back}
+        <Link href={`/${locale}/${project.sector}`} className="rounded px-1 hover:bg-hover">
+          ← {dict.sectors[project.sector].name}
         </Link>
       </nav>
       <PageHeader icon={project.icon ?? "📄"} title={project.title} description={project.summary} />
