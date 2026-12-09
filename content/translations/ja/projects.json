@@ -641,32 +641,68 @@
     "category": "コンペティション",
     "role": "個人参加",
     "title": "DACON 船舶識別チャレンジ",
-    "summary": "表記がばらばらな入港記録を公式の船舶カタログの同じ船と対応づけるコンペで、候補検索とランキングを分けたパイプラインをコード提出形式で実装しました。",
+    "summary": "表記がばらばらな港の入出港記録を、標準の船舶カタログの同じ船と対応づけるコード提出型のコンペで、候補検索と LambdaRank によるランキングを分けたパイプラインを作りました。リーダーボードのスコアをハングルとラテンの正解行数に解く診断用の提出で評価データの姿を測りながら、スコアを上げました。",
     "softSkills": [
       "分析的思考",
-      "検証設計"
+      "検証設計",
+      "仮説検証",
+      "実験管理",
+      "ドキュメント化"
     ],
     "competencies": [
       "エンティティマッチング",
-      "候補検索とランキング",
-      "ハングルから英語への発音キー変換",
-      "グループ交差検証",
-      "診断用の提出設計"
+      "候補検索とランキングの分離",
+      "ハングルと英語に共通の発音キー",
+      "LambdaRank のペア特徴量設計",
+      "壊したコピーでの学習とストレス検証",
+      "診断用の提出によるスコアの分解",
+      "仮説ごとの提出と判定",
+      "コード提出のパッケージと事前実行"
     ],
-    "situation": "入港記録の船名にはハングルの音写、略語、誤字が混ざっており、トン数の記載基準も異なっていました。",
-    "task": "記録ごとにカタログから該当する一隻を正確に選ぶ検索・ランキングのパイプラインを作り、コードとして提出する必要がありました。",
+    "situation": "入力は記録一行で、数万隻が載ったカタログから一隻を選ぶ必要がありました。ハングル名の記録は十行に一行ほどですが、スコアでは大部分を占めていました。コードとモデルを zip で提出すると、ネットワークを切った評価サーバーが非公開データで実行します。外部の船舶データは使えず、評価の各行はその行の値だけで予測しなければなりませんでした。初めて見る船で分けた交差検証はほぼ満点なのに、公開スコアはそれよりずっと低い値でした。評価記録が学習記録とは違う書き方をされているということですが、リーダーボードが見せるのは数字ひとつだけでした。",
+    "task": "ハングル名を英語のカタログ名と比べる方法を作り、学習データにない表記の壊れ方にも耐えるランカーを学習する必要がありました。そのためには評価記録のどこがどう違うのかを先に知らなければならず、一日の提出回数の一部を評価データの計測に使うことにしました。実行エラーで提出を無駄にしないよう、サーバーに上げる前に提出物を検査する手順も用意しました。",
     "actions": [
-      "ラテン文字の船名は正規化したうえで、編集距離、共通の単語、トン数で候補を検索",
-      "ハングルの船名は複数の読み規則で英語名と共通の発音キーを作って対応づけ",
-      "LightGBM LambdaRank で船名、トン数、船種、国籍の整合性の特徴量を採点し、最上位の候補を選択",
-      "特定の行だけを残す診断用の提出で、行の種類ごとの正解率を逆算",
-      "空の船名、誤ったトン数、分解形の Unicode などの入力でストレス検証"
+      "学習と推論が[同じライブラリファイル](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py)を使う構成にし、検索範囲などの設定は学習時に記録して[推論がそのまま読む](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L858-L871)ようにした。設定の違う複数の変種がコード一式を共有",
+      "ハングル名と英語名を[共通の発音キー](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#51-발음-키)に変えて比較。音のままの読み、韓国語のローマ字表記、英語の綴り規則、韓国式のピンイン、ヨーロッパ式の読み、アルファベットを読んだ略語をすべて試し、どれか一組でも近ければ近い名前と判断",
+      "[ラテン名の候補](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L996-L1055)は編集距離、珍しい共通単語、単語の接頭、トン数で探し、[ハングル名の候補](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L1125-L1173)は発音キーとトン数の範囲、音の似た単語で検索。正解が候補に残った割合を正解率とは別に計測",
+      "記録と候補の一組を船名、トン数、船種、国籍の[整合性の特徴量](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L748-L765)に変え、[LightGBM LambdaRank](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L33-L49) で採点。文字ごとに二つのモデルのスコアを平均し、ラテン行は[別に学習したペア](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L749-L784)が担当",
+      "同じ船が学習と検証に分かれないよう[船単位で分けた交差検証](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L169-L179)に、トン数の欠落と誤差、音節や文字の編集、単語の欠落、途中切れなどの[ストレスモード](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L392-L450)を加え、壊した検証行も一緒に採点",
+      "提出 zip を選んだ行だけに答えるものへ変える[診断用提出のツール](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/probe.py)を作り、リーダーボードのスコア二つからハングルとラテンの正解行数を計算。同じ方法で、名前だけで当たる行、カタログ名と一字も違わない行、正解が次点だった誤答を計測",
+      "計測結果に合わせて、船名とトン数、船種をわざと壊した[学習用コピー](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L452-L524)を追加し、候補検索の範囲を拡大。広い検索だけを足すと壊れた行がかえって悪くなることを確認し、同じ壊し方でランカーを学習し直した",
+      "完成した zip を壊した学習行にかけて診断用の提出と同じ指標を出す[フィンガープリントのツール](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/fingerprint.py)で、どの壊れ方が公開スコアの形と合うかを比べ、次の仮説を選択",
+      "発音キーで読めない名前についての仮説ごとに、[補助の読みのスイッチ](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#55-보조-읽기-스위치)をひとつずつ実装。音節に組み上がっていない字母、両方向の韓英キーボード誤入力、ハングルの標識が付いた英語名、漢字音で書かれた中国や日本の船名が対象で、条件に合う行だけを変えるようにして、提出ひとつが仮説ひとつの試験になる設計にした",
+      "意味を訳した名前を読むため、公開の事前学習済み言語モデルがハングル名を英語に読み戻す[モジュール](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/lmread.py)を作り、モデルとプロンプトの組み合わせを[評価ツール](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/lm_eval.py)で比べて切り替えの基準を決定",
+      "zip をサーバーと同じフォルダ構成に展開し、空の船名、誤ったトン数、分解形の Unicode、キーボード誤入力などの入力で[事前に実行](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/package.py#L75-L135)し、行の順序を変えても予測が同じであることを確認"
     ],
     "results": [
-      "学習と推論が同じコードを使う提出パッケージを完成",
-      "診断用の提出で行の種類ごとの正解率を把握"
+      "最初の提出から公開スコアを大きく引き上げた。いちばん大きな上昇は、壊したコピーでの学習と広い検索を一緒に入れた提出で得られた（[提出ごとの結果](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#9-결과)）",
+      "診断用の提出で公開スコアをハングルとラテンの正解率に分解。ラテン行は大半が当たるようになり、残る誤答がハングル行に集まっていることを数字で確認",
+      "評価記録の船名が学習記録よりずっと多く壊れていること、学習データの呼出符号が評価には出てこないことを提出で計測（[計測の表](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#62-진단-제출로-public-점수-풀기)）",
+      "トン数が当てにならない、音節の編集、字母単位の誤字、キーボード誤入力、漢字音表記、英語混じりという仮説を、提出ひとつずつで判定。大半は棄却し、根拠を[実験記録](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/docs/experiment-log.md)に残した",
+      "言語モデルによる読みは、ノートパソコンでの評価で意味を訳した名前の正解率を大きく上げたが、その提出の公開スコアは記録に残せなかった",
+      "上位のスコアとの差は大きく、ハングル行の誤答の原因は発音キーで読めない表記というところまでしか絞れなかった（[限界と次の段階](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#13-한계와-다음-단계)）",
+      "コンペ後、評価サーバーと同じパッケージのバージョンで交差検証、事前実行、フィンガープリントがもう一度動くことを確認（[クイックスタート](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#10-빠른-시작)）"
     ],
-    "competency": "検索とランキングを分けて設計するエンティティマッチングの方法と、提出そのものを診断ツールにして検証するやり方を学びました。"
+    "competency": "文字の違う名前を発音キーで比べ、候補検索とランキングを分けて別々に測るエンティティマッチングの設計を身につけました。交差検証のスコアが高くても、評価データの書き方が違えばそのスコアでは変種を選べず、リーダーボードのスコアを正解行数に解いて仮説をひとつずつ判定する手順を作って使いました。仮説の大半が棄却された過程も、数字と一緒に記録として残しています。",
+    "media": {
+      "data-profile": "学習データとカタログから数えた分布。ハングル名の記録は少ないのにスコアの大部分を占め、カタログに多い小型船は学習の正解にほとんど出てきません。",
+      "train-vs-public": "同じ指標を学習データと評価データで測った値。評価側は[診断用の提出](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#62-진단-제출로-public-점수-풀기)で求めたもので、評価記録の船名はどちらの文字でもずっと多く壊れています。",
+      "system-architecture": "全体の構成。上段は提出物を作る流れ、下段はその提出物で評価データを測る流れです。どの壊れ方が公開スコアと合うかで、次に作るものを決めました（[構成要素の表](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#3-시스템-구성)）。",
+      "inference-flow": "記録一行が一隻に決まるまで。呼出符号の照合、文字ごとの候補検索、ペア特徴量、ランキング、補助の読みの順に進みます（[推論コード](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/script.py#L52-L181)）。",
+      "phonetic-keys": "ハングルの記録とカタログ名の発音キー。[コード](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L597-L660)が実際に返したキーで、青い枠が両側で一致した読みです。",
+      "feature-families": "ランカーが[特徴量](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L748-L765)のグループごとに得た分割ゲインの割合。ハングル行を担当するペアは発音キーと船種・国籍に、ラテン行を担当するペアはトン数に頼っています。",
+      "terminal-cv-onefold": "一つのフォールドの交差検証の出力。きれいな行はほぼすべて当たりますが、音節が入れ替わったハングル名と途中で切れたラテン名では正解率が大きく下がります（[ストレスモード](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L392-L450)）。",
+      "stress-matrix": "六つの提出を同じ壊した行で回し直した正解率。後の版ほど大半の壊れ方に強くなり、トン数が大きく違うラテン行だけは逆に弱くなりました（[計測スクリプト](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/docs/assets/src/stress_matrix.py)）。",
+      "probe-decoding": "二つの公開スコアからハングルとラテンの正解行数を解く計算。診断用の提出は、選んだ行以外には決して正解にならない船を答えます（[診断用提出のツール](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/probe.py)）。",
+      "terminal-fingerprint": "完成した提出の損傷フィンガープリント。壊れ方ごとに正解率、正解が次点だった割合、候補の再現率を出し、公開スコアの形と比べます（[フィンガープリントのツール](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/fingerprint.py)）。",
+      "fallback-readers": "読めない船名についての六つの仮説と、それぞれの[読みのスイッチ](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#55-보조-읽기-스위치)。スイッチを入れた提出のスコアが基準の提出と最後の桁まで同じなら、評価データにそういう記録はないということです。",
+      "terminal-smoke": "提出前の事前実行。同じ zip をサーバーと同じフォルダ構成で八種類の入力にかけ、途中で止まらないことを確かめます（[事前実行のコード](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/package.py#L75-L135)）。",
+      "lm-read-eval": "[言語モデルによる読み](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#56-언어-모델-읽기)を入れる前と後。意味を訳した船名がいちばん大きく上がり、綴りが壊れた船名も一緒に上がり、きれいな船名は少し下がります。",
+      "terminal-lm-eval": "[言語モデルの評価ツール](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/lm_eval.py)の出力の一部。切り替えのしきい値ごとに評価セット別の正解率を出し、最後の行に推奨設定を書きます。",
+      "terminal-package-lm": "言語モデルを入れた提出をまとめたときの記録。半分の行だけを逆順にして回し直し、行ごとの予測が同じかを確かめます（[パッケージのツール](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/package_lm.py)）。",
+      "public-score-timeline": "採点された提出の公開スコア。トン数を信用しないよう学習した提出で下がり、壊したコピーでの学習と広い検索を入れた提出でいちばん大きく上がりました。",
+      "public-breakdown": "診断用の提出で解いたハングルとラテンの正解率。ラテン行はほぼ解決し、ハングル行はその後動きませんでした。"
+    }
   },
   "reaction-ai": {
     "category": "漢城大学 授業プロジェクト",

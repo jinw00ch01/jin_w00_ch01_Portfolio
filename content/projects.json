@@ -2001,43 +2001,235 @@
     "category": "공모전 · 경진대회",
     "role": "개인 참가",
     "title": "DACON 선박 식별 챌린지",
-    "summary": "표기가 제각각인 입항 기록을 공식 선박 카탈로그의 같은 선박과 짝짓는 대회에서, 후보 검색과 랭킹을 나눈 파이프라인을 코드 제출 형식으로 구현했습니다.",
+    "summary": "표기가 제각각인 항만 입출항 기록을 표준 선박 카탈로그의 같은 선박과 짝짓는 코드 제출 대회에서, 후보 검색과 LambdaRank 랭킹을 나눈 파이프라인을 만들었습니다. 리더보드 점수를 한글과 라틴 정답 수로 푸는 진단 제출로 평가 데이터의 모양을 재 가며 점수를 올렸습니다.",
     "periodStart": "2026-10",
     "periodEnd": "2026-10",
     "softSkills": [
       "분석적 사고",
-      "검증 설계"
+      "검증 설계",
+      "가설 검증",
+      "실험 관리",
+      "문서화"
     ],
     "hardSkills": [
       "Python",
       "LightGBM LambdaRank",
+      "RapidFuzz",
+      "pandas",
       "Levenshtein Distance",
-      "Unicode Normalization"
+      "Unicode Normalization",
+      "Hugging Face Transformers"
     ],
     "competencies": [
       "엔티티 매칭",
-      "후보 검색과 랭킹",
-      "한글-영문 발음 키 변환",
-      "그룹 교차검증",
-      "진단용 제출 설계"
+      "후보 검색과 랭킹 분리",
+      "한글·영문 공통 발음 키",
+      "LambdaRank 쌍 특징 설계",
+      "손상 사본 학습과 스트레스 검증",
+      "진단 제출로 리더보드 점수 분해",
+      "가설 단위 제출과 판정",
+      "코드 제출 패키징과 사전 실행"
     ],
-    "situation": "입항 기록의 선박 이름에는 한글 음차, 약어, 오탈자가 섞여 있었고, 톤수를 적는 기준도 서로 달랐습니다.",
-    "task": "기록마다 카탈로그에서 맞는 선박 하나를 정확히 골라내는 검색·랭킹 파이프라인을 만들어, 코드 형태로 제출해야 했습니다.",
+    "situation": "입력은 기록 한 행이고, 수만 척이 실린 카탈로그에서 한 척을 골라야 했습니다. 한글 이름 기록은 열에 하나꼴인데 점수에서는 대부분을 차지했습니다. 코드와 모델을 zip으로 올리면 인터넷이 끊긴 평가 서버가 비공개 데이터로 실행했고, 외부 선박 데이터는 쓸 수 없었으며, 평가 행마다 그 행의 값만으로 예측해야 했습니다. 처음 보는 선박으로 나눈 교차검증은 거의 만점이었는데 공개 점수는 그보다 훨씬 낮았습니다. 평가 기록이 학습 기록과 다르게 적혀 있다는 뜻이었지만, 리더보드는 숫자 하나만 보여 줬습니다.",
+    "task": "한글 이름을 영문 카탈로그 이름과 비교할 방법을 만들고, 학습 데이터에 없는 표기 손상에도 버티는 랭커를 학습해야 했습니다. 그러려면 평가 기록이 어디가 어떻게 다른지부터 알아야 해서, 하루 제출 횟수 일부를 평가 데이터를 재는 데 쓰기로 했습니다. 실행 오류로 제출을 날리지 않도록 서버에 올리기 전에 제출물을 검사하는 절차도 두었습니다.",
     "actions": [
-      "라틴 문자 이름은 정규화한 뒤 편집 거리, 공통 단어, 톤수로 후보 검색",
-      "한글 이름은 여러 읽기 규칙으로 영문 이름과 공통 발음 키를 만들어 매칭",
-      "LightGBM LambdaRank로 이름, 톤수, 선종, 국적의 호환성 특징을 채점해 최상위 후보 선택",
-      "특정 행만 남긴 진단용 제출로 행 종류별 정확도를 역산",
-      "빈 이름, 잘못된 톤수, 분해형 유니코드 같은 입력으로 스트레스 검증"
+      "학습과 추론이 [같은 라이브러리 파일](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py)을 쓰도록 구성하고, 검색 범위 같은 설정은 학습할 때 기록해 [추론이 그대로 읽게](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L858-L871) 함. 설정이 다른 변형 여러 개가 코드 한 벌을 공유",
+      "한글 이름과 영문 이름을 [공통 발음 키](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#51-발음-키)로 바꿔 비교. 소리 그대로 읽기, 국어의 로마자 표기, 영어 철자 규칙, 한국식 병음, 유럽식 읽기, 알파벳을 읽은 약어를 모두 시도하고 어느 한 쌍이라도 가까우면 가까운 이름으로 판단",
+      "[라틴 이름 후보](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L996-L1055)는 편집 거리, 드문 공통 단어, 단어 접두, 톤수로 찾고, [한글 이름 후보](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L1125-L1173)는 발음 키와 톤수 구간, 소리가 비슷한 단어로 검색. 정답이 후보에 남은 비율을 정확도와 따로 측정",
+      "기록과 후보 한 쌍을 이름, 톤수, 선종, 국적의 [호환성 특징](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L748-L765)으로 바꾸고 [LightGBM LambdaRank](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L33-L49)로 채점. 문자마다 모델 두 개의 점수를 평균하고, 라틴 행은 [따로 학습한 한 쌍](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L749-L784)이 담당",
+      "같은 선박이 학습과 검증에 나뉘지 않게 [선박 단위로 나눈 교차검증](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L169-L179)에, 톤수 누락과 오차, 음절과 글자 편집, 단어 누락, 자르기 같은 [스트레스 모드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L392-L450)를 더해 손상된 검증 행도 함께 채점",
+      "제출 zip을 고른 행에만 답하게 바꾸는 [진단 제출 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/probe.py)를 만들어, 리더보드 점수 두 개에서 한글과 라틴의 정답 행 수를 계산. 같은 방법으로 이름만으로 맞는 행, 카탈로그 이름과 글자까지 같은 행, 정답이 차순위였던 오답을 측정",
+      "측정 결과에 맞춰 이름과 톤수, 선종을 일부러 망가뜨린 [학습 사본](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L452-L524)을 추가하고 후보 검색 범위를 확대. 넓은 검색만 붙이면 손상 행이 오히려 나빠지는 것을 확인하고 랭커를 같은 손상으로 다시 학습",
+      "완성된 zip을 손상시킨 학습 행으로 돌려 진단 제출과 같은 지표를 내는 [손상 지문 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/fingerprint.py)로, 어떤 손상이 공개 점수의 모양과 맞는지 비교해 다음 가설을 선택",
+      "발음 키로 읽히지 않는 이름에 대한 가설마다 [보조 읽기 스위치](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#55-보조-읽기-스위치)를 하나씩 구현. 조합되지 않은 자모, 양방향 한영 자판 오입력, 한글 표지가 붙은 영문 이름, 한자음으로 적은 중국·일본 선명이 대상이고, 조건이 맞는 행만 바꾸게 해서 제출 하나가 가설 하나의 시험이 되도록 설계",
+      "뜻을 옮긴 이름을 읽으려고 공개 사전학습 언어 모델이 한글 이름을 영문으로 되돌려 읽는 [모듈](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/lmread.py)을 만들고, 모델과 프롬프트 조합을 [평가 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/lm_eval.py)로 비교해 바꾸는 기준을 결정",
+      "zip을 서버와 같은 폴더 구조에 풀어 빈 이름, 잘못된 톤수, 분해형 유니코드, 자판 오입력 같은 입력으로 [미리 실행](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/package.py#L75-L135)하고, 행 순서를 바꿔도 예측이 같은지 확인"
     ],
     "results": [
-      "학습과 추론이 같은 코드를 쓰는 제출 패키지 완성",
-      "진단용 제출로 행 종류별 정확도 파악"
+      "첫 제출보다 공개 점수를 크게 올림. 가장 큰 상승은 손상 사본 학습과 넓은 검색을 함께 넣은 제출에서 나옴([제출별 결과](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#9-결과))",
+      "진단 제출로 공개 점수를 한글과 라틴 정확도로 분해. 라틴 행은 대부분 맞히게 됐고, 남은 오답이 한글 행에 몰려 있음을 숫자로 확인",
+      "평가 기록의 이름이 학습 기록보다 훨씬 많이 손상돼 있고, 학습 데이터의 호출부호는 평가에 나오지 않는다는 것을 제출로 측정([측정 표](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#62-진단-제출로-public-점수-풀기))",
+      "톤수 불신, 음절 편집, 자모 오타, 자판 오입력, 한자음 표기, 영문 혼합 가설을 제출 하나씩으로 판정. 대부분 기각했고 근거를 [실험 기록](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/docs/experiment-log.md)에 남김",
+      "언어 모델 읽기는 노트북 평가에서 뜻을 옮긴 이름의 정확도를 크게 올렸으나, 그 제출의 공개 점수는 기록으로 남기지 못함",
+      "상위권 점수와는 차이가 컸고, 한글 오답의 원인은 발음 키로 읽히지 않는 표기라는 데까지만 좁힘([한계와 다음 단계](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#13-한계와-다음-단계))",
+      "대회 뒤 평가 서버와 같은 패키지 버전으로 교차검증, 사전 실행, 손상 지문이 다시 돌아가는 것을 확인([빠른 시작](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#10-빠른-시작))"
     ],
-    "competency": "후보 검색과 랭킹을 나눠 설계하는 엔티티 매칭 방법을 익혔고, 제출 자체를 진단 도구로 써서 검증하는 방식도 배웠습니다.",
+    "competency": "문자가 다른 이름을 발음 키로 비교하고, 후보 검색과 랭킹을 나눠 따로 재는 엔티티 매칭 설계를 익혔습니다. 교차검증 점수가 높아도 평가 데이터가 다르게 적혀 있으면 그 점수로는 변형을 고를 수 없었고, 리더보드 점수를 정답 행 수로 풀어 가설을 하나씩 판정하는 절차를 만들어 썼습니다. 가설 대부분이 기각된 과정도 숫자와 함께 기록으로 남겼습니다.",
     "links": {
       "repo": "https://github.com/jinw00ch01/vessel_identification_challenge"
-    }
+    },
+    "media": [
+      {
+        "id": "data-profile",
+        "type": "image",
+        "src": "/projects/vessel-identification/data-profile.png",
+        "width": 2360,
+        "height": 940,
+        "section": "situation",
+        "wide": true,
+        "caption": "학습 데이터와 카탈로그에서 센 분포. 한글 이름 기록은 적지만 점수의 대부분을 차지하고, 카탈로그에 많은 소형선이 학습 정답에는 거의 없습니다."
+      },
+      {
+        "id": "train-vs-public",
+        "type": "image",
+        "src": "/projects/vessel-identification/train-vs-public.png",
+        "width": 2080,
+        "height": 920,
+        "section": "situation",
+        "wide": true,
+        "caption": "같은 지표를 학습 데이터와 평가 데이터에서 잰 값. 평가 쪽은 [진단 제출](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#62-진단-제출로-public-점수-풀기)로 구했고, 평가 기록의 이름은 두 문자 모두 훨씬 많이 손상돼 있습니다."
+      },
+      {
+        "id": "system-architecture",
+        "type": "image",
+        "src": "/projects/vessel-identification/system-architecture.png",
+        "width": 2908,
+        "height": 1220,
+        "section": "task",
+        "wide": true,
+        "caption": "전체 구성. 위는 제출물을 만드는 흐름이고 아래는 그 제출물로 평가 데이터를 재는 흐름입니다. 어떤 손상이 공개 점수와 맞는지가 다음에 만들 것을 정했습니다([구성 요소 표](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#3-시스템-구성))."
+      },
+      {
+        "id": "inference-flow",
+        "type": "image",
+        "src": "/projects/vessel-identification/inference-flow.png",
+        "width": 2872,
+        "height": 1436,
+        "section": "task",
+        "wide": true,
+        "caption": "기록 한 행이 선박 하나로 정해지는 과정. 호출부호 조회, 문자별 후보 검색, 쌍 특징, 랭킹, 보조 읽기 순서로 진행합니다([추론 코드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/script.py#L52-L181))."
+      },
+      {
+        "id": "phonetic-keys",
+        "type": "image",
+        "src": "/projects/vessel-identification/phonetic-keys.png",
+        "width": 2240,
+        "height": 1458,
+        "section": "action",
+        "wide": true,
+        "caption": "한글 기록과 카탈로그 이름의 발음 키. [코드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L597-L660)가 실제로 내놓은 키이고, 파란 칸이 양쪽에서 만난 읽기입니다."
+      },
+      {
+        "id": "feature-families",
+        "type": "image",
+        "src": "/projects/vessel-identification/feature-families.png",
+        "width": 2080,
+        "height": 940,
+        "section": "action",
+        "wide": true,
+        "caption": "랭커가 [특징](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L748-L765) 묶음별로 얻은 분할 이득의 비율. 한글 행을 맡은 쌍은 발음 키와 선종·국적에, 라틴 행을 맡은 쌍은 톤수에 기댑니다."
+      },
+      {
+        "id": "terminal-cv-onefold",
+        "type": "image",
+        "src": "/projects/vessel-identification/terminal-cv-onefold.png",
+        "width": 2120,
+        "height": 712,
+        "section": "action",
+        "wide": true,
+        "caption": "한 폴드 교차검증의 출력. 깨끗한 행은 거의 다 맞히지만, 음절이 바뀐 한글 이름과 잘린 라틴 이름에서는 정확도가 크게 떨어집니다([스트레스 모드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L392-L450))."
+      },
+      {
+        "id": "stress-matrix",
+        "type": "image",
+        "src": "/projects/vessel-identification/stress-matrix.png",
+        "width": 2320,
+        "height": 1520,
+        "section": "action",
+        "wide": true,
+        "caption": "제출 여섯 개를 같은 손상 행으로 다시 돌린 정확도. 뒤 버전일수록 대부분의 손상에 강해졌고, 톤수가 크게 틀린 라틴 행만 반대로 약해졌습니다([측정 스크립트](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/docs/assets/src/stress_matrix.py))."
+      },
+      {
+        "id": "probe-decoding",
+        "type": "image",
+        "src": "/projects/vessel-identification/probe-decoding.png",
+        "width": 2240,
+        "height": 922,
+        "section": "action",
+        "wide": true,
+        "caption": "공개 점수 두 개에서 한글과 라틴 정답 행 수를 푸는 계산. 진단 제출은 고른 행 외에는 절대 정답이 될 수 없는 선박을 답합니다([진단 제출 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/probe.py))."
+      },
+      {
+        "id": "terminal-fingerprint",
+        "type": "image",
+        "src": "/projects/vessel-identification/terminal-fingerprint.png",
+        "width": 2120,
+        "height": 792,
+        "section": "action",
+        "wide": true,
+        "caption": "완성된 제출의 손상 지문. 손상 종류마다 정확도, 차순위 정답 비율, 후보 재현율을 내서 공개 점수의 모양과 비교합니다([손상 지문 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/fingerprint.py))."
+      },
+      {
+        "id": "fallback-readers",
+        "type": "image",
+        "src": "/projects/vessel-identification/fallback-readers.png",
+        "width": 2240,
+        "height": 1328,
+        "section": "action",
+        "wide": true,
+        "caption": "읽히지 않는 이름에 대한 가설 여섯 개와 [읽기 스위치](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#55-보조-읽기-스위치). 스위치를 켠 제출의 점수가 기준 제출과 끝자리까지 같으면 평가 데이터에 그런 기록이 없다는 뜻입니다."
+      },
+      {
+        "id": "terminal-smoke",
+        "type": "image",
+        "src": "/projects/vessel-identification/terminal-smoke.png",
+        "width": 2120,
+        "height": 1356,
+        "section": "action",
+        "wide": true,
+        "caption": "제출 전 사전 실행. 같은 zip을 서버와 같은 폴더 구조에서 여덟 가지 입력으로 돌려 멈추지 않는지 확인합니다([사전 실행 코드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/package.py#L75-L135))."
+      },
+      {
+        "id": "lm-read-eval",
+        "type": "image",
+        "src": "/projects/vessel-identification/lm-read-eval.png",
+        "width": 2320,
+        "height": 1000,
+        "section": "action",
+        "wide": true,
+        "caption": "[언어 모델 읽기](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#56-언어-모델-읽기)를 켜기 전과 후. 뜻을 옮긴 이름이 가장 크게 오르고 철자가 깨진 이름도 함께 오르며, 깨끗한 이름은 조금 내려갑니다."
+      },
+      {
+        "id": "terminal-lm-eval",
+        "type": "image",
+        "src": "/projects/vessel-identification/terminal-lm-eval.png",
+        "width": 2120,
+        "height": 1156,
+        "section": "action",
+        "wide": true,
+        "caption": "[언어 모델 평가 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/lm_eval.py)의 출력 일부. 바꾸는 기준값마다 평가 세트별 정확도를 내고, 마지막 줄에 추천 설정을 적습니다."
+      },
+      {
+        "id": "terminal-package-lm",
+        "type": "image",
+        "src": "/projects/vessel-identification/terminal-package-lm.png",
+        "width": 2120,
+        "height": 632,
+        "section": "action",
+        "wide": true,
+        "caption": "언어 모델을 넣은 제출을 묶은 기록. 순서를 뒤집은 절반만 다시 돌려 행마다 예측이 같은지 확인합니다([묶기 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/package_lm.py))."
+      },
+      {
+        "id": "public-score-timeline",
+        "type": "image",
+        "src": "/projects/vessel-identification/public-score-timeline.png",
+        "width": 2080,
+        "height": 940,
+        "section": "result",
+        "wide": true,
+        "caption": "채점된 제출의 공개 점수. 톤수를 믿지 않게 학습한 제출에서 떨어졌고, 손상 사본 학습과 넓은 검색을 넣은 제출에서 가장 크게 올랐습니다."
+      },
+      {
+        "id": "public-breakdown",
+        "type": "image",
+        "src": "/projects/vessel-identification/public-breakdown.png",
+        "width": 2080,
+        "height": 940,
+        "section": "result",
+        "wide": true,
+        "caption": "진단 제출로 푼 한글과 라틴 정확도. 라틴 행은 거의 해결됐고, 한글 행은 그 뒤로 움직이지 않았습니다."
+      }
+    ]
   },
   {
     "no": 15,
