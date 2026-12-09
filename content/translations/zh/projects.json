@@ -75,34 +75,72 @@
     "category": "竞赛",
     "role": "个人参赛 · 方向设定、AI 代理运营、提交决策",
     "title": "合成微观组织图像硬度预测黑客松",
-    "summary": "在根据合成微观组织图像预测硬度的回归竞赛中，由于数据和提交次数都很少，我让所有模型在同一套交叉验证划分上比较，并据此安排实验。",
+    "summary": "在根据单张合成微观组织图像预测硬度的回归竞赛中，我为晶界被噪声淹没的图像训练了读取器 CNN，并用预注册的标准和嵌套交叉验证来判定提交哪些文件。",
     "softSkills": [
       "决策",
       "风险管理",
+      "验证设计",
+      "资源约束管理",
       "坚持",
       "复盘"
     ],
     "competencies": [
       "图像回归",
       "特征工程",
+      "合成退化数据",
       "嵌套交叉验证",
+      "预注册验证",
       "融合（Blending）",
       "误差来源分析"
     ],
-    "situation": "输入是一张灰度合成微观组织图像。训练数据很少，相当一部分图像噪声严重，看不清晶界。每天的提交次数有上限，GPU 只有一台笔记本。",
-    "task": "需要在数据很少的情况下做出能泛化的模型，并在公开排行榜上超过自己定下的目标分数。",
+    "situation": "带标签的训练图像只有几百张，标签是按材料科学规律合成的数值。图像质量参差不齐，相当一部分因为噪声看不到晶界。每天的提交次数有上限，公开分数只用一部分测试图像计算。GPU 只有一台与其他项目共用的笔记本，而且不能使用外部数据，也不能把测试图像用于训练（[各条规则的遵守方式](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#부록-대회-규칙-준수)）。",
+    "task": "既要在公开排行榜上超过自己定下的目标分数，又要让模型在决定最终名次的非公开分数上站得住。为此，必须在看不到晶界的图像上也读出晶粒尺寸分布，还需要一套判定流程来决定把有限的提交机会用在哪些文件上。",
     "actions": [
-      "并行推进数据分析、手工特征加 GBM、预训练嵌入、CNN 和集成等多条路线",
-      "制定实验规则，让所有模型使用相同的交叉验证划分和相同的输出格式",
-      "把每天的提交机会分给稳妥的候选和激进的候选",
-      "以嵌套交叉验证分数作判断，并追查剩余误差的来源"
+      "把工作分给数据分析、特征加 GBM、嵌入、CNN、集成五个角色的代理，并制定[工作规约](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/CLAUDE.md)，让所有模型使用[同一套交叉验证划分](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/folds.py)和相同的输出格式",
+      "编写[特征提取器](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/features.py)，[用脊线滤波和 watershed 分割晶粒](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_blocks.py)，逐张测量晶粒数、暗相和孔隙的比例、伸长与取向以及画质指标",
+      "只用折外预测，以[非负权重](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/ensemble.py)融合手工特征模型、固定嵌入的回归头和微调 CNN，并用嵌套交叉验证评分，即在每个外层折内重新拟合权重、重新挑选候选",
+      "确认 CNN 只在晶粒细小且噪声大的图像上优于特征模型，于是增加[分区融合](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/blend_cells.py)，只在该区间提高 CNN 的权重",
+      "把官方说明中提到的“尺寸分布均匀度”转化为按网格分块测得的[分块晶粒尺寸不均匀度](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#52-블록별-결정립-크기-불균일도-het4)，并作为[修正项](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_offset.py)加到能看到晶界的图像上",
+      "针对看不到晶界的图像，把干净的训练图像重新渲染成噪声图像的样子，用这些副本训练[读取器 CNN](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#53-het-판독기)，读出各块的数值和晶粒数。不使用硬度标签，也不使用测试图像",
+      "编写[退化模拟器](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/tools/fsim/fx_sim.py)，把干净图像分解为各晶粒的灰度、晶界线和孔隙后重新绘制，其参数分布[只根据真实训练图像的统计量拟合](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/tools/fsim/degrade_sim.py)",
+      "更换读取器的骨干网络和训练方案，在笔记本 GPU 上依次训练，并以对种子取平均后的系列为单位组成提交候选，避免并排提交只有种子不同的文件。训练计划按[编号小节](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/notes/handoff/laptop-gpu.md)管理，结果以文本传回，[校验后再还原](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/ingest.py)",
+      "对干净图像，把直接按官方说明中的因素写成的[线性回归式](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#54-물리-회귀식-formula7)与融合结果混合",
+      "运行一套[判定流程](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#43-제출-파일-판정)：每个新想法都在看到结果之前把候选和通过标准[固定到文件](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/d1009/G/PREREG.txt)，只改变强度的改动在提交前就被拦下",
+      "建立[公开分数预测模型](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/d1016/pub/kriging31.py)，根据已有的公开分数和文件之间的预测差异估计新文件超过当前最高分的概率，用来决定激进候选的提交顺序",
+      "编写并试验了用于去噪的[复原 U-Net](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/restore.py)，但消失的晶界无法恢复，因此只保留从复原图像重新提取的特征",
+      "云端环境无法访问常用的权重仓库，于是编写了优先使用 GitHub 公开权重的[加载器](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/common.py)，并整理提交历史，确保公开仓库中不留测试预测",
+      "把无效的尝试也一并记入[全部实验表](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/experiments/LEADERBOARD.md)和[按日记录](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/notes/RESUME.md)，生成最终文件的脚本则[原样保存](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/README.md)"
     ],
     "results": [
-      "在参赛队伍中排名靠前",
-      "在公开排行榜上达到目标分数",
-      "通过分析确认，剩余误差大多来自图像本身所含信息的局限"
+      "在公开排行榜上超过目标分数，在参赛队伍中排名靠前",
+      "非公开分数比公开分数差，但两者合并换算后与嵌套交叉验证分数几乎一致（[对比表](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#84-public과-private)）",
+      "单项改动中提升最大的是分块晶粒尺寸不均匀度修正，其次是读取器和回归式（[分数下降的顺序](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#82-점수가-내려간-순서)）",
+      "在未参与训练的图像上，读取器读出的数值与在原图上测得的数值高度相关",
+      "经历过交叉验证变好而公开分数变差的提交之后，在判定中加入了检查提升是否集中在少数几张图像上的步骤（[问题解决案例](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#7-문제-해결-사례)）",
+      "没有达到后来定得更高的追加目标。分析确认，剩余误差的很大一部分来自被噪声抹掉的暗相比例（[剩余误差](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#85-남은-오차)）",
+      "基础实验、提交记录、判定依据和无效的尝试全部保留在公开仓库中"
     ],
-    "competency": "学会了在追排行榜之前先把验证分数设计得可信，并能在有限的 GPU 和提交次数下同时推进多条实验路线。"
+    "competency": "最大的提升来自把说明数据生成方式的资料转化为特征。无法直接测量的量，则通过把干净图像退化后训练测量模型来处理。失败的提交让我明白：交叉验证的提升如果集中在少数几张图像上，到公开分数上就会垮掉；把强度或权重调到贴合公开分数，其实是在拟合噪声。此后我先固定候选和标准，再用嵌套交叉验证判定；当分析显示已到极限时，就把 GPU 和提交机会转向已经验证过的部分。",
+    "media": {
+      "dataset-samples": "训练图像示例。上排晶界清晰，各图的晶粒大小、暗相和孔隙各不相同。下排是晶粒被拉长并沿同一方向排列的组织，以及画质较差的情况；像右下角那样噪声严重时，就看不到晶界了。",
+      "quality-groups": "训练图像的画质分布。根据估计噪声和晶界线信噪比，把图像分成三组：干净的图像、能看到晶界线的中等噪声图像、噪声严重的图像。",
+      "prediction-pipeline": "预测流程。先对所有图像应用基础融合，再按画质分组分别加上不同的修正。各模块对应的代码见 [README 的系统构成说明](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#31-예측-파이프라인)。",
+      "agent-workflow": "工作结构。分工的代理以相同的格式留下结果，由负责集成的代理汇总成提交候选。目标、提交文件的选择和 GPU 的分配由我决定。",
+      "segmentation-steps": "[晶粒分割](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_blocks.py)的步骤。依次经过平滑、晶界线响应、内部种子和 watershed 分割，再把晶粒分为基体、暗相、孔隙和被图像边缘截断的晶粒。",
+      "experiment-cv": "基础实验的交叉验证误差。所有实验使用相同的划分，竖线表示各系列的最低值。越低越好。",
+      "group-error": "各系列最佳实验的误差按画质分组的对比。在干净图像上三个系列相近，在噪声严重的一组中 CNN 最低。",
+      "block-heterogeneity": "晶粒数几乎相同的两张图像。右图各块的晶粒大小相差很大，[分块不均匀度](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_blocks.py)的数值更高。只看整幅平均的特征无法区分这两张图。",
+      "reader-training": "[读取器](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_cnn.py)的训练数据。在干净的训练图像上测出目标值，把同一张图像退化后的副本作为输入。训练好的读取器用来读取真实的噪声图像。",
+      "scene-decomposition": "[退化模拟器](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/tools/fsim/fx_sim.py)从干净图像中保留的内容。先分解为各晶粒的灰度与光照曲面、晶界线深度和孔隙，再重新绘制并加入噪声。",
+      "degrade-ladder": "上排是把一张干净的训练图像按逐渐升高的噪声水平退化得到的副本，下排是噪声水平相近的真实训练图像。",
+      "reader-heldout": "把未参与训练的 fold 中的图像退化后由读取器读出的数值，与在干净原图上测得的数值的对比。图中是最终文件采用的两个系列。",
+      "training-curves": "左图是读取器各损失项的训练曲线，右图是[微调 CNN](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/train_cnn.py) 各 fold 的验证误差。用最后的权重预测，不挑选检查点。",
+      "gpu-section": "一个 GPU 训练小节的流程。笔记本只负责训练，并把结果以文本传回；云端校验后按事先定好的标准判定。计划书在[这里](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/notes/handoff/laptop-gpu.md)。",
+      "submission-gate": "[提交文件的判定](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#43-제출-파일-판정)流程。先固定候选和标准，拦下只改变强度的改动，再把通过全部稳妥条件的文件和激进的文件分开挑选。",
+      "restore-before-after": "不同噪声水平的训练图像和[复原模型](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/restore.py)的输出。噪声减少了，但输入中已经消失的晶界无法恢复。",
+      "lb-progress": "所有已评分提交的公开分数。黑线是截至当时的最高分，绿色虚线是目标分数。越低越好。每一步的改动见 [README 中的表](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#82-점수가-내려간-순서)。",
+      "cv-vs-public": "各提交文件的嵌套交叉验证分数与公开分数。红圈标出的两个点是交叉验证判定与公开分数不一致的提交。"
+    }
   },
   "wind-road": {
     "category": "汉城大学 团队项目",

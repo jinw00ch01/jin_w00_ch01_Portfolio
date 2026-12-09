@@ -75,34 +75,72 @@
     "category": "Competition",
     "role": "Solo entrant · direction, AI agent orchestration, submission decisions",
     "title": "Hardness Prediction from Synthetic Microstructure Images (Hackathon)",
-    "summary": "In a regression competition on synthetic microstructure images, I compared every model on the same cross-validation split, because both training data and submissions were scarce.",
+    "summary": "In a regression competition that predicts hardness from a single synthetic microstructure image, I built a reader CNN for images whose grain boundaries were lost to noise and decided what to submit with pre-registered criteria and nested cross-validation.",
     "softSkills": [
       "Decision making",
       "Risk management",
+      "Validation design",
+      "Working under resource constraints",
       "Perseverance",
       "Retrospection"
     ],
     "competencies": [
       "Image regression",
       "Feature engineering",
+      "Synthetic degradation data",
       "Nested cross-validation",
+      "Pre-registered validation",
       "Blending",
       "Error source analysis"
     ],
-    "situation": "Each input was a single grayscale synthetic microstructure image. Training data was scarce, and in many of the images the noise was heavy enough to hide the grain boundaries. Submissions were capped per day, and the only GPU was in a laptop.",
-    "task": "I needed a model that would generalize from little data and beat a target score I had set for myself on the public leaderboard.",
+    "situation": "Only a few hundred training images had labels, and the labels were synthesized to follow materials-science trends. Image quality varied from image to image, and in a large share of them noise hid the grain boundaries. Daily submissions were capped, and the public score was computed on only part of the test set. The one GPU was a laptop shared with another project, and neither external data nor test images could be used for training ([how each rule was kept](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#부록-대회-규칙-준수)).",
+    "task": "I had to beat a public-leaderboard target I had set for myself with a model that would also hold up on the private score that decides the final ranking. That meant reading the grain-size distribution even where boundaries are invisible, and it meant having a procedure for deciding which files deserved the few submissions.",
     "actions": [
-      "Ran several tracks in parallel: data analysis, hand-crafted features with GBM, pretrained embeddings, CNNs, and ensembles",
-      "Set a protocol so that every model used the same cross-validation split and the same output format",
-      "Split each day's submissions between a safe candidate and a riskier one",
-      "Based decisions on nested cross-validation scores and traced where the remaining error came from"
+      "Split the work among agents in five roles (data analysis, features with GBM, embeddings, CNNs, ensembling) and set a [working protocol](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/CLAUDE.md) so that every model used the [same cross-validation folds](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/folds.py) and the same output format",
+      "Built a [feature extractor](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/features.py) that [segments grains with a ridge filter and watershed](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_blocks.py) and measures grain count, dark-phase and pore fractions, elongation and alignment, and image-quality indicators for each image",
+      "Blended the hand-crafted feature models, frozen-embedding heads, and fine-tuned CNNs with [non-negative weights](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/ensemble.py) fitted on out-of-fold predictions only, and scored each blend with nested cross-validation, which repeats the weight fitting and candidate selection inside every outer fold",
+      "Found that the CNNs beat the feature models only on fine-grained, noisy images, and added a [cell-wise blend](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/blend_cells.py) that raises the CNN share in that cell alone",
+      "Turned the \"uniformity of the size distribution\" named in the official description into a [block-wise grain-size heterogeneity](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#52-블록별-결정립-크기-불균일도-het4) measured on a grid of blocks, and added it as a [correction term](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_offset.py) for images with visible boundaries",
+      "For images without visible boundaries, trained a [reader CNN](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#53-het-판독기) that reads the block values and grain count from clean training images re-rendered to look noisy. It uses neither hardness labels nor test images",
+      "Built a [degradation simulator](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/tools/fsim/fx_sim.py) that decomposes a clean image into per-grain grey levels, boundary lines, and pores and renders it again, with parameter priors [fitted only to statistics of real training images](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/tools/fsim/degrade_sim.py)",
+      "Trained readers with different backbones and recipes one after another on the laptop GPU and built submission candidates from seed-averaged families, so that no two files differed only by seed. Training plans were kept as [numbered sections](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/notes/handoff/laptop-gpu.md), and results came back as text that was [checked before being restored](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/ingest.py)",
+      "Mixed a [linear regression formula](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#54-물리-회귀식-formula7), built directly from the factors in the official description, into the blend for clean images",
+      "Ran a [submission gate](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#43-제출-파일-판정) in which candidates and pass criteria were [fixed in a file](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/d1009/G/PREREG.txt) before any result was seen, and strength-only changes were blocked before submission",
+      "Built a [public-score model](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/d1016/pub/kriging31.py) that estimates, from past public scores and the prediction differences between files, the chance that a new file beats the current best, and used it to order the bold candidates",
+      "Built and tested a [restoration U-Net](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/restore.py) for denoising. Lost boundaries did not come back, so only the features re-extracted from restored images were kept",
+      "Wrote a [loader](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/common.py) that prefers weights published on GitHub, because the usual weight host could not be reached from the cloud environment, and rewrote the history so that no test predictions remained in the public repository",
+      "Recorded everything, including attempts that did not work, in the [experiment table](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/experiments/LEADERBOARD.md) and the [daily log](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/notes/RESUME.md), and archived the scripts that built the final file [unmodified](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/pipeline/README.md)"
     ],
     "results": [
-      "Finished in the upper ranks of the participating teams",
-      "Reached the target score on the public leaderboard",
-      "Showed through analysis that most of the remaining error comes from the limits of what the images contain"
+      "Beat the target on the public leaderboard and finished in the upper ranks of the participating teams",
+      "The private score was worse than the public one, but the two combined came out almost equal to the nested cross-validation score ([comparison table](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#84-public과-private))",
+      "The largest single improvement came from the block-wise grain-size heterogeneity correction, followed by the reader and the regression formula ([how the score came down](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#82-점수가-내려간-순서))",
+      "On images held out from training, the reader's values correlated strongly with the values measured on the originals",
+      "After one submission improved cross-validation but worsened the public score, added a check for whether a gain is concentrated in a few images ([case studies](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#7-문제-해결-사례))",
+      "Did not reach the higher stretch targets. Analysis showed that a large part of the remaining error comes from the dark-phase fraction that noise wipes out ([remaining error](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#85-남은-오차))",
+      "Left the base experiments, the submission history, the reasons behind each verdict, and the failed attempts in the public repository"
     ],
-    "competency": "I learned to build a validation score I can trust before chasing the leaderboard, and how to run several lines of experiments on a limited GPU and submission budget."
+    "competency": "The largest gain came from turning the document that explains how the data was generated into features. Values that could not be measured directly were handled by degrading clean images and training a measuring model on them. Failed submissions taught me that a cross-validation gain concentrated in a few images collapses on the public score, and that tuning strengths or weights to the public score means fitting noise. After that I fixed candidates and criteria first and judged with nested cross-validation, and once analysis showed a limit, I moved the GPU and the remaining submissions to pieces that had already been validated.",
+    "media": {
+      "dataset-samples": "Sample training images. The top row has sharp boundaries, with grain size, dark phase, and pores differing from image to image. The bottom row shows elongated, aligned grains and poor image quality. With heavy noise, as at the bottom right, the grain boundaries cannot be seen.",
+      "quality-groups": "Image quality across the training set. Estimated noise and the boundary-line signal-to-noise ratio split the images into three groups: clean, mid noise with visible lines, and heavy noise.",
+      "prediction-pipeline": "Prediction pipeline. Every image gets the base blend, then each image-quality group receives its own correction. The code for each module is listed in the [system section of the README](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#31-예측-파이프라인).",
+      "agent-workflow": "How the work was organized. Agents in separate roles leave results in the same format, and the ensembler collects them into submission candidates. I set the goal, picked the files to submit, and allocated the GPU.",
+      "segmentation-steps": "Steps of [grain segmentation](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_blocks.py): smoothing, ridge response, interior seeds, and watershed labels, after which grains are classed as matrix, dark phase, pore, or cut by the image border.",
+      "experiment-cv": "Cross-validation error of the base experiments. Every experiment uses the same folds, and the vertical line marks the best value in each family. Lower is better.",
+      "group-error": "Error of the best experiment in each family, split by image-quality group. The three families are close on clean images, and the CNN is lowest in the heavy-noise group.",
+      "block-heterogeneity": "Two images with nearly the same grain count. On the right, grain size differs sharply from block to block, so the [block-wise heterogeneity](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_blocks.py) is high. Features that look only at the whole-image average cannot tell the two apart.",
+      "reader-training": "Training data for the [reader](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/het_cnn.py). Targets are measured on a clean training image, and a degraded copy of the same image is the input. The trained reader is then applied to real noisy images.",
+      "scene-decomposition": "What the [degradation simulator](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/tools/fsim/fx_sim.py) keeps from a clean image. It decomposes the image into per-grain grey on a shading surface, boundary-line depth, and pores, renders the scene again, and adds noise.",
+      "degrade-ladder": "Top row: one clean training image degraded at rising noise levels. Bottom row: real training images at similar noise levels.",
+      "reader-heldout": "Reader output on degraded copies of held-out fold images against the values measured on the clean originals, for the two reader families in the final file.",
+      "training-curves": "Left: training curves of the reader, one line per loss term. Right: validation error per fold of the [fine-tuned CNN](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/train_cnn.py). The final weights make the prediction, and no checkpoint is picked.",
+      "gpu-section": "One GPU training section. The laptop only trains and sends results back as text. The cloud side checks them and judges against criteria set beforehand. The plan is [here](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/notes/handoff/laptop-gpu.md).",
+      "submission-gate": "The [submission gate](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#43-제출-파일-판정). Candidates and criteria are fixed first, strength-only changes are blocked, and files that pass every safe check are picked separately from bold ones.",
+      "restore-before-after": "Training images at different noise levels and the output of the [restoration model](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/src/restore.py). Noise goes down, but grain boundaries already lost in the input do not come back.",
+      "lb-progress": "Public score of every scored submission. The black line is the best so far and the dashed green line is the target. Lower is better. The change behind each step is in the [README table](https://github.com/jinw00ch01/microstructure-hardness-prediction/blob/main/README.md#82-점수가-내려간-순서).",
+      "cv-vs-public": "Nested cross-validation score against public score for the submitted files. The two points ringed in red are submissions where the cross-validation verdict and the public score disagreed."
+    }
   },
   "wind-road": {
     "category": "Hansung University team project",
