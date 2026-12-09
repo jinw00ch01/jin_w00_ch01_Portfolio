@@ -129,7 +129,6 @@ export type Profile = {
   name: string;
   handle: string;
   avatar: string;
-  icon?: string;
   headline: string;
   tagline: string;
   about: string[];

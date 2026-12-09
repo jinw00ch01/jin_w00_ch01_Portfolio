@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Callout, PageBody, PageHeader, SectionHeading } from "@/components/page";
 import { ProjectCard } from "@/components/project-card";
+import { SiteSymbol } from "@/components/site-symbol";
 import { sectorColors } from "@/components/tag";
 import { getDictionary } from "@/i18n/dictionaries";
 import { requireLocale } from "@/i18n/server";
@@ -16,7 +17,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <PageBody wide>
-      <PageHeader icon={profile.icon} title={profile.name} description={profile.headline} />
+      <PageHeader icon={<SiteSymbol className="block" />} title={profile.name} description={profile.headline} />
 
       <Callout icon="💡">
         <p className="font-medium">{profile.tagline}</p>

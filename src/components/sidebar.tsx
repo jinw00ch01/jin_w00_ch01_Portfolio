@@ -21,7 +21,8 @@ export type ProfileLink = { href: string; label: string; handle: string };
 type SidebarProps = {
   locale: Locale;
   title: string;
-  icon: string;
+  /** 사이트 이름 앞에 붙는 심볼 */
+  icon: React.ReactNode;
   items: NavItem[];
   github?: ProfileLink;
   labels: {
@@ -62,9 +63,9 @@ export function Sidebar({ locale, title, icon, items, github, labels }: SidebarP
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
-        <Link href={home} className="min-w-0 flex-1 truncate text-sm font-medium">
-          <span className="mr-1.5" aria-hidden="true">{icon}</span>
-          {title}
+        <Link href={home} className="flex min-w-0 flex-1 items-center gap-1.5 text-sm font-medium">
+          <span className="shrink-0 text-[1.25em] leading-none" aria-hidden="true">{icon}</span>
+          <span className="truncate">{title}</span>
         </Link>
         <ThemeToggle label={labels.theme} />
       </header>
@@ -87,10 +88,10 @@ export function Sidebar({ locale, title, icon, items, github, labels }: SidebarP
           <Link
             href={home}
             onClick={() => setOpen(false)}
-            className="min-w-0 flex-1 truncate rounded-md px-2 py-1 text-sm font-semibold hover:bg-hover"
+            className="flex min-w-0 flex-1 items-center gap-1.5 rounded-md px-2 py-1 text-sm font-semibold hover:bg-hover"
           >
-            <span className="mr-1.5" aria-hidden="true">{icon}</span>
-            {title}
+            <span className="shrink-0 text-[1.25em] leading-none" aria-hidden="true">{icon}</span>
+            <span className="truncate">{title}</span>
           </Link>
           <div className="hidden md:block">
             <ThemeToggle label={labels.theme} />
