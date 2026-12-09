@@ -1,39 +1,90 @@
+import Image from "next/image";
 import Link from "next/link";
+import { plainText } from "@/lib/rich-text";
 import type { Project } from "@/lib/types";
 import { sectorColors, Tag } from "./tag";
 
-/** 갤러리 보기의 카드 한 장 */
+/**
+ * 카드와 표에 쓰는 프로젝트 대표 그림. 그림이 없는 프로젝트는 분야 색 바탕에 아이콘이 나온다.
+ * 부모가 크기를 정하고(relative), 그림은 그 칸을 채운다.
+ */
+export function ProjectThumbnail({
+  project,
+  sizes,
+  iconClass = "text-4xl",
+}: {
+  project: Project;
+  /** next/image 의 sizes. 화면에서 그림이 차지하는 폭 */
+  sizes: string;
+  iconClass?: string;
+}) {
+  if (project.thumbnail) {
+    return <Image src={project.thumbnail} alt="" fill sizes={sizes} className="object-cover" />;
+  }
+  return (
+    <span
+      className={`absolute inset-0 flex items-center justify-center ${iconClass}`}
+      style={{ backgroundColor: `var(--tag-${sectorColors[project.sector]}-bg)` }}
+      aria-hidden="true"
+    >
+      {project.icon ?? "📄"}
+    </span>
+  );
+}
+
+/**
+ * 갤러리 보기의 카드 한 장.
+ * detailed 면 요약을 줄이지 않고 다 보여 주고, 그 아래에 과제(task) 문단을 덧붙인다.
+ */
 export function ProjectCard({
   project,
   href,
-  sectorName,
+  detailed = false,
 }: {
   project: Project;
   href: string;
-  sectorName: string;
+  detailed?: boolean;
 }) {
   return (
     <Link
       href={href}
       className="flex h-full flex-col overflow-hidden rounded-lg bg-bg shadow-card transition-colors hover:bg-hover"
     >
-      <div
-        className="flex h-24 items-center justify-center text-4xl"
-        style={{ backgroundColor: `var(--tag-${sectorColors[project.sector]}-bg)` }}
-        aria-hidden="true"
-      >
-        {project.icon ?? "📄"}
+      <div className="relative aspect-video overflow-hidden border-b border-line bg-surface">
+        <ProjectThumbnail
+          project={project}
+          sizes={
+            detailed
+              ? "(min-width: 768px) 480px, 100vw"
+              : "(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+          }
+          iconClass={detailed ? "text-6xl" : "text-4xl"}
+        />
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-3">
-        <h3 className="text-sm font-semibold leading-snug">{project.title}</h3>
-        <p className="line-clamp-3 text-xs text-muted">{project.summary}</p>
-        <div className="mt-auto flex flex-wrap gap-1 pt-1">
-          <Tag color={sectorColors[project.sector]}>{sectorName}</Tag>
-          {project.hardSkills.slice(0, 3).map((skill) => (
-            <Tag key={skill}>{skill}</Tag>
-          ))}
+      {detailed ? (
+        <div className="flex flex-1 flex-col gap-2.5 p-4">
+          <h3 className="text-base leading-snug font-semibold">{project.title}</h3>
+          <p className="text-sm">{project.summary}</p>
+          {project.task && (
+            <p className="line-clamp-6 text-sm text-muted">{plainText(project.task)}</p>
+          )}
+          <div className="mt-auto flex flex-wrap gap-1 pt-1.5">
+            {project.hardSkills.slice(0, 5).map((skill) => (
+              <Tag key={skill}>{skill}</Tag>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="flex flex-1 flex-col gap-2 p-3">
+          <h3 className="text-sm leading-snug font-semibold">{project.title}</h3>
+          <p className="line-clamp-4 text-xs text-muted">{project.summary}</p>
+          <div className="mt-auto flex flex-wrap gap-1 pt-1">
+            {project.hardSkills.slice(0, 3).map((skill) => (
+              <Tag key={skill}>{skill}</Tag>
+            ))}
+          </div>
+        </div>
+      )}
     </Link>
   );
 }

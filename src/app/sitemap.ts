@@ -1,14 +1,15 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
-import { getProjectSlugs } from "@/lib/content";
+import { getActiveSectors, getProjectSlugs } from "@/lib/content";
 import { getSiteUrl, languageAlternates, localePath } from "@/lib/site";
 
 /** 검색 엔진용 사이트맵. 모든 페이지를 언어별 주소와 함께 싣는다. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
+  const sectors = getActiveSectors().map((id) => `/${id}`);
   const paths = [
     "",
-    "/projects",
+    ...sectors,
     "/skills",
     "/contact",
     ...getProjectSlugs().map((slug) => `/projects/${slug}`),
@@ -21,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return locales.map((locale) => ({
       url: `${siteUrl}${localePath(locale, path)}`,
       changeFrequency: "monthly" as const,
-      priority: path === "" ? 1 : path === "/projects" ? 0.9 : 0.7,
+      priority: path === "" ? 1 : sectors.includes(path) ? 0.9 : 0.7,
       alternates: { languages },
     }));
   });

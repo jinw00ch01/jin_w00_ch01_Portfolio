@@ -39,7 +39,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </ul>
       </div>
 
-      <SectionHeading>{dict.home.featured}</SectionHeading>
+      <SectionHeading id="projects">{dict.home.featured}</SectionHeading>
       {sectors.map((id) => {
         const items = featured.filter((project) => project.sector === id);
         if (items.length === 0) return null;
@@ -55,7 +55,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                 {dict.sectors[id].name}
               </h3>
               <Link
-                href={`/${locale}/projects?sector=${id}`}
+                href={`/${locale}/${id}`}
                 className="text-sm text-accent hover:underline"
               >
                 {dict.home.viewSector} →
@@ -68,7 +68,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   <ProjectCard
                     project={project}
                     href={`/${locale}/projects/${project.slug}`}
-                    sectorName={dict.sectors[project.sector].name}
                   />
                 </li>
               ))}
@@ -76,11 +75,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </section>
         );
       })}
-      <p className="mt-6">
-        <Link href={`/${locale}/projects`} className="text-sm text-accent hover:underline">
-          {dict.home.viewAll} →
-        </Link>
-      </p>
 
       <SectionHeading>{dict.home.education}</SectionHeading>
       <ul className="list-disc space-y-1.5 pl-5">

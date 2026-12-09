@@ -30,9 +30,11 @@ export function PageHeader({
   );
 }
 
-export function SectionHeading({ children }: { children: React.ReactNode }) {
+export function SectionHeading({ children, id }: { children: React.ReactNode; id?: string }) {
   return (
-    <h2 className="mt-10 mb-3 border-b border-line pb-1.5 text-xl font-semibold">{children}</h2>
+    <h2 id={id} className="mt-10 mb-3 scroll-mt-16 border-b border-line pb-1.5 text-xl font-semibold">
+      {children}
+    </h2>
   );
 }
 

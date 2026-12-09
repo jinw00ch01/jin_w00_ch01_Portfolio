@@ -6,9 +6,9 @@
   "nav": {
     "pages": "페이지",
     "home": "홈",
-    "projects": "프로젝트",
     "skills": "기술 스택",
     "contact": "연락처",
+    "github": "GitHub 프로필",
     "language": "언어",
     "theme": "테마 전환",
     "openMenu": "메뉴 열기",
@@ -17,28 +17,21 @@
   "home": {
     "about": "소개",
     "featured": "주요 프로젝트",
-    "sectors": "분야",
-    "viewAll": "전체 프로젝트 보기",
     "education": "학력",
     "viewSector": "이 분야 프로젝트 모두 보기"
   },
   "projects": {
-    "title": "프로젝트",
-    "description": "GitHub 리포지토리에 있는 프로젝트를 모았습니다. 분야별로 걸러 보거나 표로 바꿔 볼 수 있습니다.",
     "gallery": "갤러리",
     "table": "표",
-    "all": "전체",
     "empty": "이 분야에는 아직 프로젝트가 없습니다.",
     "columns": {
       "title": "프로젝트명",
-      "sector": "분야",
       "role": "역할",
       "period": "기간",
       "stack": "기술"
     }
   },
   "project": {
-    "back": "프로젝트 목록",
     "previous": "이전 프로젝트",
     "next": "다음 프로젝트",
     "ongoing": "진행 중",
@@ -91,19 +84,23 @@
   "sectors": {
     "physical-ai": {
       "name": "Physical AI · Robotics",
+      "short": "Physical AI · Robotics",
       "description": "협동로봇, 이동 로봇, 시뮬레이션 속 로버를 인식부터 제어까지 다룬 프로젝트"
     },
     "ai-llm": {
       "name": "AI · LLM 서비스",
+      "short": "AI · LLM",
       "description": "언어 모델과 생성형 AI로 주요 기능을 만든 서비스"
-    },
-    "web": {
-      "name": "웹 풀스택",
-      "description": "관리 시스템을 중심으로 데이터 설계부터 화면, 배포까지 다룬 웹 서비스"
     },
     "data-ml": {
       "name": "데이터 · ML",
+      "short": "데이터 · ML",
       "description": "경진대회 출전작, 데이터 분석, 머신러닝 학습 기록"
+    },
+    "web": {
+      "name": "웹 풀스택",
+      "short": "풀스택",
+      "description": "관리 시스템을 중심으로 데이터 설계부터 화면, 배포까지 다룬 웹 서비스"
     }
   }
 }
