@@ -32,6 +32,15 @@ export function languageAlternates(path = ""): Record<string, string> {
   };
 }
 
+/**
+ * 링크를 공유할 때 미리보기에 뜨는 이미지 (1200×630). public/ 안의 정적 파일이고 네 언어가 같이 쓴다.
+ * 이미지 안의 글자는 영어뿐이다. 미리보기의 제목과 설명 글은 페이지 언어에 맞춰 따로 나간다.
+ *
+ * 그림을 바꿀 때는 파일 이름의 번호를 올려 새 파일로 넣는다.
+ * 카카오톡 같은 메신저는 이미지 주소가 같으면 예전 그림을 계속 보여 주기 때문이다.
+ */
+const shareImage = { path: "/og/preview-v2.jpg", width: 1200, height: 630 };
+
 /** Open Graph 의 og:locale 값 */
 const ogLocale: Record<Locale, string> = {
   ko: "ko_KR",
@@ -64,9 +73,9 @@ export function pageMetadata({
 }): Metadata {
   const url = localePath(locale, path);
   const image = {
-    url: localePath(locale, "/opengraph-image"),
-    width: 1200,
-    height: 630,
+    url: shareImage.path,
+    width: shareImage.width,
+    height: shareImage.height,
     alt: siteName,
   };
   return {

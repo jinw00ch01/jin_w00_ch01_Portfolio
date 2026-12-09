@@ -22,6 +22,7 @@ Next.js(App Router), TypeScript, Tailwind CSS v4. 모든 페이지는 빌드할 
 ## 폴더 구조
 
 ```
+public/og/                   링크를 공유할 때 미리보기에 뜨는 이미지
 public/projects/<slug>/      프로젝트 카드의 대표 그림(thumbnail.jpg)과 상세 페이지에 넣는 그림, 짧은 영상
 content/                     사이트에 실리는 내용 (콘텐츠 담당)
   projects.json              프로젝트 목록. 한국어 원본
@@ -207,7 +208,8 @@ Notion 페이지처럼 보이게 하는 기준입니다.
 
 - 페이지마다 대표 주소(canonical)와 네 언어의 대체 주소(hreflang)를 넣습니다. `src/lib/site.ts` 의 `pageMetadata` 가 한 번에 만듭니다. 페이지를 새로 만들면 `generateMetadata` 에서 이 함수를 씁니다.
 - `/sitemap.xml` 과 `/robots.txt` 는 `src/app/sitemap.ts`, `src/app/robots.ts` 가 만듭니다. 프로젝트를 추가하면 사이트맵에 자동으로 들어갑니다. 최상위 페이지를 새로 만들면 `sitemap.ts` 의 `paths` 에 더합니다.
-- 공유 미리보기의 제목과 설명은 페이지 언어를 따릅니다. 미리보기 이미지는 `src/app/[lang]/opengraph-image.tsx` 가 만들며, 이미지 안의 글자는 네 언어 모두 영어입니다.
+- 공유 미리보기의 제목과 설명은 페이지 언어를 따릅니다. 미리보기 이미지는 `public/og/` 의 정적 파일 한 장을 네 언어가 같이 쓰며, 이미지 안의 글자는 영어입니다. 주소는 `src/lib/site.ts` 의 `shareImage` 에 있습니다.
+- 미리보기 이미지를 바꿀 때는 같은 이름으로 덮어쓰지 말고 파일 이름의 번호를 올려 새로 넣은 뒤 `shareImage` 를 고칩니다. 카카오톡은 이미지 주소가 같으면 예전 그림을 계속 보여 줍니다. 크기는 1200×630, 사람 얼굴이나 이름이 보이는 그림은 쓰지 않습니다.
 
 ## 배포
 
