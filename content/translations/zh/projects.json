@@ -593,32 +593,68 @@
     "category": "竞赛",
     "role": "个人参赛",
     "title": "DACON 船舶识别挑战赛",
-    "summary": "在把书写不一的入港记录与官方船舶目录中的同一艘船对应起来的竞赛中，以代码提交的形式实现了候选检索与排序分离的流水线。",
+    "summary": "在一场把书写不一的港口进出港记录与标准船舶目录中的同一艘船对应起来的代码提交型竞赛中，做了一条把候选检索和 LambdaRank 排序分开的流水线。用诊断式提交把排行榜分数解成韩文行和拉丁行各自答对的行数，一边测量评测数据的样子，一边把分数提上去。",
     "softSkills": [
       "分析思维",
-      "验证设计"
+      "验证设计",
+      "假设验证",
+      "实验管理",
+      "文档化"
     ],
     "competencies": [
       "实体匹配",
-      "候选检索与排序",
-      "韩文到英文的发音键转换",
-      "分组交叉验证",
-      "诊断式提交设计"
+      "候选检索与排序分离",
+      "韩文与英文共用的发音键",
+      "LambdaRank 成对特征设计",
+      "损坏副本训练与压力验证",
+      "用诊断式提交分解排行榜分数",
+      "按假设逐个提交并判定",
+      "代码提交打包与预运行"
     ],
-    "situation": "入港记录中的船名混有韩文音译、缩写和错别字，吨位的记录标准也不一样。",
-    "task": "需要为每条记录从目录中准确找出对应的那一艘船，并把检索与排序流水线做成代码提交。",
+    "situation": "输入是一条记录，要从收录了数万艘船的目录里选出一艘。韩文船名的记录大约十条里只有一条，却占了分数的大部分。代码和模型打成 zip 上传后，由断网的评测服务器用非公开数据运行；不能使用外部船舶数据，每一行评测记录也只能用这一行自己的值来预测。按没见过的船划分的交叉验证几乎满分，公开分数却低得多。这说明评测记录的写法和训练记录不一样，可排行榜只给出一个数字。",
+    "task": "需要找到比较韩文船名和英文目录船名的办法，还要训练出一个面对训练数据里没有的书写损坏也撑得住的排序模型。为此得先弄清评测记录到底哪里不同、怎么不同，于是决定把每天提交次数的一部分用来测量评测数据。为了不让提交因运行错误而白费，还安排了上传前检查提交物的步骤。",
     "actions": [
-      "拉丁字母船名先做规范化，再用编辑距离、共同单词和吨位检索候选",
-      "韩文船名按多种读法规则生成与英文船名共通的发音键来匹配",
-      "用 LightGBM LambdaRank 对船名、吨位、船种和国籍的匹配特征打分，选出排名最高的候选",
-      "通过只保留特定行的诊断式提交，反推出各类记录的准确率",
-      "用空船名、错误吨位、分解形式的 Unicode 等输入做压力验证"
+      "让训练和推理使用[同一个库文件](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py)，检索范围之类的设置在训练时记录下来，[推理时原样读取](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L858-L871)。设置不同的多个变体共用一套代码",
+      "把韩文船名和英文船名都转换成[共用的发音键](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#51-발음-키)再比较。按原音读、韩语罗马字标记、英语拼写规则、韩式拼音、欧洲式读法、把字母读音还原成缩写，这些读法全部尝试，只要有一对读法接近，就认为两个船名接近",
+      "[拉丁船名的候选](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L996-L1055)用编辑距离、罕见的共同单词、单词前缀和吨位来找，[韩文船名的候选](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L1125-L1173)用发音键、吨位区间和发音相近的单词来检索。正确答案留在候选里的比例与准确率分开测量",
+      "把记录和候选组成的一对转换成船名、吨位、船种、国籍的[匹配特征](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L748-L765)，用 [LightGBM LambdaRank](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L33-L49) 打分。每种文字取两个模型分数的平均，拉丁行由[单独训练的一对模型](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L749-L784)负责",
+      "在[按船划分的交叉验证](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L169-L179)中（同一艘船不会同时出现在训练和验证里），加入吨位缺失和误差、音节和字母编辑、漏词、截断等[压力模式](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L392-L450)，把损坏后的验证行也一起计分",
+      "编写[诊断式提交工具](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/probe.py)，把提交 zip 改成只回答选定的行，从两个排行榜分数算出韩文行和拉丁行各自答对的行数。用同样的办法测出了只凭船名就能答对的行、船名与目录完全一致的行，以及正确答案排在第二位的错误",
+      "根据测量结果，加入故意破坏船名、吨位和船种的[训练副本](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L452-L524)，并扩大候选检索范围。确认只加宽检索反而会让损坏行变差之后，用同样的损坏重新训练排序模型",
+      "用[损坏指纹工具](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/fingerprint.py)把成品 zip 放到损坏后的训练行上运行，得到与诊断式提交相同的指标，比较哪一种损坏与公开分数的形态相符，据此选择下一个假设",
+      "针对发音键读不出来的船名，为每个假设实现一个[辅助读法开关](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#55-보조-읽기-스위치)。对象包括没有组合成音节的字母、两个方向的韩英键盘误输入、带韩文标记的英文船名，以及用韩国汉字音书写的中日船名。每个开关只改动满足自身条件的行，这样一次提交就是对一个假设的检验",
+      "为了读出按意思翻译的船名，写了一个让公开预训练语言模型把韩文船名读回英文的[模块](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/lmread.py)，用[评估工具](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/lm_eval.py)比较模型与提示词的组合，据此确定替换的阈值",
+      "把 zip 解压到与服务器相同的目录结构里，用空船名、错误吨位、分解形式的 Unicode、键盘误输入等输入[预先运行](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/package.py#L75-L135)，并确认改变行的顺序后预测不变"
     ],
     "results": [
-      "完成了训练与推理共用同一套代码的提交包",
-      "通过诊断式提交掌握了各类记录的准确率"
+      "公开分数比第一次提交有了明显提高。涨幅最大的是同时加入损坏副本训练和更宽检索的那次提交（[各次提交的结果](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#9-결과)）",
+      "用诊断式提交把公开分数分解成韩文行和拉丁行的准确率。拉丁行大部分都能答对了，并用数字确认剩下的错误集中在韩文行",
+      "通过提交测出：评测记录里的船名比训练记录损坏得多得多，训练数据里的呼号也不会出现在评测中（[测量表](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#62-진단-제출로-public-점수-풀기)）",
+      "对吨位不可信、音节编辑、字母级错字、键盘误输入、汉字音书写、英文混写这些假设，各用一次提交做了判定。大部分被否定，依据留在[实验记录](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/docs/experiment-log.md)里",
+      "语言模型读法在笔记本电脑上的评估中，大幅提高了按意思翻译的船名的准确率，但那次提交的公开分数没有留下记录",
+      "与前列的分数差距仍然很大，韩文行出错的原因只缩小到发音键读不出来的写法这一步（[局限与下一步](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#13-한계와-다음-단계)）",
+      "比赛结束后，确认在与评测服务器相同的软件包版本下，交叉验证、预运行和损坏指纹仍然可以重新运行（[快速开始](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#10-빠른-시작)）"
     ],
-    "competency": "掌握了把检索和排序分开设计的实体匹配方法，也学会了把提交本身当作诊断工具来做验证。"
+    "competency": "学会了用发音键比较文字不同的船名、把候选检索和排序分开各自测量的实体匹配设计。交叉验证分数再高，只要评测数据的写法不同，就没法靠它来挑选变体；于是我做出并使用了一套流程，把排行榜分数解成答对的行数，一个一个地判定假设。大部分假设被否定的过程，也连同数字一起留作了记录。",
+    "media": {
+      "data-profile": "从训练数据和目录中统计的分布。韩文船名的记录很少，却占了分数的大部分；目录里数量很多的小型船，在训练答案中几乎没有出现。",
+      "train-vs-public": "同一指标在训练数据和评测数据上的取值。评测一侧是用[诊断式提交](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#62-진단-제출로-public-점수-풀기)测出来的，两种文字的船名在评测记录里都损坏得多得多。",
+      "system-architecture": "整体构成。上面一行是制作提交物的流程，下面一行是用这份提交物测量评测数据的流程。哪一种损坏和公开分数对得上，就决定了下一步做什么（[组件表](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#3-시스템-구성)）。",
+      "inference-flow": "一条记录确定为一艘船的过程：依次是呼号查表、按文字检索候选、成对特征、排序和辅助读法（[推理代码](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/script.py#L52-L181)）。",
+      "phonetic-keys": "韩文记录和目录船名的发音键。图中是[代码](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L597-L660)实际输出的键，蓝色格子是两边对上的读法。",
+      "feature-families": "排序模型在各组[特征](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/submit/model/vlib.py#L748-L765)上得到的分裂增益占比。负责韩文行的一对模型主要依靠发音键以及船种和国籍，负责拉丁行的一对主要依靠吨位。",
+      "terminal-cv-onefold": "单折交叉验证的输出。干净的行几乎全部命中，但音节被改动的韩文船名和被截断的拉丁船名，准确率明显下降（[压力模式](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/train.py#L392-L450)）。",
+      "stress-matrix": "把六个提交在同一批损坏行上重新运行得到的准确率。越靠后的版本对大多数损坏越稳，只有吨位严重错误的拉丁行反而变弱（[测量脚本](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/docs/assets/src/stress_matrix.py)）。",
+      "probe-decoding": "用两个公开分数解出韩文行和拉丁行各自答对的行数。诊断式提交对选定范围以外的行，一律回答一艘绝不可能正确的船（[诊断式提交工具](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/probe.py)）。",
+      "terminal-fingerprint": "成品提交的损坏指纹。对每种损坏给出准确率、正确答案排在第二位的比例和候选召回率，再和公开分数的形态对比（[损坏指纹工具](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/fingerprint.py)）。",
+      "fallback-readers": "关于读不出来的船名的六个假设，以及对应的[读法开关](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#55-보조-읽기-스위치)。如果打开开关后的提交和基准提交的分数连最后一位都相同，就说明评测数据里没有这类记录。",
+      "terminal-smoke": "提交前的预运行。把同一个 zip 放在与服务器相同的目录结构里，用八种输入各跑一遍，确认不会中途停下（[预运行代码](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/package.py#L75-L135)）。",
+      "lm-read-eval": "打开[语言模型读法](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/README.md#56-언어-모델-읽기)前后的对比。按意思翻译的船名提升最大，拼写被破坏的船名也一起提升，干净的船名略有下降。",
+      "terminal-lm-eval": "[语言模型评估工具](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/lm_eval.py)的部分输出。对每个替换阈值给出各评估集的准确率，最后一行写出推荐设置。",
+      "terminal-package-lm": "打包带语言模型的提交时留下的记录。只取一半的行、把顺序倒过来再跑一遍，确认每一行的预测都相同（[打包工具](https://github.com/jinw00ch01/vessel_identification_challenge/blob/354199fcba0800b885685dccf03f7ed2d44ae2dc/tools/package_lm.py)）。",
+      "public-score-timeline": "各次计分提交的公开分数。在训练成不信任吨位的那次提交上下降，在加入损坏副本训练和更宽检索的那次提交上涨幅最大。",
+      "public-breakdown": "用诊断式提交解出的韩文行和拉丁行准确率。拉丁行基本解决了，韩文行在那之后没有再变化。"
+    }
   },
   "reaction-ai": {
     "category": "汉城大学 课程项目",
