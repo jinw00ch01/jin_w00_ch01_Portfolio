@@ -858,289 +858,584 @@
   },
   {
     "no": 5,
-    "slug": "voice-nut-pick-and-place",
+    "slug": "hotdog-mujoco",
     "sector": "physical-ai",
     "featured": true,
-    "icon": "🥜",
-    "thumbnail": "/projects/voice-nut-pick-and-place/thumbnail.jpg",
-    "category": "두산로보틱스 ROKEY 부트캠프",
-    "role": "",
-    "title": "음성 주문 견과류 Pick & Place 협동로봇 시스템",
-    "summary": "말로 주문하면 협동로봇이 견과류를 종류별로 집어 컨베이어로 내보내고 완료를 알려 주는 ROS 2 시스템으로, 음성 대화와 인식, 로봇 제어를 하나로 묶었습니다.",
-    "periodStart": "2026-04",
-    "periodEnd": "2026-05",
+    "icon": "🚒",
+    "thumbnail": "/projects/hotdog-mujoco/thumbnail.jpg",
+    "category": "개인 프로젝트",
+    "role": "단독 개발",
+    "title": "Hotdog_Mujoco: 드론과 사족보행 로봇 두 대의 화재 수색 · 진압 시뮬레이션",
+    "summary": "PinkLAB 로보월드 2026 세미나에서 배운 MuJoCo와 ROS 2로 만든 소방 사족보행 로봇 시뮬레이션입니다. 서울 도심의 고층 건물에서 정찰 드론이 유리 외벽을 훑어 불이 난 층을 찾고, 물대포를 단 Unitree Go2 두 대(Hotdog1, Hotdog2)가 그 층을 나눠 맡아 비상계단으로 올라가 불을 끄고 사람의 위치를 알립니다. 걷기와 계단 오르기는 강화학습으로 학습한 정책 하나가 맡습니다.",
+    "periodStart": "2026-12",
+    "periodEnd": "2026-12",
     "softSkills": [
+      "자기 주도",
       "원인 분석",
-      "협업",
-      "인터페이스 조율"
+      "검증 설계",
+      "구조화",
+      "문서화"
     ],
     "hardSkills": [
-      "ROS 2 Humble",
+      "MuJoCo",
+      "MuJoCo Warp",
+      "rsl_rl (PPO)",
+      "PyTorch",
+      "ROS 2 Jazzy",
+      "C++17",
       "Python",
-      "YOLOv8-OBB",
-      "Intel RealSense",
-      "Doosan M0609",
-      "OnRobot RG2 (Modbus TCP)",
-      "Arduino",
-      "React + Vite + Three.js",
-      "Supabase",
-      "OpenAI Whisper · GPT-4o",
-      "ElevenLabs TTS",
-      "Docker",
-      "RoboDK"
+      "NumPy",
+      "MJCF",
+      "CMake",
+      "JavaScript"
     ],
     "competencies": [
-      "회전 박스 검출과 다중 프레임 융합",
-      "검출 모델 비교 실험과 선택",
-      "Hand-Eye 기반 3D 좌표 변환",
-      "모션 시퀀스와 작업 영역 가드",
-      "군집 분리 밀기와 개수 재확인 보충",
-      "음성 대화 파이프라인(호출어·STT·LLM·TTS)",
-      "실시간 DB 세션과 재고 차감",
-      "컨베이어 연동"
+      "파이썬 코드로 MJCF 장면 생성",
+      "MuJoCo Warp와 PPO로 사족보행 정책 학습",
+      "지형 난이도 조절과 보상 설계",
+      "학습 정책의 numpy 추론과 일치 확인",
+      "반복 시험으로 드문 버그 재현",
+      "세그멘테이션 렌더와 광선 투사 인식",
+      "쿼드로터 비행 제어와 정찰 계획",
+      "격자 지도와 A* 경로 계획",
+      "C++ 임무 상태기계",
+      "로봇 두 대의 층 배정과 계단 규칙",
+      "움직이는 사람 회피 규칙",
+      "C++ 코어를 ctypes와 rclcpp에서 공유",
+      "ROS 2 노드 구성과 시뮬레이터 발맞춤",
+      "관제용 Web HUD"
     ],
-    "situation": "사람 없이 운영하는 견과류 디스펜서를 기획했습니다. 키오스크나 오피스 라운지, 헬스장 자판기 같은 자리에서 사용자의 직업과 포만감에 맞는 조합을 내주는 장치입니다. 다루는 견과류는 아몬드, 캐슈넛, 피스타치오, 호두로, 작고 서로 비슷한 데다 방향이 제각각이고 붙어 있을 때가 많습니다. 축 정렬 박스로는 어느 방향으로 집어야 할지 알 수 없었고, 붙어 있는 알은 그리퍼 손가락이 옆 알을 건드려 놓치기 쉬웠습니다. 로봇이 움직이는 동안 찍힌 영상으로 좌표를 계산하면 빗나갔고, 옮기다 떨어뜨려도 성공으로 끝나는 조용한 실패도 있었습니다. 자유롭게 말한 주문을 로봇이 수행할 수 있는 수량으로 바꾸는 일도 필요했습니다.",
-    "task": "주문 접수부터 완료 안내까지를 실제 로봇 위에서 ROS 2 시스템 하나로 돌리고, 주문한 종류와 개수를 정확히 맞춰 내보내야 했습니다. 대화는 호출어, 직업 질문, 포만감 질문, 조합 추천 순서로 잡았고, 추천한 조합이 그대로 로봇의 작업 목록이 되게 했습니다. 정밀한 집기와 음성 인식, 언어 모델, 영상 인식을 한 시연으로 묶으면서, 나중에 품목을 늘릴 수 있는 구조를 갖추려 했습니다.",
+    "situation": "세미나는 주행형 양팔 로봇을 MuJoCo로 띄우고 ROS 2 브리지, 센서, Nav2, 웹 대시보드를 차례로 붙여 가는 과정이었습니다. 처음 적은 시나리오는 저층 건물과 로봇 한 대였고, 첫 커밋의 로봇은 건물 앞에 서 있기만 했습니다. 강화학습 보행, 로봇 두 대의 협조, 드론 비행은 세미나에서 다루지 않아 따로 공부해야 했습니다. MuJoCo는 연소와 유체를 계산하지 않아서 불과 연기, 물은 도형과 규칙으로 흉내 내야 했습니다. 내려받아 쓴 3D 자산은 MuJoCo Menagerie의 Go2와 Skydio X2뿐이고, 학습과 시험은 모두 GPU 노트북 한 대에서 했습니다.",
+    "task": "드론이 화재 층을 찾고, 로봇 두 대가 그 층의 불을 모두 끄고 사람의 위치를 알린 뒤 출입구로 돌아오는 임무를 처음부터 끝까지 자율로 돌리기로 했습니다. 평지 걷기와 계단 오르내리기는 정책 하나로 학습해 건물 장면에서 그대로 써야 했습니다. 불, 연기, 사람은 학습한 검출 모델 없이 세그멘테이션 렌더와 광선 투사로 찾고 거리를 재도록 했습니다. 판단하는 코드는 C++ 라이브러리 하나에 두어, 한 프로세스로 돌릴 때와 ROS 2 노드로 나눠 돌릴 때 같은 소스를 쓰게 했습니다. 성공 여부는 화재 시나리오를 바꿔 가며 시뮬레이터의 정답과 견주어 판정했습니다.",
     "actions": [
-      "TCP 좌표가 붙은 이미지를 모아 검출 모델을 학습. 축 정렬 박스 모델은 집는 각도를 따로 계산해야 하고 붙은 견과류를 한 박스로 묶어, 회전 박스 모델(YOLOv8-OBB)로 전환",
-      "혼동 행렬에서 캐슈넛이 다른 종류나 배경과 섞이는 것을 확인하고, 캐슈넛 비중을 높인 혼합 장면을 추가로 촬영해 데이터 보강",
-      "더 큰 모델도 학습해 비교했고, 정밀도 차이가 작아 가볍고 학습이 빠른 모델을 운영 모델로 선택. 잘못 집는 일을 줄이려고 신뢰도 임계값은 보수적으로 설정",
-      "여러 프레임의 검출을 융합해 중심, 크기, 각도를 안정화하고, 요청 이후에 찍힌 프레임만 쓰도록 인식을 요청-응답 방식으로 재설계",
-      "회전 박스 안쪽 깊이의 중앙값, 핀홀 역투영, Hand-Eye 행렬로 베이스 좌표를 구하고, 그리퍼가 짧은 축을 가로질러 잡도록 각도를 맞춘 뒤 종류별 보정값 적용",
-      "접근부터 복귀까지의 모션 시퀀스와 Modbus TCP 그리퍼 제어를 구현하고, 움직이기 전에 작업 영역을 검사. RoboDK에 로봇과 작업대를 올려 작업 영역과 위험 구역 확인",
-      "두 회전 박스 사이의 간격으로 붙어 있는지 판정하고, 이웃이 막지 않는 쪽으로 내려가 그리퍼를 닫은 채 밀어 떼어 놓는 군집 분리 구현",
-      "면적이 큰 것부터 집고, 작업 전후 개수를 비교해 모자란 만큼 다시 집는 검증과 보충 정책 구현",
-      "브라우저에서 호출어, 녹음, 전사, LLM 분석, 음성 합성으로 이어지는 음성 대화 구현. 직업과 포만감을 물어 조합과 양을 추천하고, 답을 알아듣지 못하면 임의로 고른 조합이나 보통 양으로 진행하며, 모델 출력은 허용 목록으로 검증",
-      "로봇의 진행 단계를 실시간으로 보여 주고 지금 집는 견과류에 따라 색이 바뀌는 3D 웹 화면 구현. 화면에는 핵심 정보만 두고 추천 이유는 음성으로 안내",
-      "웹과 로봇이 Supabase의 같은 행을 읽고 쓰는 실시간 세션과 재고를 차감하는 RPC 구현",
-      "Arduino 스텝모터 컨베이어를 토픽으로 구동하고, 로봇이 내려놓는 자리에서 그리퍼를 열었을 때만 돌도록 연동",
-      "launch, 공유 설정, mock·real 전환을 구성하고, 검출 노드는 Docker 컨테이너에서 실행",
-      "실행기 교착, QoS 불일치, 이동 중 프레임 같은 문제를 어떻게 풀었는지 문서로 남김"
+      "건물과 층별 가구, 거리, 옥상을 파이썬 코드에서 MJCF로 생성([건물](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/world/building.py), [실내](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/world/interior.py), [소품](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/world/props.py)). 내려받은 3D 자산은 MuJoCo Menagerie의 Go2와 Skydio X2뿐이고 나머지는 기본 도형을 조합해 만듦",
+      "씨앗 하나로 화재 층, 계단참의 불, 사람 배치가 정해지는 [화재 시나리오](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/world/firefield.py)를 작성. 같은 씨앗이면 같은 시나리오가 나와 시험을 그대로 되풀이할 수 있음",
+      "MuJoCo가 연소와 유체를 계산하지 않아 [불과 연기](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/world/hazards.py)는 충돌하지 않는 도형으로 그리고, 불마다 HP를 두어 물 구슬을 맞으면 줄게 함. HP가 줄면 불꽃 갈래가 하나씩 사라지고 꺼지면 그을음만 남음",
+      "[Go2](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/robot/go2.py)에 물탱크, 팬·틸트 물대포, 라이다, IMU, Body 카메라를, [Skydio X2](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/robot/x2.py)에 앞·아래 카메라를 부착. Go2 몸통에 관성 값이 따로 적혀 있어 도형에 준 질량이 물리에 반영되지 않는 것을 확인하고, 물탱크와 라이다의 무게를 몸통 관성에 직접 합침",
+      "[보행 학습 환경](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/rl/env.py)을 직접 작성. MuJoCo Warp로 GPU에서 Go2 수천 대를 한꺼번에 돌리고 rsl_rl의 PPO로 학습. MuJoCo Playground가 쓰는 것과 같은 조합이며, Playground에 맞는 사족보행 환경이 없어 지형, 난이도 조절, 보상을 건물 계단에 맞춰 새로 씀",
+      "평지, 울퉁불퉁한 바닥, 오르는 계단, 내려가는 계단을 난이도별로 깐 [높이맵 지형](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/rl/terrain.py)을 만들고, 명령대로 갔어야 할 거리에 견준 이동 거리에 따라 로봇을 더 어렵거나 쉬운 칸으로 옮김",
+      "정책은 몸통 속도, 자이로와 자세, 속도 명령, 관절 각도와 속도, 직전 출력, 몸 주변 바닥 높이 격자를 보고 다리 관절의 목표 각도를 출력. 바닥 마찰, PD 이득, 몸통 무게, 관측 잡음을 무작위로 바꾸고 가끔 옆에서 밀었으며, 보상 묶음 두 가지를 같은 조건에서 나란히 돌려 더 빨리 배우는 쪽을 채택",
+      "처음 정책이 계단을 거의 오르지 못해 [학습 설정을 수정](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/locomotion-rl.md#계단을-오르게-되기까지-바꾼-것). 관측에 몸통 속도를 넣고, 기본 자세를 높이고, 머리가 단 모서리에 닿는 것을 넘어짐에서 벌점으로 바꾸고, 난이도 조절 기준을 고침. 이 가운데 몸통 속도의 효과가 가장 컸음",
+      "학습한 가중치를 내보내 건물 장면에서는 [numpy로 추론](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/control/walk.py). 관측을 만드는 코드가 학습 쪽과 건물 쪽에 따로 있어, 같은 로봇 상태에서 두 쪽의 관측과 행동이 같은지 견주는 확인 옵션을 [학습 스크립트](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/scripts/train_walk.py)에 둠",
+      "건물 계단에서 드물게 선 채로 굳는 버그를, 출발 자리와 방향, 속도를 조금씩 바꿔 가며 오르내리는 [반복 시험](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/scripts/stair_soak.py)으로 재현. [원인](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/locomotion-rl.md#계단에서-굳던-버그)은 발밑 높이 스캔이 계단 가운데 벽을 깊은 도랑으로 읽은 것과, 느린 명령에서는 서 있어도 보상이 거의 같았던 것. 벽에 가린 점을 채우고, [계단 경로](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/control/route.py)를 선을 따라가는 방식으로 바꾸고, 진행 보상을 더해 이어 학습",
+      "[Body 카메라 감지기](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/perception/camera.py)를 학습한 모델 없이 구현. 세그멘테이션 렌더에서 불, 연기, 사람의 픽셀을 개체별로 세어 문턱을 넘는 것을 감지로 치고, 고른 픽셀을 MuJoCo 광선(mju_rayGeom)으로 되쏘아 얻은 점들까지 거리의 중앙값을 거리로 사용. 깊이 카메라가 주는 값과 같아 RGB-D 방식에 해당",
+      "[라이다](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/sensors/lidar.py)는 둘레로 광선을 한꺼번에 쏘아 장애물까지 거리를 재고, [사람 추적기](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/perception/people.py)는 가까이에서 벽에 가리지 않은 사람의 자리와 속도를 냄",
+      "[드론 감지기](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/perception/aerial.py)는 같은 방식에 유리 외벽 도형을 빼고 그리는 처리를 더함. 세그멘테이션이 반투명한 유리도 불투명하게 그려서 그대로 두면 유리만 찍힘. 층은 본 것의 높이로 정하고 창밖으로 새는 연기도 봄",
+      "드론은 쿼드로터 기하 제어기로 비행하고, C++ [정찰 계획](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/cpp/src/scout.cpp)이 남쪽 유리 외벽을 두 열로 오르내리며 훑고 옥상 위를 지나는 경로를 냄. 같은 층에서 가까운 감지를 묶어 여러 번 보인 것만 믿고, 불이나 실내 연기가 확인된 층을 화재 층으로 보고",
+      "MuJoCo 모델에서 [층별 격자 지도](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/nav/gridmap.py)를 뽑고 C++로 [A* 경로 계획](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/cpp/src/planner.cpp)을 작성. 몸통 높이의 통행 층과 카메라 높이의 시야 층을 따로 두고, 계획한 길은 지름길로 폄. 층을 오르내리는 임무와 계단 규칙을 한 상태기계에 두려고 Nav2는 쓰지 않음",
+      "수색, 둘러보기, 접근, 소화, 계단, 복귀로 이루어진 [임무 상태기계](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/cpp/src/mission.cpp)를 C++로 구현. 불이 안 보이면 자리를 바꿔 다시 보고, 한동안 움직이지 못하면 잠깐 물러났다가 경로를 다시 잡음",
+      "물은 [구슬 하나하나](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/cpp/src/water.cpp)를 포물선으로 날림. 불의 부피에 들어간 구슬만큼 HP가 줄고, 벽이나 가구에 먼저 닿은 구슬은 튀어서 불에 닿지 못함. 벽과 가구에 닿았는지는 [MuJoCo 광선](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/mission/water.py)으로 판정하고, 걷는 동안 몸이 흔들려도 물줄기를 세계 기준으로 붙잡음",
+      "[Go2 두 대의 협조](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/multi-robot.md) 규칙을 구현. 가장 늦게 끝나는 로봇이 가장 빨리 끝나도록 층을 나누고, 계단은 한 구간에 한 대만 들어서며, 마주 오면 한쪽이 층 안에서 기다림. 로봇은 제어 틱마다 서로의 자리와 계단 차지를 주고받고 끈 불을 알림([팀 실행기](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/mission/team.py))",
+      "돌아다니고 대피하는 [사람](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/world/crowd.py)을 mocap body로 움직임. 아래 계단에 불이 없으면 출입구로 나가고 막혔으면 옥상으로 올라감. 로봇은 길 앞에 사람이 있으면 서거나 돌아가고, 오래 막히면 그 일을 미뤄 두고 다른 곳부터 보며, 계단에는 사람이 빠져나온 뒤에 들어섬([움직이는 사람](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/moving-people.md))",
+      "판단하는 코드를 ROS도 MuJoCo도 모르는 C++ 라이브러리 hotdog_core에 모음. 시간, 로봇 자세, 감지 목록을 받아 속도 명령과 물대포 각도를 내므로 가짜 로봇으로 [단위 시험](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/cpp/tests/test_core.cpp)을 돌릴 수 있고, 파이썬은 [C API](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/cpp/include/hotdog/c_api.h)를 ctypes로 부르며 rclcpp 노드는 같은 소스를 그대로 씀",
+      "ROS 2 Jazzy에서는 [시뮬레이터 노드](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/ros/sim.py), 로봇마다의 [임무 노드](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/ros2/hotdog_mission/src/mission_node.cpp), [정찰·배정 노드](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/ros2/hotdog_mission/src/scout_node.cpp), HUD 노드가 따로 떠서 토픽으로만 주고받음. 감지, 물대포 명령, 임무 상태와 사건, 건물 도면, 층 배정을 담는 [메시지](https://github.com/jinw00ch01/Hotdog_Mujoco/tree/main/ros2/hotdog_msgs/msg)를 정의하고, 라이다, IMU, 관절 상태, TF는 표준 메시지로 발행",
+      "시뮬레이터와 노드의 [발맞춤](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/ros2-and-hud.md#발맞춤)을 구현. 명령에 그 명령을 만들 때 쓴 odom의 시각을 적어 보내고, 시뮬레이터는 같은 시각이 적힌 답이 올 때까지 물리를 멈춤. 실제 속도로 돌리든 가장 빠르게 돌리든 로봇은 같은 odom에 같은 답을 받음",
+      "rclpy와 표준 라이브러리 HTTP 서버만으로 [Web HUD 노드](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/ros2/hotdog_hud/hotdog_hud/hud_node.py)와 [화면](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/ros2/hotdog_hud/web/hud.js)을 구현. 유닛 선택 버튼으로 드론, Hotdog1, Hotdog2 가운데 하나를 고르면 지도, 카메라, 센서 타일, 상태 바가 그 유닛의 것으로 바뀜",
+      "HUD에서 드론만 정찰 개시로 먼저 보낸 뒤 로봇을 한 대씩 출동시키거나, 임무 개시 버튼으로 한 번에 시작할 수 있게 함. 시작한 뒤에는 같은 버튼이 일시정지와 계속으로 바뀌고, 알림 리스트의 한 줄을 누르면 지도가 그 층으로 가서 그 자리를 표시",
+      "창 없이 임무를 끝까지 돌려 결과를 시뮬레이터의 정답과 견주는 [임무 스크립트](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/scripts/mission.py)와, ROS 2 노드 전체를 띄워 항목별로 확인하는 [시험 스크립트](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/scripts/ros_test.py)를 작성. 감지 오류와 임무 규칙을 떼어서 보려고 [정답 감지기](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/perception/truth.py)로도 같은 임무를 돌림",
+      "HUD를 띄워 실제 속도로 돌리다가 큰불 하나를 오래 쏘고 포기하는 문제를 발견. 복도에서 문설주 너머로 불의 한쪽 끝만 보고 서서 물이 문설주에 맞은 것이 원인. 한동안 쏴도 불이 그대로면 불이 온전히 보이는 자리로 옮기고, 둘로 센 큰불은 다가가서 하나로 합치도록 [상태기계를 수정](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/mission.md#상태기계)",
+      "README를 SW공학 보고서 형식으로 쓰고 주제별 [기술 문서](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/README.md)와 그림·영상의 [출처 목록](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/assets/MANIFEST.md)을 정리. 데모 영상은 [녹화](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/scripts/demo_record.py)와 [편집](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/scripts/make_demo.py) 스크립트로 제작"
     ],
     "results": [
-      "검출 모델이 테스트 세트에서 높은 정확도 기록",
-      "회전 박스 모델로 바꾼 뒤 캐슈넛 재현율이 올라갔고, 집는 각도를 모델 출력에서 바로 얻음",
-      "음성 주문부터 집기, 컨베이어, 완료 표시까지 실제 로봇으로 통합 시연",
-      "견과류를 종류마다 집어 옮기는 장면, 모자란 만큼 다시 집는 보충, 붙은 견과류를 밀어 떼는 군집 분리를 실제 로봇 영상으로 발표",
-      "단위 테스트 대부분과 웹 타입 검사, 빌드 통과",
-      "재고 부족 알림, 종류와 크기에 따라 달라지는 보정, 노드별 컨테이너 분리를 다음 단계로 정리"
+      "화재 층과 불의 수가 다른 여러 시나리오에서 임무를 모두 완수. 불을 모두 끄고 화재 층의 사람을 모두 찾은 뒤 두 대가 출입구로 복귀",
+      "같은 임무들에서 로봇이 사람과 닿은 적이 없음",
+      "드론이 여러 화재 시나리오에서 화재 층을 놓치거나 잘못 짚은 적이 없음. 정찰 경로가 건물 크기로 정해져 정찰 시간은 시나리오와 상관없이 같음",
+      "두 대가 층을 나눠 맡으면 한 대가 다 할 때보다 로봇 임무 시간이 줄어듦. 가장 높은 층까지 계단을 오르내리는 시간은 그대로라 절반까지 줄지는 않음",
+      "건물 계단을 맨 아래층에서 옥상까지 오르내렸고, 굳는 버그를 고친 뒤 반복 시험의 모든 계단 구간에서 넘어짐도 굳음도 없었음",
+      "학습 쪽 정책과 numpy로 내보낸 정책의 행동 차이는 부동소수점 오차 수준",
+      "감지기가 어림한 위치를 정답과 견주면 불과 사람은 오차가 작고, 천장에 넓게 깔리는 연기는 오차가 큼. 연기의 위치는 알림과 지도 표시에만 사용",
+      "쏘기 시작해서 불이 꺼질 때까지 쏜 물 구슬은 대부분 불에 맞았고, 계단참의 불도 계단 앞에서 반 층 위로 쏘아 모두 끔",
+      "정답 감지기로 ROS 2 임무를 두 번 돌린 사건 기록이 한 줄도 다르지 않았고, 놓친 제어 틱이 없었음",
+      "HUD 명령으로 드론과 로봇을 하나씩 개시하는 ROS 2 시험의 모든 항목을 통과",
+      "C++ 단위 시험(지도, 경로, 임무, 두 대의 계단 나누기, 사람 피하기, 물 구슬, 정찰)을 모두 통과",
+      "남은 [한계](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/README.md#15-한계와-다음-단계)도 문서에 적음. 로봇과 드론의 위치는 시뮬레이터 값이고, 감지기에는 실제 카메라의 잡음과 오검출이 없으며, 검증은 시뮬레이션에서 노트북 한 대로만 했고 CI는 없음"
     ],
-    "competency": "인식 정확도는 영상을 찍은 시점과 로봇 자세를 맞추는 데서 갈린다는 것을 배웠고, ROS 2 실행기와 QoS 문제는 원인부터 짚어 분석하게 되었습니다. 검출 모델을 고를 때는 정확도와 함께 학습 시간, 모델 크기, 뒤 단계의 후처리 부담을 같이 놓고 판단했습니다.",
+    "competency": "드물게 나오는 버그는 한두 번 돌려 보는 것으로는 드러나지 않았습니다. 출발 자리와 방향, 속도를 조금씩 바꿔 가며 되풀이하는 시험을 만들고 나서야 계단에서 굳는 버그를 재현했습니다. 원인은 정책이 보는 발밑 높이 스캔과 서 있어도 점수를 주는 보상에 있었고, 원인을 찾는 동안 정책의 관측과 보상 항을 하나씩 따져 보는 법을 익혔습니다. 판단 코드를 C++ 라이브러리 하나에 둔 덕분에 가짜 로봇으로 단위 시험을 돌리고, 한 프로세스 실행과 ROS 2 실행의 사건 기록을 줄 단위로 견줄 수 있었습니다. 문설주 뒤의 불은 가장 빠르게 돌린 시험에서는 나오지 않았고 HUD를 띄워 실제 속도로 돌리다가 찾았기 때문에, 시험은 두 속도로 모두 돌려 봐야 한다는 것도 알게 됐습니다.",
     "links": {
-      "repo": "https://github.com/jinw00ch01/ROKEY7_SECOND_PROJECT",
-      "video": "https://youtu.be/r4ntO0uRgcE"
+      "repo": "https://github.com/jinw00ch01/Hotdog_Mujoco",
+      "video": "/projects/hotdog-mujoco/demo.mp4",
+      "videoPoster": "/projects/hotdog-mujoco/demo-poster.jpg"
     },
     "media": [
       {
-        "id": "gripper-over-nuts",
+        "id": "first-commit-vs-now",
         "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/gripper-over-nuts.jpg",
-        "width": 800,
+        "src": "/projects/hotdog-mujoco/first-commit-vs-now.jpg",
+        "width": 1608,
         "height": 450,
         "section": "situation",
-        "caption": "작업판 위의 견과류와 그리퍼. 알이 작고 방향이 제각각이라 집는 각도를 알아야 합니다."
+        "wide": true,
+        "caption": "왼쪽은 첫 커밋의 장면, 오른쪽은 지금의 장면입니다. 처음에는 저층 건물 앞에 로봇 한 대가 서 있기만 했습니다."
       },
       {
-        "id": "detection-overlap-error",
+        "id": "floors",
         "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/detection-overlap-error.jpg",
-        "width": 519,
-        "height": 286,
-        "section": "situation",
-        "caption": "붙어 있는 견과류의 검출 화면. 박스가 겹치고 신뢰도가 낮은 검출이 섞여 나옵니다."
-      },
-      {
-        "id": "workspace",
-        "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/workspace.jpg",
-        "width": 1200,
+        "src": "/projects/hotdog-mujoco/floors.jpg",
+        "width": 1600,
         "height": 900,
-        "section": "task",
-        "caption": "장비 구성. 협동로봇과 그리퍼, 그리퍼에 단 카메라, 작업판, 컨베이어가 한 작업대에 놓여 있습니다."
+        "section": "situation",
+        "wide": true,
+        "caption": "위에서 본 층별 평면. 층마다 방과 복도, 로비, 북동쪽 계단실이 있고 상가, 사무실, 주거 층은 가구가 다릅니다."
+      },
+      {
+        "id": "tower",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/tower.jpg",
+        "width": 1280,
+        "height": 720,
+        "section": "situation",
+        "caption": "길 건너에서 본 건물. 남쪽 면이 유리라서 드론이 밖에서 안을 봅니다. 불이 난 층의 창밖으로 연기가 샙니다."
+      },
+      {
+        "id": "street",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/street.jpg",
+        "width": 1280,
+        "height": 720,
+        "section": "situation",
+        "caption": "출입구 앞 거리. 소방차와 주차 차량, 라바콘, 소화전, 가로수가 있고, 출입구 앞이 로봇의 출발점이자 복귀점입니다."
+      },
+      {
+        "id": "rooftop",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/rooftop.jpg",
+        "width": 1280,
+        "height": 720,
+        "section": "situation",
+        "caption": "옥상. H 표시가 대피 장소입니다. 아래 계단이 막힌 사람들이 올라와 손을 흔들고, 드론이 위에서 봅니다."
+      },
+      {
+        "id": "stairs-cutaway",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/stairs-cutaway.jpg",
+        "width": 900,
+        "height": 900,
+        "section": "situation",
+        "caption": "외벽을 반투명하게 그린 비상계단. ㄷ자로 꺾이는 계단이고 폭이 좁아 한 구간에 로봇 한 대만 들어갑니다."
       },
       {
         "id": "system-architecture",
         "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/system-architecture.jpg",
-        "width": 1800,
-        "height": 835,
+        "src": "/projects/hotdog-mujoco/system-architecture.png",
+        "width": 2000,
+        "height": 568,
         "section": "task",
         "wide": true,
-        "caption": "시스템 구성도. 웹 화면과 로봇은 Supabase를 사이에 두고 이어지고, 검출 모델은 Docker 컨테이너에서 돕니다."
+        "caption": "시스템 구성도. 시뮬레이터 노드가 물리와 보행 정책, 감지를 돌리고, C++ 코어를 감싼 정찰·배정 노드와 로봇마다의 임무 노드가 판단하며, HUD 노드가 브라우저와 잇습니다. 노드끼리는 토픽으로만 주고받습니다."
       },
       {
-        "id": "service-flow-timeline",
+        "id": "mission-flow",
         "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/service-flow-timeline.png",
-        "width": 1500,
-        "height": 647,
+        "src": "/projects/hotdog-mujoco/mission-flow.png",
+        "width": 2000,
+        "height": 501,
         "section": "task",
         "wide": true,
-        "caption": "주문 처리 흐름. 대기, 음성 입력, 추천, 작업 전달, 작업 루프, 검증, 완료 순서로 넘어갑니다."
+        "caption": "임무 흐름. 드론이 남쪽 유리 외벽을 옥상까지 훑어 화재 층을 보고하면 층을 나눠 두 대가 출동합니다. 로봇은 비상계단에서 계단참의 불을 끄며 올라가 맡은 층을 수색하고, 불을 끄고 사람의 위치를 알린 뒤 출입구로 돌아옵니다. 드론은 건물 밖에서 계속 지켜봅니다."
       },
       {
-        "id": "node-architecture",
+        "id": "state-machine",
         "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/node-architecture.jpg",
-        "width": 1524,
-        "height": 2048,
+        "src": "/projects/hotdog-mujoco/state-machine.png",
+        "width": 2000,
+        "height": 477,
         "section": "task",
         "wide": true,
-        "caption": "노드 구성도. 웹에서 넣은 주문은 Supabase를 거쳐 작업 관리 노드로 들어가고, 작업 관리 노드가 인식 노드와 로봇 제어 노드를 부릅니다."
+        "caption": "로봇 한 대의 임무 상태기계. 계단, 수색, 둘러보기, 접근, 소화, 복귀 상태를 오갑니다. 계단참에 불이 보이면 그 자리에서 끄고, 맡은 층을 모두 마치면 복귀합니다."
       },
       {
-        "id": "dataset-labeling",
+        "id": "mission-frames",
         "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/dataset-labeling.png",
-        "width": 1297,
-        "height": 972,
+        "src": "/projects/hotdog-mujoco/mission-frames.jpg",
+        "width": 1600,
+        "height": 600,
+        "section": "task",
+        "wide": true,
+        "caption": "한 임무의 장면들. 왼쪽 위부터 외벽을 훑는 드론, 로비로 들어선 Hotdog1, 지나가는 사람을 기다리는 Hotdog2, 불을 끄는 Hotdog2, Hotdog1의 Body 카메라로 본 불, 임무를 마치고 돌아온 두 대."
+      },
+      {
+        "id": "hotdog-parts",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/hotdog-parts.jpg",
+        "width": 1600,
+        "height": 900,
         "section": "action",
-        "caption": "Roboflow에서 라벨링을 마친 이미지 목록. 견과류마다 외곽을 따라 종류별 색으로 표시했고, 떨어져 있는 장면과 붙어 있는 장면을 함께 담았습니다."
+        "wide": true,
+        "caption": "Hotdog. Unitree Go2에 물탱크, 팬·틸트 물대포, 라이다, IMU, Body 카메라를 붙였습니다."
       },
       {
-        "id": "detection-samples-obb",
+        "id": "drone-parts",
         "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/detection-samples-obb.jpg",
-        "width": 1920,
+        "src": "/projects/hotdog-mujoco/drone-parts.jpg",
+        "width": 1608,
+        "height": 700,
+        "section": "action",
+        "wide": true,
+        "caption": "정찰 드론. Skydio X2에 앞 카메라와 아래 카메라를 붙였습니다. 카메라는 모양이 없어 자리를 파란 동그라미로 표시했습니다."
+      },
+      {
+        "id": "props-catalog",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/props-catalog.jpg",
+        "width": 1400,
+        "height": 1820,
+        "section": "action",
+        "caption": "소품을 종류마다 하나씩 그려 늘어놓은 그림(이름은 한국어). 가구는 지도에서 길을 막고 카메라와 물줄기를 가리며, 상자는 밀리는 물체입니다."
+      },
+      {
+        "id": "ember",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/ember.jpg",
+        "width": 1600,
+        "height": 397,
+        "section": "action",
+        "wide": true,
+        "caption": "같은 불의 HP가 줄어드는 모습. 불꽃 갈래가 하나씩 사라지고, 꺼진 자리에는 그을음만 남습니다."
+      },
+      {
+        "id": "fire-big",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/fire-big.jpg",
+        "width": 1280,
         "height": 720,
         "section": "action",
-        "wide": true,
-        "caption": "회전 박스 모델의 테스트 예측. 박스가 견과류의 방향을 따라 기울고, 붙어 있는 알도 하나씩 나뉩니다. 윗줄은 학습에 쓰지 않은 촬영분입니다."
+        "caption": "천장까지 닿는 큰불. 보통 불보다 HP가 커서 물을 더 오래 쏴야 꺼집니다."
       },
       {
-        "id": "perception-pipeline",
+        "id": "fire-stair",
         "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/perception-pipeline.jpg",
-        "width": 2048,
-        "height": 521,
+        "src": "/projects/hotdog-mujoco/fire-stair.jpg",
+        "width": 1280,
+        "height": 720,
+        "section": "action",
+        "caption": "계단참의 불. 반 층 위에 있어서 계단 앞에 서서 위로 쏘아 끕니다."
+      },
+      {
+        "id": "people-kinds",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/people-kinds.jpg",
+        "width": 1600,
+        "height": 461,
         "section": "action",
         "wide": true,
-        "caption": "인식 파이프라인. 컬러 영상에서 회전 박스를 검출해 중복을 정리하고, 깊이와 Hand-Eye 변환으로 로봇 기준 좌표와 집는 각도를 구합니다."
+        "caption": "사람의 모습. 왼쪽부터 서 있는 사람, 쓰러진 사람, 층 안을 돌아다니는 사람, 옥상에서 손을 흔드는 사람."
       },
       {
-        "id": "robodk-safety-zone",
-        "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/robodk-safety-zone.jpg",
-        "width": 800,
-        "height": 413,
-        "section": "action",
-        "caption": "RoboDK에 로봇과 작업대를 올려 작업 영역을 확인했습니다. 붉은 상자가 위험 구역입니다."
-      },
-      {
-        "id": "task-manager-flow",
-        "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/task-manager-flow.jpg",
-        "width": 2048,
-        "height": 446,
-        "section": "action",
-        "wide": true,
-        "caption": "작업 관리자의 흐름. 주문을 큐에 넣고, 상태 머신이 검출, 대상 선택, 집어 옮기기, 재시도 정책을 차례로 부릅니다."
-      },
-      {
-        "id": "cluster-gap",
-        "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/cluster-gap.jpg",
-        "width": 1407,
-        "height": 768,
-        "section": "action",
-        "caption": "두 회전 박스 사이의 간격. 간격이 기준에 못 미치면 붙어 있는 것으로 판정합니다."
-      },
-      {
-        "id": "cluster-entry-point",
-        "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/cluster-entry-point.jpg",
-        "width": 1024,
-        "height": 559,
-        "section": "action",
-        "caption": "진입점 고르기. 이웃 견과류가 막고 있는 쪽을 피해 그리퍼를 수직으로 내립니다."
-      },
-      {
-        "id": "cluster-push-demo",
+        "id": "people-evacuate",
         "type": "clip",
-        "src": "/projects/voice-nut-pick-and-place/cluster-push-demo.mp4",
-        "poster": "/projects/voice-nut-pick-and-place/cluster-push-demo.jpg",
-        "width": 960,
-        "height": 540,
+        "src": "/projects/hotdog-mujoco/people-evacuate.mp4",
+        "poster": "/projects/hotdog-mujoco/people-evacuate.jpg",
+        "width": 720,
+        "height": 406,
         "section": "action",
-        "wide": true,
-        "caption": "군집 판정과 밀어서 분리의 실제 예시 영상. 붙어 있는 견과류를 그리퍼를 닫은 채 밀어 떼어 놓은 뒤, 하나씩 집어 컨베이어 위에 내려놓습니다."
+        "caption": "대피. 위층에서 내려온 사람이 출입구로 나옵니다. 아래 계단에 불이 없으면 이렇게 내려가 인도에 모이고, 막혔으면 옥상으로 올라갑니다."
       },
       {
-        "id": "refill-pick",
+        "id": "smoke-window",
         "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/refill-pick.jpg",
-        "width": 640,
-        "height": 360,
+        "src": "/projects/hotdog-mujoco/smoke-window.jpg",
+        "width": 1280,
+        "height": 720,
         "section": "action",
-        "caption": "보충 집기 시연. 다시 세어 개수가 모자라면 같은 종류를 다시 집습니다."
+        "caption": "불이 난 층의 창틈에서 새는 연기. 드론이 밖에서 보는 단서입니다."
       },
       {
-        "id": "verification-flow",
-        "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/verification-flow.jpg",
-        "width": 2048,
-        "height": 337,
-        "section": "action",
-        "wide": true,
-        "caption": "집은 뒤의 검증. 전체를 다시 검출해 목표 종류의 개수가 줄었는지 보고, 줄지 않았으면 재시도 정책으로 넘깁니다."
-      },
-      {
-        "id": "web-ui-idle-and-working",
-        "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/web-ui-idle-and-working.jpg",
-        "width": 2020,
+        "id": "train-stages",
+        "type": "clip",
+        "src": "/projects/hotdog-mujoco/train-stages.mp4",
+        "poster": "/projects/hotdog-mujoco/train-stages.jpg",
+        "width": 1280,
         "height": 480,
         "section": "action",
         "wide": true,
-        "caption": "웹 화면. 왼쪽은 호출어를 기다리는 대기 화면이고, 오른쪽은 로봇이 동작하는 동안 주문 문장과 추천 조합, 지금 집는 견과류를 보여 주는 화면입니다."
+        "caption": "학습 도중 저장된 체크포인트를 학습 전부터 최종까지 차례로 돌린 모습. 왼쪽은 울퉁불퉁한 바닥, 오른쪽은 오르는 계단이고 모두 같은 전진 명령을 받습니다. 초반 정책은 여러 대가 넘어지고, 최종 정책은 한 대도 넘어지지 않습니다."
       },
       {
-        "id": "web-ui-nut-themes",
-        "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/web-ui-nut-themes.jpg",
-        "width": 1800,
-        "height": 1040,
+        "id": "stairs-stages",
+        "type": "clip",
+        "src": "/projects/hotdog-mujoco/stairs-stages.mp4",
+        "poster": "/projects/hotdog-mujoco/stairs-stages.jpg",
+        "width": 1440,
+        "height": 540,
         "section": "action",
         "wide": true,
-        "caption": "지금 집는 견과류의 종류에 따라 화면의 지형과 색이 바뀝니다."
+        "caption": "건물 계단과 거의 같은 단 높이의 학습 계단. 왼쪽부터 학습 초반, 중반, 최종 정책이고, 같은 시간 동안 최종 정책만 계단을 다 오릅니다."
       },
       {
-        "id": "inventory-logs",
+        "id": "rl-curves",
         "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/inventory-logs.png",
-        "width": 1646,
-        "height": 787,
+        "src": "/projects/hotdog-mujoco/rl-curves.png",
+        "width": 2000,
+        "height": 973,
         "section": "action",
         "wide": true,
-        "caption": "Supabase의 재고 변경 이력. 집기에 성공할 때마다 한 행이 쌓이고, 처음 집은 것과 검증 단계에서 다시 집은 것이 사유로 구분됩니다."
+        "caption": "텐서보드 기록에서 뽑은 학습 곡선. 가로축은 갱신 횟수이고 점선부터가 진행 보상을 더한 이어 학습입니다. 초반의 골은 학습이 한 번 끊겨 체크포인트에서 이어 간 자리입니다."
       },
       {
-        "id": "conveyor-event-gate",
+        "id": "rl-terrain",
         "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/conveyor-event-gate.jpg",
-        "width": 2048,
-        "height": 507,
+        "src": "/projects/hotdog-mujoco/rl-terrain.png",
+        "width": 1950,
+        "height": 1092,
         "section": "action",
         "wide": true,
-        "caption": "컨베이어 이벤트 게이트. 로봇이 내려놓는 자리 안에 있고 그리퍼가 열렸을 때만 컨베이어를 정해진 시간 동안 돌립니다."
+        "caption": "위에서 본 학습 지형. 열은 지형 종류(평지, 울퉁불퉁한 바닥, 오르는 계단, 내려가는 계단)이고 행은 난이도입니다. 명령대로 갔어야 할 거리의 대부분을 가면 어려운 칸으로, 절반도 못 가면 쉬운 칸으로 옮깁니다."
       },
       {
-        "id": "detection-aabb-per-class",
+        "id": "building-stairs",
+        "type": "clip",
+        "src": "/projects/hotdog-mujoco/building-stairs.mp4",
+        "poster": "/projects/hotdog-mujoco/building-stairs.jpg",
+        "width": 960,
+        "height": 540,
+        "section": "action",
+        "caption": "학습한 정책으로 건물의 비상계단을 한 층 오르는 Hotdog."
+      },
+      {
+        "id": "building-walk",
+        "type": "clip",
+        "src": "/projects/hotdog-mujoco/building-walk.mp4",
+        "poster": "/projects/hotdog-mujoco/building-walk.jpg",
+        "width": 960,
+        "height": 540,
+        "section": "action",
+        "caption": "로비에서 서 있기, 앞, 뒤, 옆, 제자리 회전 명령을 차례로 따르는 모습."
+      },
+      {
+        "id": "height-scan",
         "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/detection-aabb-per-class.jpg",
-        "width": 1200,
+        "src": "/projects/hotdog-mujoco/height-scan.jpg",
+        "width": 1280,
         "height": 720,
-        "section": "result",
-        "caption": "첫 모델(축 정렬 박스)의 종류별 테스트 지표. 캐슈넛 재현율이 다른 종류에 못 미쳤습니다."
+        "section": "action",
+        "caption": "계단을 오르는 동안 정책이 보는 발밑 높이 스캔(하늘색 점)."
       },
       {
-        "id": "detection-obb-per-class",
+        "id": "hotdog-pipeline",
         "type": "image",
-        "src": "/projects/voice-nut-pick-and-place/detection-obb-per-class.jpg",
-        "width": 1200,
+        "src": "/projects/hotdog-mujoco/hotdog-pipeline.jpg",
+        "width": 1600,
+        "height": 984,
+        "section": "action",
+        "wide": true,
+        "caption": "Hotdog의 Body 카메라 한 장이 감지 결과가 되는 순서. 컬러 그림, 세그멘테이션(불 빨강, 연기 회색, 사람 파랑), 깊이를 잰 픽셀, 상자와 거리."
+      },
+      {
+        "id": "hotdog-detect",
+        "type": "clip",
+        "src": "/projects/hotdog-mujoco/hotdog-detect.mp4",
+        "poster": "/projects/hotdog-mujoco/hotdog-detect.jpg",
+        "width": 800,
+        "height": 450,
+        "section": "action",
+        "caption": "불로 다가가는 Hotdog2의 Body 카메라. 상자 위 숫자가 거리이고 빨강은 불, 회색은 연기, 파랑은 사람입니다. 가까이 가서 물을 쏩니다."
+      },
+      {
+        "id": "lidar",
+        "type": "clip",
+        "src": "/projects/hotdog-mujoco/lidar.mp4",
+        "poster": "/projects/hotdog-mujoco/lidar.jpg",
+        "width": 720,
+        "height": 456,
+        "section": "action",
+        "caption": "화재 층을 걷는 Hotdog1의 라이다. 하늘색 선이 광선이고 파란 점이 맞은 곳입니다."
+      },
+      {
+        "id": "detections",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/detections.jpg",
+        "width": 1600,
+        "height": 601,
+        "section": "action",
+        "wide": true,
+        "caption": "여러 자리에서 본 감지 결과."
+      },
+      {
+        "id": "drone-pipeline",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/drone-pipeline.jpg",
+        "width": 1600,
+        "height": 970,
+        "section": "action",
+        "wide": true,
+        "caption": "드론 앞 카메라. 세그멘테이션은 반투명한 유리도 불투명하게 그립니다. 유리를 넣고 그리면 유리가 화면을 덮어 창밖 연기만 보이고, 유리를 빼고 그리면 안의 불, 연기, 사람이 보입니다."
+      },
+      {
+        "id": "drone-detect",
+        "type": "clip",
+        "src": "/projects/hotdog-mujoco/drone-detect.mp4",
+        "poster": "/projects/hotdog-mujoco/drone-detect.jpg",
+        "width": 960,
+        "height": 540,
+        "section": "action",
+        "caption": "정찰 중인 드론의 카메라. 남쪽 외벽을 따라 올라가는 앞 카메라, 옥상의 사람을 내려다보는 아래 카메라, 내려오는 앞 카메라 순서입니다. 상자에 종류, 층, 거리가 적힙니다."
+      },
+      {
+        "id": "drone-outside",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/drone-outside.jpg",
+        "width": 1280,
         "height": 720,
+        "section": "action",
+        "caption": "불이 난 층 앞을 올라가는 정찰 드론."
+      },
+      {
+        "id": "drone-scan",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/drone-scan.jpg",
+        "width": 1600,
+        "height": 601,
+        "section": "action",
+        "wide": true,
+        "caption": "정찰 중 드론 카메라에 잡힌 장면들. 올라가며 본 화재 층, 아래 카메라로 본 옥상, 내려오며 본 화재 층, 정찰을 마치고 지켜보는 자리에서 본 건물."
+      },
+      {
+        "id": "water-jet",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/water-jet.jpg",
+        "width": 1600,
+        "height": 450,
+        "section": "action",
+        "wide": true,
+        "caption": "불을 끄는 Hotdog1(추적 카메라). 물 구슬이 포물선으로 날아가 불에 맞습니다. 오른쪽은 꺼지기 직전입니다."
+      },
+      {
+        "id": "fire-extinguish",
+        "type": "clip",
+        "src": "/projects/hotdog-mujoco/fire-extinguish.mp4",
+        "poster": "/projects/hotdog-mujoco/fire-extinguish.jpg",
+        "width": 800,
+        "height": 450,
+        "section": "action",
+        "caption": "방 문 앞에서 불 하나를 끄는 Hotdog1. 물은 노즐에서 나가는 구슬이고, 불의 부피에 들어간 구슬만큼 HP가 줄어듭니다. 벽이나 가구에 먼저 닿은 구슬은 튀고 맙니다."
+      },
+      {
+        "id": "team-split",
+        "type": "clip",
+        "src": "/projects/hotdog-mujoco/team-split.mp4",
+        "poster": "/projects/hotdog-mujoco/team-split.jpg",
+        "width": 1280,
+        "height": 360,
+        "section": "action",
+        "wide": true,
+        "caption": "같은 시각에 서로 다른 층에서 각자 불을 끄는 Hotdog1과 Hotdog2(추적 카메라)."
+      },
+      {
+        "id": "two-go2",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/two-go2.jpg",
+        "width": 1600,
+        "height": 903,
+        "section": "action",
+        "wide": true,
+        "caption": "두 대의 임무. 출입구 앞에 나란히 선 두 대와 이착륙장의 드론, Hotdog1이 계단을 오르는 동안 로비에서 차례를 기다리는 Hotdog2, 같은 순간에 각자 맡은 층에서 불을 끄는 두 대."
+      },
+      {
+        "id": "people-wait",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/people-wait.jpg",
+        "width": 1600,
+        "height": 902,
+        "section": "action",
+        "wide": true,
+        "caption": "사람이 지나가기를 기다리는 Hotdog2, 비상계단을 내려가는 사람들, 건물 밖과 옥상에 모인 사람들."
+      },
+      {
+        "id": "hud-annotated",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/hud-annotated.jpg",
+        "width": 1600,
+        "height": 900,
+        "section": "action",
+        "wide": true,
+        "caption": "Hotdog1을 고른 Web HUD. 빨간 동그라미는 누르는 것이고 파란 박스는 읽기만 하는 것입니다. 번호의 뜻은 [README의 표](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/README.md#8-관제-화면-web-hud)에 있습니다."
+      },
+      {
+        "id": "hud-tour",
+        "type": "clip",
+        "src": "/projects/hotdog-mujoco/hud-tour.mp4",
+        "poster": "/projects/hotdog-mujoco/hud-tour.jpg",
+        "width": 1280,
+        "height": 772,
+        "section": "action",
+        "wide": true,
+        "caption": "버튼을 차례로 누르는 HUD 투어. 임무 개시, 카메라 탭, 유닛 선택 버튼, 층 탭, 따라가기, 일시정지와 계속을 누릅니다. 누를 자리의 빨간 테두리와 아래의 캡션 바는 영상에 덧붙인 것입니다."
+      },
+      {
+        "id": "hud-buttons",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/hud-buttons.jpg",
+        "width": 1728,
+        "height": 364,
+        "section": "action",
+        "wide": true,
+        "caption": "유닛 토글 버튼과 팀 버튼의 레이블은 상태에 따라 바뀝니다. 위부터 시작 전, 진행 중, 임무가 끝난 뒤."
+      },
+      {
+        "id": "hud-scout",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/hud-scout.jpg",
+        "width": 1600,
+        "height": 900,
+        "section": "action",
+        "caption": "정찰 중에 드론을 고른 화면. 앞 카메라에 창 너머의 불, 연기, 사람이 상자로 보이고, 알림 리스트에 드론이 본 것이 쌓입니다. 로봇들은 층을 나눌 때까지 맨 아래층에서 기다립니다."
+      },
+      {
+        "id": "hud-drone",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/hud-drone.jpg",
+        "width": 1600,
+        "height": 900,
+        "section": "action",
+        "caption": "드론을 고르면 상태 바, 센서 타일, 카메라 탭이 드론의 것으로 바뀝니다."
+      },
+      {
+        "id": "hud-fight",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/hud-fight.jpg",
+        "width": 1600,
+        "height": 900,
+        "section": "action",
+        "caption": "Hotdog1이 로비의 큰불을 끄는 동안에는 오른쪽 타깃 패널에 불의 번호, 거리, HP 바가 나타납니다. 지도에는 겨눈 불을 두른 흰 점선 원과 물줄기 선이 보입니다."
+      },
+      {
+        "id": "hud-alert",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/hud-alert.jpg",
+        "width": 1600,
+        "height": 900,
+        "section": "action",
+        "caption": "알림을 드론의 것만 남기고 한 줄을 누른 화면. 지도가 그 층으로 바뀌고 그 자리에 흰 원이 퍼집니다. 누른 줄의 빨간 테두리는 그림에 덧그린 것입니다."
+      },
+      {
+        "id": "distance-error",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/distance-error.png",
+        "width": 1755,
+        "height": 1120,
         "section": "result",
-        "caption": "회전 박스 모델의 종류별 테스트 지표. 캐슈넛 재현율이 다른 종류와 비슷한 수준으로 올라왔습니다."
+        "wide": true,
+        "caption": "감지기가 어림한 거리와 정답 거리. 회색 선 위에 있으면 맞은 것이고, 윗줄이 Hotdog, 아랫줄이 드론입니다. 불과 사람은 선에 붙고 연기는 선에서 벗어납니다."
+      },
+      {
+        "id": "team-map",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/team-map.png",
+        "width": 2088,
+        "height": 704,
+        "section": "result",
+        "wide": true,
+        "caption": "화재 층 두 곳에서 두 대가 지나간 길. 한 층은 Hotdog2가, 다른 층은 Hotdog1이 맡았습니다."
+      },
+      {
+        "id": "hud-done",
+        "type": "image",
+        "src": "/projects/hotdog-mujoco/hud-done.jpg",
+        "width": 1600,
+        "height": 900,
+        "section": "result",
+        "wide": true,
+        "caption": "임무를 마친 뒤의 HUD. 두 대가 출입구로 돌아왔고, 찾은 불의 수와 끈 불의 수가 같습니다. 맨 아래 줄은 시뮬레이터가 아는 정답입니다."
       }
     ]
   },
@@ -1555,6 +1850,435 @@
   },
   {
     "no": 9,
+    "slug": "voice-nut-pick-and-place",
+    "sector": "physical-ai",
+    "featured": true,
+    "icon": "🥜",
+    "thumbnail": "/projects/voice-nut-pick-and-place/thumbnail.jpg",
+    "category": "두산로보틱스 ROKEY 부트캠프",
+    "role": "",
+    "title": "음성 주문 견과류 Pick & Place 협동로봇 시스템",
+    "summary": "말로 주문하면 협동로봇이 견과류를 종류별로 집어 컨베이어로 내보내고 완료를 알려 주는 ROS 2 시스템으로, 음성 대화와 인식, 로봇 제어를 하나로 묶었습니다.",
+    "periodStart": "2026-04",
+    "periodEnd": "2026-05",
+    "softSkills": [
+      "원인 분석",
+      "협업",
+      "인터페이스 조율"
+    ],
+    "hardSkills": [
+      "ROS 2 Humble",
+      "Python",
+      "YOLOv8-OBB",
+      "Intel RealSense",
+      "Doosan M0609",
+      "OnRobot RG2 (Modbus TCP)",
+      "Arduino",
+      "React + Vite + Three.js",
+      "Supabase",
+      "OpenAI Whisper · GPT-4o",
+      "ElevenLabs TTS",
+      "Docker",
+      "RoboDK"
+    ],
+    "competencies": [
+      "회전 박스 검출과 다중 프레임 융합",
+      "검출 모델 비교 실험과 선택",
+      "Hand-Eye 기반 3D 좌표 변환",
+      "모션 시퀀스와 작업 영역 가드",
+      "군집 분리 밀기와 개수 재확인 보충",
+      "음성 대화 파이프라인(호출어·STT·LLM·TTS)",
+      "실시간 DB 세션과 재고 차감",
+      "컨베이어 연동"
+    ],
+    "situation": "사람 없이 운영하는 견과류 디스펜서를 기획했습니다. 키오스크나 오피스 라운지, 헬스장 자판기 같은 자리에서 사용자의 직업과 포만감에 맞는 조합을 내주는 장치입니다. 다루는 견과류는 아몬드, 캐슈넛, 피스타치오, 호두로, 작고 서로 비슷한 데다 방향이 제각각이고 붙어 있을 때가 많습니다. 축 정렬 박스로는 어느 방향으로 집어야 할지 알 수 없었고, 붙어 있는 알은 그리퍼 손가락이 옆 알을 건드려 놓치기 쉬웠습니다. 로봇이 움직이는 동안 찍힌 영상으로 좌표를 계산하면 빗나갔고, 옮기다 떨어뜨려도 성공으로 끝나는 조용한 실패도 있었습니다. 자유롭게 말한 주문을 로봇이 수행할 수 있는 수량으로 바꾸는 일도 필요했습니다.",
+    "task": "주문 접수부터 완료 안내까지를 실제 로봇 위에서 ROS 2 시스템 하나로 돌리고, 주문한 종류와 개수를 정확히 맞춰 내보내야 했습니다. 대화는 호출어, 직업 질문, 포만감 질문, 조합 추천 순서로 잡았고, 추천한 조합이 그대로 로봇의 작업 목록이 되게 했습니다. 정밀한 집기와 음성 인식, 언어 모델, 영상 인식을 한 시연으로 묶으면서, 나중에 품목을 늘릴 수 있는 구조를 갖추려 했습니다.",
+    "actions": [
+      "TCP 좌표가 붙은 이미지를 모아 검출 모델을 학습. 축 정렬 박스 모델은 집는 각도를 따로 계산해야 하고 붙은 견과류를 한 박스로 묶어, 회전 박스 모델(YOLOv8-OBB)로 전환",
+      "혼동 행렬에서 캐슈넛이 다른 종류나 배경과 섞이는 것을 확인하고, 캐슈넛 비중을 높인 혼합 장면을 추가로 촬영해 데이터 보강",
+      "더 큰 모델도 학습해 비교했고, 정밀도 차이가 작아 가볍고 학습이 빠른 모델을 운영 모델로 선택. 잘못 집는 일을 줄이려고 신뢰도 임계값은 보수적으로 설정",
+      "여러 프레임의 검출을 융합해 중심, 크기, 각도를 안정화하고, 요청 이후에 찍힌 프레임만 쓰도록 인식을 요청-응답 방식으로 재설계",
+      "회전 박스 안쪽 깊이의 중앙값, 핀홀 역투영, Hand-Eye 행렬로 베이스 좌표를 구하고, 그리퍼가 짧은 축을 가로질러 잡도록 각도를 맞춘 뒤 종류별 보정값 적용",
+      "접근부터 복귀까지의 모션 시퀀스와 Modbus TCP 그리퍼 제어를 구현하고, 움직이기 전에 작업 영역을 검사. RoboDK에 로봇과 작업대를 올려 작업 영역과 위험 구역 확인",
+      "두 회전 박스 사이의 간격으로 붙어 있는지 판정하고, 이웃이 막지 않는 쪽으로 내려가 그리퍼를 닫은 채 밀어 떼어 놓는 군집 분리 구현",
+      "면적이 큰 것부터 집고, 작업 전후 개수를 비교해 모자란 만큼 다시 집는 검증과 보충 정책 구현",
+      "브라우저에서 호출어, 녹음, 전사, LLM 분석, 음성 합성으로 이어지는 음성 대화 구현. 직업과 포만감을 물어 조합과 양을 추천하고, 답을 알아듣지 못하면 임의로 고른 조합이나 보통 양으로 진행하며, 모델 출력은 허용 목록으로 검증",
+      "로봇의 진행 단계를 실시간으로 보여 주고 지금 집는 견과류에 따라 색이 바뀌는 3D 웹 화면 구현. 화면에는 핵심 정보만 두고 추천 이유는 음성으로 안내",
+      "웹과 로봇이 Supabase의 같은 행을 읽고 쓰는 실시간 세션과 재고를 차감하는 RPC 구현",
+      "Arduino 스텝모터 컨베이어를 토픽으로 구동하고, 로봇이 내려놓는 자리에서 그리퍼를 열었을 때만 돌도록 연동",
+      "launch, 공유 설정, mock·real 전환을 구성하고, 검출 노드는 Docker 컨테이너에서 실행",
+      "실행기 교착, QoS 불일치, 이동 중 프레임 같은 문제를 어떻게 풀었는지 문서로 남김"
+    ],
+    "results": [
+      "검출 모델이 테스트 세트에서 높은 정확도 기록",
+      "회전 박스 모델로 바꾼 뒤 캐슈넛 재현율이 올라갔고, 집는 각도를 모델 출력에서 바로 얻음",
+      "음성 주문부터 집기, 컨베이어, 완료 표시까지 실제 로봇으로 통합 시연",
+      "견과류를 종류마다 집어 옮기는 장면, 모자란 만큼 다시 집는 보충, 붙은 견과류를 밀어 떼는 군집 분리를 실제 로봇 영상으로 발표",
+      "단위 테스트 대부분과 웹 타입 검사, 빌드 통과",
+      "재고 부족 알림, 종류와 크기에 따라 달라지는 보정, 노드별 컨테이너 분리를 다음 단계로 정리"
+    ],
+    "competency": "인식 정확도는 영상을 찍은 시점과 로봇 자세를 맞추는 데서 갈린다는 것을 배웠고, ROS 2 실행기와 QoS 문제는 원인부터 짚어 분석하게 되었습니다. 검출 모델을 고를 때는 정확도와 함께 학습 시간, 모델 크기, 뒤 단계의 후처리 부담을 같이 놓고 판단했습니다.",
+    "links": {
+      "repo": "https://github.com/jinw00ch01/ROKEY7_SECOND_PROJECT",
+      "video": "https://youtu.be/r4ntO0uRgcE"
+    },
+    "media": [
+      {
+        "id": "gripper-over-nuts",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/gripper-over-nuts.jpg",
+        "width": 800,
+        "height": 450,
+        "section": "situation",
+        "caption": "작업판 위의 견과류와 그리퍼. 알이 작고 방향이 제각각이라 집는 각도를 알아야 합니다."
+      },
+      {
+        "id": "detection-overlap-error",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/detection-overlap-error.jpg",
+        "width": 519,
+        "height": 286,
+        "section": "situation",
+        "caption": "붙어 있는 견과류의 검출 화면. 박스가 겹치고 신뢰도가 낮은 검출이 섞여 나옵니다."
+      },
+      {
+        "id": "workspace",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/workspace.jpg",
+        "width": 1200,
+        "height": 900,
+        "section": "task",
+        "caption": "장비 구성. 협동로봇과 그리퍼, 그리퍼에 단 카메라, 작업판, 컨베이어가 한 작업대에 놓여 있습니다."
+      },
+      {
+        "id": "system-architecture",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/system-architecture.jpg",
+        "width": 1800,
+        "height": 835,
+        "section": "task",
+        "wide": true,
+        "caption": "시스템 구성도. 웹 화면과 로봇은 Supabase를 사이에 두고 이어지고, 검출 모델은 Docker 컨테이너에서 돕니다."
+      },
+      {
+        "id": "service-flow-timeline",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/service-flow-timeline.png",
+        "width": 1500,
+        "height": 647,
+        "section": "task",
+        "wide": true,
+        "caption": "주문 처리 흐름. 대기, 음성 입력, 추천, 작업 전달, 작업 루프, 검증, 완료 순서로 넘어갑니다."
+      },
+      {
+        "id": "node-architecture",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/node-architecture.jpg",
+        "width": 1524,
+        "height": 2048,
+        "section": "task",
+        "wide": true,
+        "caption": "노드 구성도. 웹에서 넣은 주문은 Supabase를 거쳐 작업 관리 노드로 들어가고, 작업 관리 노드가 인식 노드와 로봇 제어 노드를 부릅니다."
+      },
+      {
+        "id": "dataset-labeling",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/dataset-labeling.png",
+        "width": 1297,
+        "height": 972,
+        "section": "action",
+        "caption": "Roboflow에서 라벨링을 마친 이미지 목록. 견과류마다 외곽을 따라 종류별 색으로 표시했고, 떨어져 있는 장면과 붙어 있는 장면을 함께 담았습니다."
+      },
+      {
+        "id": "detection-samples-obb",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/detection-samples-obb.jpg",
+        "width": 1920,
+        "height": 720,
+        "section": "action",
+        "wide": true,
+        "caption": "회전 박스 모델의 테스트 예측. 박스가 견과류의 방향을 따라 기울고, 붙어 있는 알도 하나씩 나뉩니다. 윗줄은 학습에 쓰지 않은 촬영분입니다."
+      },
+      {
+        "id": "perception-pipeline",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/perception-pipeline.jpg",
+        "width": 2048,
+        "height": 521,
+        "section": "action",
+        "wide": true,
+        "caption": "인식 파이프라인. 컬러 영상에서 회전 박스를 검출해 중복을 정리하고, 깊이와 Hand-Eye 변환으로 로봇 기준 좌표와 집는 각도를 구합니다."
+      },
+      {
+        "id": "robodk-safety-zone",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/robodk-safety-zone.jpg",
+        "width": 800,
+        "height": 413,
+        "section": "action",
+        "caption": "RoboDK에 로봇과 작업대를 올려 작업 영역을 확인했습니다. 붉은 상자가 위험 구역입니다."
+      },
+      {
+        "id": "task-manager-flow",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/task-manager-flow.jpg",
+        "width": 2048,
+        "height": 446,
+        "section": "action",
+        "wide": true,
+        "caption": "작업 관리자의 흐름. 주문을 큐에 넣고, 상태 머신이 검출, 대상 선택, 집어 옮기기, 재시도 정책을 차례로 부릅니다."
+      },
+      {
+        "id": "cluster-gap",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/cluster-gap.jpg",
+        "width": 1407,
+        "height": 768,
+        "section": "action",
+        "caption": "두 회전 박스 사이의 간격. 간격이 기준에 못 미치면 붙어 있는 것으로 판정합니다."
+      },
+      {
+        "id": "cluster-entry-point",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/cluster-entry-point.jpg",
+        "width": 1024,
+        "height": 559,
+        "section": "action",
+        "caption": "진입점 고르기. 이웃 견과류가 막고 있는 쪽을 피해 그리퍼를 수직으로 내립니다."
+      },
+      {
+        "id": "cluster-push-demo",
+        "type": "clip",
+        "src": "/projects/voice-nut-pick-and-place/cluster-push-demo.mp4",
+        "poster": "/projects/voice-nut-pick-and-place/cluster-push-demo.jpg",
+        "width": 960,
+        "height": 540,
+        "section": "action",
+        "wide": true,
+        "caption": "군집 판정과 밀어서 분리의 실제 예시 영상. 붙어 있는 견과류를 그리퍼를 닫은 채 밀어 떼어 놓은 뒤, 하나씩 집어 컨베이어 위에 내려놓습니다."
+      },
+      {
+        "id": "refill-pick",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/refill-pick.jpg",
+        "width": 640,
+        "height": 360,
+        "section": "action",
+        "caption": "보충 집기 시연. 다시 세어 개수가 모자라면 같은 종류를 다시 집습니다."
+      },
+      {
+        "id": "verification-flow",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/verification-flow.jpg",
+        "width": 2048,
+        "height": 337,
+        "section": "action",
+        "wide": true,
+        "caption": "집은 뒤의 검증. 전체를 다시 검출해 목표 종류의 개수가 줄었는지 보고, 줄지 않았으면 재시도 정책으로 넘깁니다."
+      },
+      {
+        "id": "web-ui-idle-and-working",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/web-ui-idle-and-working.jpg",
+        "width": 2020,
+        "height": 480,
+        "section": "action",
+        "wide": true,
+        "caption": "웹 화면. 왼쪽은 호출어를 기다리는 대기 화면이고, 오른쪽은 로봇이 동작하는 동안 주문 문장과 추천 조합, 지금 집는 견과류를 보여 주는 화면입니다."
+      },
+      {
+        "id": "web-ui-nut-themes",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/web-ui-nut-themes.jpg",
+        "width": 1800,
+        "height": 1040,
+        "section": "action",
+        "wide": true,
+        "caption": "지금 집는 견과류의 종류에 따라 화면의 지형과 색이 바뀝니다."
+      },
+      {
+        "id": "inventory-logs",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/inventory-logs.png",
+        "width": 1646,
+        "height": 787,
+        "section": "action",
+        "wide": true,
+        "caption": "Supabase의 재고 변경 이력. 집기에 성공할 때마다 한 행이 쌓이고, 처음 집은 것과 검증 단계에서 다시 집은 것이 사유로 구분됩니다."
+      },
+      {
+        "id": "conveyor-event-gate",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/conveyor-event-gate.jpg",
+        "width": 2048,
+        "height": 507,
+        "section": "action",
+        "wide": true,
+        "caption": "컨베이어 이벤트 게이트. 로봇이 내려놓는 자리 안에 있고 그리퍼가 열렸을 때만 컨베이어를 정해진 시간 동안 돌립니다."
+      },
+      {
+        "id": "detection-aabb-per-class",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/detection-aabb-per-class.jpg",
+        "width": 1200,
+        "height": 720,
+        "section": "result",
+        "caption": "첫 모델(축 정렬 박스)의 종류별 테스트 지표. 캐슈넛 재현율이 다른 종류에 못 미쳤습니다."
+      },
+      {
+        "id": "detection-obb-per-class",
+        "type": "image",
+        "src": "/projects/voice-nut-pick-and-place/detection-obb-per-class.jpg",
+        "width": 1200,
+        "height": 720,
+        "section": "result",
+        "caption": "회전 박스 모델의 종류별 테스트 지표. 캐슈넛 재현율이 다른 종류와 비슷한 수준으로 올라왔습니다."
+      }
+    ]
+  },
+  {
+    "no": 10,
+    "slug": "dacon-afda-dashcam",
+    "sector": "data-ml",
+    "featured": true,
+    "icon": "🚘",
+    "category": "공모전 · 경진대회",
+    "role": "개인 참가 · 방향 설정, AI 에이전트 운영, 제출 판단",
+    "title": "DACON AFDA 챌린지: 블랙박스 영상 고의사고 분석 AI",
+    "summary": "블랙박스 영상의 재촬영 여부, 충돌·끼어들기 시점, 자차 주행 상태를 판별하는 추론 코드를 만들고, 적은 제출 기회 안에서 한 번에 한 가지씩 바꿔 가며 점수를 올렸습니다.",
+    "periodStart": "2026-09",
+    "periodEnd": "2026-09",
+    "softSkills": [
+      "의사결정",
+      "실험 관리",
+      "회고"
+    ],
+    "hardSkills": [
+      "Python",
+      "PyTorch",
+      "MViTv2",
+      "ResNet18",
+      "Optical Flow",
+      "Docker"
+    ],
+    "competencies": [
+      "영상 분류",
+      "사고 시점 추정",
+      "규칙 기반과 학습 모델의 조합",
+      "오프라인 코드 제출",
+      "AI 에이전트 협업 운영"
+    ],
+    "situation": "충돌과 끼어들기는 시점과 방향을 함께 맞혀야 했습니다. 제출물은 인터넷이 끊긴 서버에서 제한 시간 안에 돌아가야 하는 코드와 가중치였고, 하루 제출 횟수도 정해져 있었습니다.",
+    "task": "세 과제를 하나의 추론 코드로 모두 풀고, 몇 번 안 되는 제출로 종합 점수를 끌어올려야 했습니다.",
+    "actions": [
+      "여러 대의 노트북에서 AI 코딩 에이전트에게 작업을 나눠 맡기고, 방향 결정과 제출, 일부 라벨링과 촬영은 직접 담당",
+      "주행 상태 분류에 정지 판별 헤드를 따로 추가",
+      "충돌 시점 추정을 학습 모델에서 화면 움직임이 급변하는 순간을 찾는 규칙으로 교체",
+      "점수가 떨어진 변경은 되돌리고, 실행 시간이 늘어난 원인은 비교 실험으로 찾아 수정"
+    ],
+    "results": [
+      "공개 리더보드 종합 점수를 처음보다 끌어올림",
+      "추론 실행 시간을 크게 단축",
+      "자체 검증이 실제 평가를 대표하지 못했다는 한계를 문서로 정리"
+    ],
+    "competency": "제출 기회가 적을 때는 한 번에 하나만 바꾸고 나빠지면 되돌리는 식으로 실험을 운영하게 됐습니다. AI 에이전트에게 일을 나눠 맡기고 그 결과를 검증하는 방식도 익혔습니다.",
+    "links": {
+      "repo": "https://github.com/jinw00ch01/Dacon_AFDA_Challenge"
+    }
+  },
+  {
+    "no": 11,
+    "slug": "blackbox-rag-chatbot",
+    "sector": "ai-llm",
+    "featured": true,
+    "icon": "🚗",
+    "thumbnail": "/projects/blackbox-rag-chatbot/thumbnail.jpg",
+    "category": "팀 프로젝트",
+    "role": "",
+    "title": "BlackBox: 도로교통 규정 RAG 챗봇",
+    "summary": "도로교통 규정에 관한 질문에 규정 문서에서 찾은 근거와 함께 답하는 RAG 챗봇입니다. Bedrock Knowledge Base 검색, 채팅 화면, Lambda 서버리스 API로 만들었습니다.",
+    "periodStart": "2025-11",
+    "periodEnd": "2025-12",
+    "softSkills": [
+      "협업",
+      "빠른 프로토타이핑"
+    ],
+    "hardSkills": [
+      "Python",
+      "FastAPI",
+      "AWS Bedrock Knowledge Base",
+      "AWS Lambda",
+      "boto3",
+      "React",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "competencies": [
+      "RAG",
+      "검색 근거 제시",
+      "채팅 UI",
+      "API 서버의 서버리스 전환"
+    ],
+    "situation": "도로교통 규정은 분량이 많고 조문 표현이 어려워, 일반 챗봇은 근거 없이 답하거나 틀린 답을 낼 수 있었습니다.",
+    "task": "모든 답에 규정 문서에서 찾은 근거를 붙이는 챗봇을, 백엔드와 채팅 화면까지 짧은 기간 안에 완성해야 했습니다.",
+    "actions": [
+      "규정 문서를 Bedrock Knowledge Base로 구성",
+      "질문을 받아 Knowledge Base를 검색하고 LLM 응답과 검색 결과를 함께 돌려주는 채팅 API 구현",
+      "React와 Tailwind CSS로 채팅 화면을 만들고 API와 연동",
+      "FastAPI 서버를 AWS Lambda 함수로 옮겨 서버리스로 전환"
+    ],
+    "results": [
+      "질문에 검색 근거를 붙여 답하는 챗봇이 동작"
+    ],
+    "competency": "Bedrock Knowledge Base에 규정 문서를 넣어 RAG를 꾸리는 방법을 익혔고, FastAPI 서버를 Lambda 함수로 옮겨 서버리스로 바꾸는 과정도 거쳤습니다.",
+    "links": {
+      "repo": "https://github.com/jinw00ch01/BlackBox"
+    }
+  },
+  {
+    "no": 12,
+    "slug": "spring-product-management",
+    "sector": "web",
+    "icon": "☕",
+    "thumbnail": "/projects/spring-product-management/thumbnail.jpg",
+    "category": "한성대학교 과목 프로젝트",
+    "role": "개인",
+    "title": "Spring Boot 상품 관리 (웹프레임워크 과목 기말 과제)",
+    "summary": "Spring Boot, Spring Security, JPA로 만든 상품 관리 웹 애플리케이션으로, 회원가입과 로그인이 있고 사용자 역할에 따라 접근할 수 있는 화면이 달라집니다.",
+    "periodStart": "2025-05",
+    "periodEnd": "2025-06",
+    "softSkills": [
+      "성실성"
+    ],
+    "hardSkills": [
+      "Java",
+      "Spring Boot",
+      "Spring Data JPA",
+      "Spring Security",
+      "Thymeleaf"
+    ],
+    "competencies": [
+      "역할 기반 접근 제어",
+      "회원가입",
+      "엔티티·리포지토리 설계"
+    ],
+    "situation": "웹프레임워크 과목의 기말 과제로 인증과 권한이 들어간 웹 애플리케이션을 만들어야 했습니다.",
+    "task": "구체적으로는 회원가입, 로그인, 그리고 권한에 따라 접근이 갈리는 상품 관리 화면과 관리자 화면이 필요했습니다.",
+    "actions": [
+      "User, Role, Product 엔티티와 JPA 리포지토리 설계",
+      "Spring Security로 로그인과 역할 기반 접근 제어, 접근 거부 처리 구현",
+      "상품 등록·수정 화면과 관리자용 사용자 목록 화면 구현"
+    ],
+    "results": [
+      "권한에 따라 접근이 나뉘는 상품 관리 웹 애플리케이션 완성"
+    ],
+    "competency": "Spring Security로 인증과 인가를 설정하고 JPA로 엔티티를 다루는 Spring의 기본기를 익혔습니다.",
+    "links": {
+      "repo": "https://github.com/jinw00ch01/WebFrameWork2_Final_Subject"
+    }
+  },
+  {
+    "no": 13,
     "slug": "fairy-pancake-workshop",
     "sector": "physical-ai",
     "featured": true,
@@ -1777,148 +2501,342 @@
     ]
   },
   {
-    "no": 10,
-    "slug": "dacon-afda-dashcam",
+    "no": 14,
+    "slug": "vessel-identification",
     "sector": "data-ml",
     "featured": true,
-    "icon": "🚘",
+    "icon": "🚢",
+    "thumbnail": "/projects/vessel-identification/thumbnail.jpg",
     "category": "공모전 · 경진대회",
-    "role": "개인 참가 · 방향 설정, AI 에이전트 운영, 제출 판단",
-    "title": "DACON AFDA 챌린지: 블랙박스 영상 고의사고 분석 AI",
-    "summary": "블랙박스 영상의 재촬영 여부, 충돌·끼어들기 시점, 자차 주행 상태를 판별하는 추론 코드를 만들고, 적은 제출 기회 안에서 한 번에 한 가지씩 바꿔 가며 점수를 올렸습니다.",
-    "periodStart": "2026-09",
-    "periodEnd": "2026-09",
+    "role": "개인 참가",
+    "title": "DACON 선박 식별 챌린지",
+    "summary": "표기가 제각각인 항만 입출항 기록을 표준 선박 카탈로그의 같은 선박과 짝짓는 코드 제출 대회에서, 후보 검색과 LambdaRank 랭킹을 나눈 파이프라인을 만들었습니다. 리더보드 점수를 한글과 라틴 정답 수로 푸는 진단 제출로 평가 데이터의 모양을 재 가며 점수를 올렸습니다.",
+    "periodStart": "2026-10",
+    "periodEnd": "2026-10",
     "softSkills": [
-      "의사결정",
+      "분석적 사고",
+      "검증 설계",
+      "가설 검증",
       "실험 관리",
-      "회고"
+      "문서화"
     ],
     "hardSkills": [
       "Python",
-      "PyTorch",
-      "MViTv2",
-      "ResNet18",
-      "Optical Flow",
-      "Docker"
+      "LightGBM LambdaRank",
+      "RapidFuzz",
+      "pandas",
+      "Levenshtein Distance",
+      "Unicode Normalization",
+      "Hugging Face Transformers"
     ],
     "competencies": [
-      "영상 분류",
-      "사고 시점 추정",
-      "규칙 기반과 학습 모델의 조합",
-      "오프라인 코드 제출",
-      "AI 에이전트 협업 운영"
+      "엔티티 매칭",
+      "후보 검색과 랭킹 분리",
+      "한글·영문 공통 발음 키",
+      "LambdaRank 쌍 특징 설계",
+      "손상 사본 학습과 스트레스 검증",
+      "진단 제출로 리더보드 점수 분해",
+      "가설 단위 제출과 판정",
+      "코드 제출 패키징과 사전 실행"
     ],
-    "situation": "충돌과 끼어들기는 시점과 방향을 함께 맞혀야 했습니다. 제출물은 인터넷이 끊긴 서버에서 제한 시간 안에 돌아가야 하는 코드와 가중치였고, 하루 제출 횟수도 정해져 있었습니다.",
-    "task": "세 과제를 하나의 추론 코드로 모두 풀고, 몇 번 안 되는 제출로 종합 점수를 끌어올려야 했습니다.",
+    "situation": "입력은 기록 한 행이고, 수만 척이 실린 카탈로그에서 한 척을 골라야 했습니다. 한글 이름 기록은 열에 하나꼴인데 점수에서는 대부분을 차지했습니다. 코드와 모델을 zip으로 올리면 인터넷이 끊긴 평가 서버가 비공개 데이터로 실행했고, 외부 선박 데이터는 쓸 수 없었으며, 평가 행마다 그 행의 값만으로 예측해야 했습니다. 처음 보는 선박으로 나눈 교차검증은 거의 만점이었는데 공개 점수는 그보다 훨씬 낮았습니다. 평가 기록이 학습 기록과 다르게 적혀 있다는 뜻이었지만, 리더보드는 숫자 하나만 보여 줬습니다.",
+    "task": "한글 이름을 영문 카탈로그 이름과 비교할 방법을 만들고, 학습 데이터에 없는 표기 손상에도 버티는 랭커를 학습해야 했습니다. 그러려면 평가 기록이 어디가 어떻게 다른지부터 알아야 해서, 하루 제출 횟수 일부를 평가 데이터를 재는 데 쓰기로 했습니다. 실행 오류로 제출을 날리지 않도록 서버에 올리기 전에 제출물을 검사하는 절차도 두었습니다.",
     "actions": [
-      "여러 대의 노트북에서 AI 코딩 에이전트에게 작업을 나눠 맡기고, 방향 결정과 제출, 일부 라벨링과 촬영은 직접 담당",
-      "주행 상태 분류에 정지 판별 헤드를 따로 추가",
-      "충돌 시점 추정을 학습 모델에서 화면 움직임이 급변하는 순간을 찾는 규칙으로 교체",
-      "점수가 떨어진 변경은 되돌리고, 실행 시간이 늘어난 원인은 비교 실험으로 찾아 수정"
+      "학습과 추론이 [같은 라이브러리 파일](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py)을 쓰도록 구성하고, 검색 범위 같은 설정은 학습할 때 기록해 [추론이 그대로 읽게](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py#L858-L871) 함. 설정이 다른 변형 여러 개가 코드 한 벌을 공유",
+      "한글 이름과 영문 이름을 [공통 발음 키](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#51-발음-키)로 바꿔 비교. 소리 그대로 읽기, 국어의 로마자 표기, 영어 철자 규칙, 한국식 병음, 유럽식 읽기, 알파벳을 읽은 약어를 모두 시도하고 어느 한 쌍이라도 가까우면 가까운 이름으로 판단",
+      "[라틴 이름 후보](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py#L996-L1055)는 편집 거리, 드문 공통 단어, 단어 접두, 톤수로 찾고, [한글 이름 후보](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py#L1125-L1173)는 발음 키와 톤수 구간, 소리가 비슷한 단어로 검색. 정답이 후보에 남은 비율을 정확도와 따로 측정",
+      "기록과 후보 한 쌍을 이름, 톤수, 선종, 국적의 [호환성 특징](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py#L748-L765)으로 바꾸고 [LightGBM LambdaRank](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/train.py#L33-L49)로 채점. 문자마다 모델 두 개의 점수를 평균하고, 라틴 행은 [따로 학습한 한 쌍](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/train.py#L749-L784)이 담당",
+      "같은 선박이 학습과 검증에 나뉘지 않게 [선박 단위로 나눈 교차검증](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/train.py#L169-L179)에, 톤수 누락과 오차, 음절과 글자 편집, 단어 누락, 자르기 같은 [스트레스 모드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/train.py#L392-L450)를 더해 손상된 검증 행도 함께 채점",
+      "제출 zip을 고른 행에만 답하게 바꾸는 [진단 제출 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/probe.py)를 만들어, 리더보드 점수 두 개에서 한글과 라틴의 정답 행 수를 계산. 같은 방법으로 이름만으로 맞는 행, 카탈로그 이름과 글자까지 같은 행, 정답이 차순위였던 오답을 측정",
+      "측정 결과에 맞춰 이름과 톤수, 선종을 일부러 망가뜨린 [학습 사본](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/train.py#L452-L524)을 추가하고 후보 검색 범위를 확대. 넓은 검색만 붙이면 손상 행이 오히려 나빠지는 것을 확인하고 랭커를 같은 손상으로 다시 학습",
+      "완성된 zip을 손상시킨 학습 행으로 돌려 진단 제출과 같은 지표를 내는 [손상 지문 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/fingerprint.py)로, 어떤 손상이 공개 점수의 모양과 맞는지 비교해 다음 가설을 선택",
+      "발음 키로 읽히지 않는 이름에 대한 가설마다 [보조 읽기 스위치](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#55-보조-읽기-스위치)를 하나씩 구현. 조합되지 않은 자모, 양방향 한영 자판 오입력, 한글 표지가 붙은 영문 이름, 한자음으로 적은 중국·일본 선명이 대상이고, 조건이 맞는 행만 바꾸게 해서 제출 하나가 가설 하나의 시험이 되도록 설계",
+      "뜻을 옮긴 이름을 읽으려고 공개 사전학습 언어 모델이 한글 이름을 영문으로 되돌려 읽는 [모듈](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/lmread.py)을 만들고, 모델과 프롬프트 조합을 [평가 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/lm_eval.py)로 비교해 바꾸는 기준을 결정",
+      "zip을 서버와 같은 폴더 구조에 풀어 빈 이름, 잘못된 톤수, 분해형 유니코드, 자판 오입력 같은 입력으로 [미리 실행](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/package.py#L75-L135)하고, 행 순서를 바꿔도 예측이 같은지 확인"
     ],
     "results": [
-      "공개 리더보드 종합 점수를 처음보다 끌어올림",
-      "추론 실행 시간을 크게 단축",
-      "자체 검증이 실제 평가를 대표하지 못했다는 한계를 문서로 정리"
+      "첫 제출보다 공개 점수를 크게 올림. 가장 큰 상승은 손상 사본 학습과 넓은 검색을 함께 넣은 제출에서 나옴([제출별 결과](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#9-결과))",
+      "진단 제출로 공개 점수를 한글과 라틴 정확도로 분해. 라틴 행은 대부분 맞히게 됐고, 남은 오답이 한글 행에 몰려 있음을 숫자로 확인",
+      "평가 기록의 이름이 학습 기록보다 훨씬 많이 손상돼 있고, 학습 데이터의 호출부호는 평가에 나오지 않는다는 것을 제출로 측정([측정 표](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#62-진단-제출로-public-점수-풀기))",
+      "톤수 불신, 음절 편집, 자모 오타, 자판 오입력, 한자음 표기, 영문 혼합 가설을 제출 하나씩으로 판정. 대부분 기각했고 근거를 [실험 기록](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/docs/experiment-log.md)에 남김",
+      "언어 모델 읽기를 켠 마지막 제출이 가장 높은 공개 점수를 기록. 라틴 예측은 그대로이므로 오른 점수는 모두 한글 행에서 나왔고, 고쳐진 행이 뜻을 옮긴 이름인지 철자가 깨진 이름인지는 점수로 구분하지 못함([언어 모델 읽기](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#56-언어-모델-읽기))",
+      "최종 제출의 비공개 점수는 공개 점수보다 낮게 나와, 공개 구간 밖의 평가 행에서 더 많이 틀렸음. 진단 제출로는 공개 점수만 풀 수 있어 그 행들은 재지 못했고, 상위권과의 차이와 남은 한글 오답의 표기도 확인하지 못함([한계와 다음 단계](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#13-한계와-다음-단계))",
+      "대회 뒤 평가 서버와 같은 패키지 버전으로 교차검증, 사전 실행, 손상 지문이 다시 돌아가는 것을 확인([빠른 시작](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#10-빠른-시작))"
     ],
-    "competency": "제출 기회가 적을 때는 한 번에 하나만 바꾸고 나빠지면 되돌리는 식으로 실험을 운영하게 됐습니다. AI 에이전트에게 일을 나눠 맡기고 그 결과를 검증하는 방식도 익혔습니다.",
+    "competency": "문자가 다른 이름을 발음 키로 비교하고, 후보 검색과 랭킹을 나눠 따로 재는 엔티티 매칭 설계를 익혔습니다. 교차검증 점수가 높아도 평가 데이터가 다르게 적혀 있으면 그 점수로는 변형을 고를 수 없었고, 리더보드 점수를 정답 행 수로 풀어 가설을 하나씩 판정하는 절차를 만들어 썼습니다. 가설 대부분이 기각된 과정도 숫자와 함께 기록으로 남겼습니다.",
     "links": {
-      "repo": "https://github.com/jinw00ch01/Dacon_AFDA_Challenge"
-    }
+      "repo": "https://github.com/jinw00ch01/vessel_identification_challenge"
+    },
+    "media": [
+      {
+        "id": "data-profile",
+        "type": "image",
+        "src": "/projects/vessel-identification/data-profile.png",
+        "width": 2360,
+        "height": 940,
+        "section": "situation",
+        "wide": true,
+        "caption": "학습 데이터와 카탈로그에서 센 분포. 한글 이름 기록은 적지만 점수의 대부분을 차지하고, 카탈로그에 많은 소형선이 학습 정답에는 거의 없습니다."
+      },
+      {
+        "id": "train-vs-public",
+        "type": "image",
+        "src": "/projects/vessel-identification/train-vs-public.png",
+        "width": 2080,
+        "height": 920,
+        "section": "situation",
+        "wide": true,
+        "caption": "같은 지표를 학습 데이터와 평가 데이터에서 잰 값. 평가 쪽은 [진단 제출](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#62-진단-제출로-public-점수-풀기)로 구했고, 평가 기록의 이름은 두 문자 모두 훨씬 많이 손상돼 있습니다."
+      },
+      {
+        "id": "system-architecture",
+        "type": "image",
+        "src": "/projects/vessel-identification/system-architecture.png",
+        "width": 2908,
+        "height": 1220,
+        "section": "task",
+        "wide": true,
+        "caption": "전체 구성. 위는 제출물을 만드는 흐름이고 아래는 그 제출물로 평가 데이터를 재는 흐름입니다. 어떤 손상이 공개 점수와 맞는지가 다음에 만들 것을 정했습니다([구성 요소 표](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#3-시스템-구성))."
+      },
+      {
+        "id": "inference-flow",
+        "type": "image",
+        "src": "/projects/vessel-identification/inference-flow.png",
+        "width": 2872,
+        "height": 1436,
+        "section": "task",
+        "wide": true,
+        "caption": "기록 한 행이 선박 하나로 정해지는 과정. 호출부호 조회, 문자별 후보 검색, 쌍 특징, 랭킹, 보조 읽기 순서로 진행합니다([추론 코드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/script.py#L52-L181))."
+      },
+      {
+        "id": "phonetic-keys",
+        "type": "image",
+        "src": "/projects/vessel-identification/phonetic-keys.png",
+        "width": 2240,
+        "height": 1458,
+        "section": "action",
+        "wide": true,
+        "caption": "한글 기록과 카탈로그 이름의 발음 키. [코드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py#L597-L660)가 실제로 내놓은 키이고, 파란 칸이 양쪽에서 만난 읽기입니다."
+      },
+      {
+        "id": "feature-families",
+        "type": "image",
+        "src": "/projects/vessel-identification/feature-families.png",
+        "width": 2080,
+        "height": 940,
+        "section": "action",
+        "wide": true,
+        "caption": "랭커가 [특징](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py#L748-L765) 묶음별로 얻은 분할 이득의 비율. 한글 행을 맡은 쌍은 발음 키와 선종·국적에, 라틴 행을 맡은 쌍은 톤수에 기댑니다."
+      },
+      {
+        "id": "terminal-cv-onefold",
+        "type": "image",
+        "src": "/projects/vessel-identification/terminal-cv-onefold.png",
+        "width": 2120,
+        "height": 712,
+        "section": "action",
+        "wide": true,
+        "caption": "한 폴드 교차검증의 출력. 깨끗한 행은 거의 다 맞히지만, 음절이 바뀐 한글 이름과 잘린 라틴 이름에서는 정확도가 크게 떨어집니다([스트레스 모드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/train.py#L392-L450))."
+      },
+      {
+        "id": "stress-matrix",
+        "type": "image",
+        "src": "/projects/vessel-identification/stress-matrix.png",
+        "width": 2320,
+        "height": 1520,
+        "section": "action",
+        "wide": true,
+        "caption": "제출 여섯 개를 같은 손상 행으로 다시 돌린 정확도. 뒤 버전일수록 대부분의 손상에 강해졌고, 톤수가 크게 틀린 라틴 행만 반대로 약해졌습니다([측정 스크립트](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/docs/assets/src/stress_matrix.py))."
+      },
+      {
+        "id": "probe-decoding",
+        "type": "image",
+        "src": "/projects/vessel-identification/probe-decoding.png",
+        "width": 2240,
+        "height": 922,
+        "section": "action",
+        "wide": true,
+        "caption": "공개 점수 두 개에서 한글과 라틴 정답 행 수를 푸는 계산. 진단 제출은 고른 행 외에는 절대 정답이 될 수 없는 선박을 답합니다([진단 제출 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/probe.py))."
+      },
+      {
+        "id": "terminal-fingerprint",
+        "type": "image",
+        "src": "/projects/vessel-identification/terminal-fingerprint.png",
+        "width": 2120,
+        "height": 792,
+        "section": "action",
+        "wide": true,
+        "caption": "완성된 제출의 손상 지문. 손상 종류마다 정확도, 차순위 정답 비율, 후보 재현율을 내서 공개 점수의 모양과 비교합니다([손상 지문 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/fingerprint.py))."
+      },
+      {
+        "id": "fallback-readers",
+        "type": "image",
+        "src": "/projects/vessel-identification/fallback-readers-v2.png",
+        "width": 2240,
+        "height": 1358,
+        "section": "action",
+        "wide": true,
+        "caption": "읽히지 않는 이름에 대한 가설 여섯 개와 [읽기 스위치](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#55-보조-읽기-스위치). 스위치를 켠 제출의 점수가 기준 제출과 끝자리까지 같으면 평가 데이터에 그런 기록이 없다는 뜻입니다. 여섯 개 가운데 점수를 올린 것은 언어 모델 읽기 하나였습니다."
+      },
+      {
+        "id": "terminal-smoke",
+        "type": "image",
+        "src": "/projects/vessel-identification/terminal-smoke.png",
+        "width": 2120,
+        "height": 1356,
+        "section": "action",
+        "wide": true,
+        "caption": "제출 전 사전 실행. 같은 zip을 서버와 같은 폴더 구조에서 여덟 가지 입력으로 돌려 멈추지 않는지 확인합니다([사전 실행 코드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/package.py#L75-L135))."
+      },
+      {
+        "id": "lm-read-eval",
+        "type": "image",
+        "src": "/projects/vessel-identification/lm-read-eval.png",
+        "width": 2320,
+        "height": 1000,
+        "section": "action",
+        "wide": true,
+        "caption": "[언어 모델 읽기](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#56-언어-모델-읽기)를 켜기 전과 후. 뜻을 옮긴 이름이 가장 크게 오르고 철자가 깨진 이름도 함께 오르며, 깨끗한 이름은 조금 내려갑니다."
+      },
+      {
+        "id": "terminal-lm-eval",
+        "type": "image",
+        "src": "/projects/vessel-identification/terminal-lm-eval.png",
+        "width": 2120,
+        "height": 1156,
+        "section": "action",
+        "wide": true,
+        "caption": "[언어 모델 평가 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/lm_eval.py)의 출력 일부. 바꾸는 기준값마다 평가 세트별 정확도를 내고, 마지막 줄에 추천 설정을 적습니다."
+      },
+      {
+        "id": "terminal-package-lm",
+        "type": "image",
+        "src": "/projects/vessel-identification/terminal-package-lm.png",
+        "width": 2120,
+        "height": 632,
+        "section": "action",
+        "wide": true,
+        "caption": "언어 모델을 넣은 제출을 묶은 기록. 순서를 뒤집은 절반만 다시 돌려 행마다 예측이 같은지 확인합니다([묶기 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/package_lm.py))."
+      },
+      {
+        "id": "public-score-timeline",
+        "type": "image",
+        "src": "/projects/vessel-identification/public-score-timeline-v2.png",
+        "width": 2080,
+        "height": 940,
+        "section": "result",
+        "wide": true,
+        "caption": "채점된 제출의 공개 점수. 톤수를 믿지 않게 학습한 제출에서 떨어졌고, 손상 사본 학습과 넓은 검색을 넣은 제출에서 가장 크게 올랐습니다. 언어 모델 읽기를 켠 마지막 제출이 가장 높습니다."
+      },
+      {
+        "id": "public-breakdown",
+        "type": "image",
+        "src": "/projects/vessel-identification/public-breakdown-v2.png",
+        "width": 2080,
+        "height": 940,
+        "section": "result",
+        "wide": true,
+        "caption": "공개 점수를 정답 수로 푼 한글과 라틴 정확도. 라틴 행은 거의 해결됐고, 한글 행은 한동안 움직이지 않다가 언어 모델 읽기를 켠 마지막 제출에서 올랐습니다."
+      }
+    ]
   },
   {
-    "no": 11,
-    "slug": "blackbox-rag-chatbot",
+    "no": 15,
+    "slug": "reaction-ai",
     "sector": "ai-llm",
-    "featured": true,
-    "icon": "🚗",
-    "thumbnail": "/projects/blackbox-rag-chatbot/thumbnail.jpg",
-    "category": "팀 프로젝트",
-    "role": "",
-    "title": "BlackBox: 도로교통 규정 RAG 챗봇",
-    "summary": "도로교통 규정에 관한 질문에 규정 문서에서 찾은 근거와 함께 답하는 RAG 챗봇입니다. Bedrock Knowledge Base 검색, 채팅 화면, Lambda 서버리스 API로 만들었습니다.",
-    "periodStart": "2025-11",
-    "periodEnd": "2025-12",
+    "icon": "🧸",
+    "thumbnail": "/projects/reaction-ai/thumbnail.jpg",
+    "category": "한성대학교 과목 프로젝트",
+    "role": "팀 과제, 사실상 단독 개발",
+    "title": "ReactionAI: 감정 일기 분석 AI",
+    "summary": "그날의 감정을 일기로 쓰면 AI가 분석해 답해 주고 일기 내용으로 이미지도 만들어 주는, 회원 기능을 갖춘 웹 서비스입니다.",
+    "periodStart": "2024-11",
+    "periodEnd": "2024-12",
     "softSkills": [
-      "협업",
-      "빠른 프로토타이핑"
+      "공감",
+      "사용자 관점 설계"
     ],
     "hardSkills": [
-      "Python",
-      "FastAPI",
-      "AWS Bedrock Knowledge Base",
-      "AWS Lambda",
-      "boto3",
       "React",
       "Vite",
-      "Tailwind CSS"
+      "Node.js",
+      "Express",
+      "SQLite",
+      "OpenAI API",
+      "JWT"
     ],
     "competencies": [
-      "RAG",
-      "검색 근거 제시",
-      "채팅 UI",
-      "API 서버의 서버리스 전환"
+      "감정 일기 분석",
+      "이미지 생성",
+      "액세스·리프레시 토큰 인증",
+      "회원 탈퇴",
+      "일기 기록 관리"
     ],
-    "situation": "도로교통 규정은 분량이 많고 조문 표현이 어려워, 일반 챗봇은 근거 없이 답하거나 틀린 답을 낼 수 있었습니다.",
-    "task": "모든 답에 규정 문서에서 찾은 근거를 붙이는 챗봇을, 백엔드와 채팅 화면까지 짧은 기간 안에 완성해야 했습니다.",
+    "situation": "하루의 감정을 글로 적어도, 그 글을 혼자 돌아보며 정리하기는 쉽지 않습니다.",
+    "task": "일기를 쓰면 바로 AI 분석을 받아 보고, 지난 일기는 계정에 쌓여 언제든 다시 볼 수 있게 하려 했습니다.",
     "actions": [
-      "규정 문서를 Bedrock Knowledge Base로 구성",
-      "질문을 받아 Knowledge Base를 검색하고 LLM 응답과 검색 결과를 함께 돌려주는 채팅 API 구현",
-      "React와 Tailwind CSS로 채팅 화면을 만들고 API와 연동",
-      "FastAPI 서버를 AWS Lambda 함수로 옮겨 서버리스로 전환"
+      "회원가입, 로그인, 토큰 갱신, 탈퇴와 JWT 인증 미들웨어 구현",
+      "일기 작성, 최근 일기와 기록 조회 API와 화면 구현",
+      "LLM으로 감정 분석 응답을 생성하고, 일기 내용으로 이미지를 생성하는 기능 구현",
+      "SQLite로 사용자와 일기 데이터 저장",
+      "설치와 실행, 문제 해결 안내 문서화"
     ],
     "results": [
-      "질문에 검색 근거를 붙여 답하는 챗봇이 동작"
+      "가입부터 일기 작성, AI 분석, 기록 조회까지 동작하는 서비스 완성"
     ],
-    "competency": "Bedrock Knowledge Base에 규정 문서를 넣어 RAG를 꾸리는 방법을 익혔고, FastAPI 서버를 Lambda 함수로 옮겨 서버리스로 바꾸는 과정도 거쳤습니다.",
+    "competency": "가입부터 일기 저장까지 이어지는 흐름 중간에 LLM API 호출을 끼워 넣는 법을 익혔고, 액세스 토큰이 만료되면 리프레시 토큰으로 다시 발급하는 인증을 구현했습니다.",
     "links": {
-      "repo": "https://github.com/jinw00ch01/BlackBox"
+      "repo": "https://github.com/jinw00ch01/Reaction"
     }
   },
   {
-    "no": 12,
-    "slug": "spring-product-management",
+    "no": 16,
+    "slug": "weather-app",
     "sector": "web",
-    "icon": "☕",
-    "thumbnail": "/projects/spring-product-management/thumbnail.jpg",
-    "category": "한성대학교 과목 프로젝트",
-    "role": "개인",
-    "title": "Spring Boot 상품 관리 (웹프레임워크 과목 기말 과제)",
-    "summary": "Spring Boot, Spring Security, JPA로 만든 상품 관리 웹 애플리케이션으로, 회원가입과 로그인이 있고 사용자 역할에 따라 접근할 수 있는 화면이 달라집니다.",
-    "periodStart": "2025-05",
-    "periodEnd": "2025-06",
+    "icon": "🌦️",
+    "category": "한성대학교 팀 프로젝트",
+    "role": "",
+    "title": "날씨 조회 웹 앱",
+    "summary": "도시 이름으로 날씨를 찾으면 AI 조언, 지도, 검색 기록, 네트워크 패킷 그래프를 한 화면에 함께 보여 주는 Flask 웹 앱입니다.",
+    "periodStart": "2024-10",
+    "periodEnd": "2024-11",
     "softSkills": [
-      "성실성"
+      "협업"
     ],
     "hardSkills": [
-      "Java",
-      "Spring Boot",
-      "Spring Data JPA",
-      "Spring Security",
-      "Thymeleaf"
+      "Python",
+      "Flask",
+      "OpenWeatherMap API",
+      "OpenAI API",
+      "Scapy",
+      "RapidFuzz",
+      "HTML/CSS/JavaScript"
     ],
     "competencies": [
-      "역할 기반 접근 제어",
-      "회원가입",
-      "엔티티·리포지토리 설계"
+      "날씨 조회",
+      "도시명 유사 검색",
+      "LLM 날씨 조언",
+      "지도 표시",
+      "검색 기록",
+      "네트워크 패킷 수 시각화"
     ],
-    "situation": "웹프레임워크 과목의 기말 과제로 인증과 권한이 들어간 웹 애플리케이션을 만들어야 했습니다.",
-    "task": "구체적으로는 회원가입, 로그인, 그리고 권한에 따라 접근이 갈리는 상품 관리 화면과 관리자 화면이 필요했습니다.",
+    "situation": "팀 과제는 날씨 조회 앱에 AI 조언, 지도, 네트워크 트래픽 표시까지 함께 넣으라고 요구했습니다.",
+    "task": "도시를 검색하면 Flask 서버 하나가 날씨 API 응답, LLM 조언, 패킷 측정값을 모아 결과 화면에 한꺼번에 내보내는 구조로 만들기로 했습니다.",
     "actions": [
-      "User, Role, Product 엔티티와 JPA 리포지토리 설계",
-      "Spring Security로 로그인과 역할 기반 접근 제어, 접근 거부 처리 구현",
-      "상품 등록·수정 화면과 관리자용 사용자 목록 화면 구현"
+      "날씨 API로 기온, 습도, 풍속, 강수 정보 조회",
+      "잘못 입력한 도시명에 대해 유사한 도시 제안",
+      "LLM으로 날씨에 맞는 활동과 옷차림 조언 생성",
+      "좌표로 지도에 위치를 표시하고 화면 스타일링과 검색 기록 구현",
+      "Scapy로 초당 패킷 수를 측정해 그래프로 표시"
     ],
     "results": [
-      "권한에 따라 접근이 나뉘는 상품 관리 웹 애플리케이션 완성"
+      "날씨 조회, AI 조언, 지도, 패킷 그래프가 한 화면에서 동작하는 웹 앱 완성"
     ],
-    "competency": "Spring Security로 인증과 인가를 설정하고 JPA로 엔티티를 다루는 Spring의 기본기를 익혔습니다.",
-    "links": {
-      "repo": "https://github.com/jinw00ch01/WebFrameWork2_Final_Subject"
-    }
+    "competency": "Flask 서버 하나에 날씨 API와 LLM 호출을 묶는 방법을 익혔고, Scapy로 초당 패킷 수를 세어 보며 네트워크 패킷 캡처의 기초를 접했습니다.",
+    "links": {}
   },
   {
-    "no": 13,
+    "no": 17,
     "slug": "alfred-subway-escort",
     "sector": "physical-ai",
     "featured": true,
@@ -2299,398 +3217,6 @@
     ]
   },
   {
-    "no": 14,
-    "slug": "vessel-identification",
-    "sector": "data-ml",
-    "featured": true,
-    "icon": "🚢",
-    "thumbnail": "/projects/vessel-identification/thumbnail.jpg",
-    "category": "공모전 · 경진대회",
-    "role": "개인 참가",
-    "title": "DACON 선박 식별 챌린지",
-    "summary": "표기가 제각각인 항만 입출항 기록을 표준 선박 카탈로그의 같은 선박과 짝짓는 코드 제출 대회에서, 후보 검색과 LambdaRank 랭킹을 나눈 파이프라인을 만들었습니다. 리더보드 점수를 한글과 라틴 정답 수로 푸는 진단 제출로 평가 데이터의 모양을 재 가며 점수를 올렸습니다.",
-    "periodStart": "2026-10",
-    "periodEnd": "2026-10",
-    "softSkills": [
-      "분석적 사고",
-      "검증 설계",
-      "가설 검증",
-      "실험 관리",
-      "문서화"
-    ],
-    "hardSkills": [
-      "Python",
-      "LightGBM LambdaRank",
-      "RapidFuzz",
-      "pandas",
-      "Levenshtein Distance",
-      "Unicode Normalization",
-      "Hugging Face Transformers"
-    ],
-    "competencies": [
-      "엔티티 매칭",
-      "후보 검색과 랭킹 분리",
-      "한글·영문 공통 발음 키",
-      "LambdaRank 쌍 특징 설계",
-      "손상 사본 학습과 스트레스 검증",
-      "진단 제출로 리더보드 점수 분해",
-      "가설 단위 제출과 판정",
-      "코드 제출 패키징과 사전 실행"
-    ],
-    "situation": "입력은 기록 한 행이고, 수만 척이 실린 카탈로그에서 한 척을 골라야 했습니다. 한글 이름 기록은 열에 하나꼴인데 점수에서는 대부분을 차지했습니다. 코드와 모델을 zip으로 올리면 인터넷이 끊긴 평가 서버가 비공개 데이터로 실행했고, 외부 선박 데이터는 쓸 수 없었으며, 평가 행마다 그 행의 값만으로 예측해야 했습니다. 처음 보는 선박으로 나눈 교차검증은 거의 만점이었는데 공개 점수는 그보다 훨씬 낮았습니다. 평가 기록이 학습 기록과 다르게 적혀 있다는 뜻이었지만, 리더보드는 숫자 하나만 보여 줬습니다.",
-    "task": "한글 이름을 영문 카탈로그 이름과 비교할 방법을 만들고, 학습 데이터에 없는 표기 손상에도 버티는 랭커를 학습해야 했습니다. 그러려면 평가 기록이 어디가 어떻게 다른지부터 알아야 해서, 하루 제출 횟수 일부를 평가 데이터를 재는 데 쓰기로 했습니다. 실행 오류로 제출을 날리지 않도록 서버에 올리기 전에 제출물을 검사하는 절차도 두었습니다.",
-    "actions": [
-      "학습과 추론이 [같은 라이브러리 파일](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py)을 쓰도록 구성하고, 검색 범위 같은 설정은 학습할 때 기록해 [추론이 그대로 읽게](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py#L858-L871) 함. 설정이 다른 변형 여러 개가 코드 한 벌을 공유",
-      "한글 이름과 영문 이름을 [공통 발음 키](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#51-발음-키)로 바꿔 비교. 소리 그대로 읽기, 국어의 로마자 표기, 영어 철자 규칙, 한국식 병음, 유럽식 읽기, 알파벳을 읽은 약어를 모두 시도하고 어느 한 쌍이라도 가까우면 가까운 이름으로 판단",
-      "[라틴 이름 후보](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py#L996-L1055)는 편집 거리, 드문 공통 단어, 단어 접두, 톤수로 찾고, [한글 이름 후보](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py#L1125-L1173)는 발음 키와 톤수 구간, 소리가 비슷한 단어로 검색. 정답이 후보에 남은 비율을 정확도와 따로 측정",
-      "기록과 후보 한 쌍을 이름, 톤수, 선종, 국적의 [호환성 특징](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py#L748-L765)으로 바꾸고 [LightGBM LambdaRank](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/train.py#L33-L49)로 채점. 문자마다 모델 두 개의 점수를 평균하고, 라틴 행은 [따로 학습한 한 쌍](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/train.py#L749-L784)이 담당",
-      "같은 선박이 학습과 검증에 나뉘지 않게 [선박 단위로 나눈 교차검증](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/train.py#L169-L179)에, 톤수 누락과 오차, 음절과 글자 편집, 단어 누락, 자르기 같은 [스트레스 모드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/train.py#L392-L450)를 더해 손상된 검증 행도 함께 채점",
-      "제출 zip을 고른 행에만 답하게 바꾸는 [진단 제출 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/probe.py)를 만들어, 리더보드 점수 두 개에서 한글과 라틴의 정답 행 수를 계산. 같은 방법으로 이름만으로 맞는 행, 카탈로그 이름과 글자까지 같은 행, 정답이 차순위였던 오답을 측정",
-      "측정 결과에 맞춰 이름과 톤수, 선종을 일부러 망가뜨린 [학습 사본](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/train.py#L452-L524)을 추가하고 후보 검색 범위를 확대. 넓은 검색만 붙이면 손상 행이 오히려 나빠지는 것을 확인하고 랭커를 같은 손상으로 다시 학습",
-      "완성된 zip을 손상시킨 학습 행으로 돌려 진단 제출과 같은 지표를 내는 [손상 지문 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/fingerprint.py)로, 어떤 손상이 공개 점수의 모양과 맞는지 비교해 다음 가설을 선택",
-      "발음 키로 읽히지 않는 이름에 대한 가설마다 [보조 읽기 스위치](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#55-보조-읽기-스위치)를 하나씩 구현. 조합되지 않은 자모, 양방향 한영 자판 오입력, 한글 표지가 붙은 영문 이름, 한자음으로 적은 중국·일본 선명이 대상이고, 조건이 맞는 행만 바꾸게 해서 제출 하나가 가설 하나의 시험이 되도록 설계",
-      "뜻을 옮긴 이름을 읽으려고 공개 사전학습 언어 모델이 한글 이름을 영문으로 되돌려 읽는 [모듈](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/lmread.py)을 만들고, 모델과 프롬프트 조합을 [평가 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/lm_eval.py)로 비교해 바꾸는 기준을 결정",
-      "zip을 서버와 같은 폴더 구조에 풀어 빈 이름, 잘못된 톤수, 분해형 유니코드, 자판 오입력 같은 입력으로 [미리 실행](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/package.py#L75-L135)하고, 행 순서를 바꿔도 예측이 같은지 확인"
-    ],
-    "results": [
-      "첫 제출보다 공개 점수를 크게 올림. 가장 큰 상승은 손상 사본 학습과 넓은 검색을 함께 넣은 제출에서 나옴([제출별 결과](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#9-결과))",
-      "진단 제출로 공개 점수를 한글과 라틴 정확도로 분해. 라틴 행은 대부분 맞히게 됐고, 남은 오답이 한글 행에 몰려 있음을 숫자로 확인",
-      "평가 기록의 이름이 학습 기록보다 훨씬 많이 손상돼 있고, 학습 데이터의 호출부호는 평가에 나오지 않는다는 것을 제출로 측정([측정 표](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#62-진단-제출로-public-점수-풀기))",
-      "톤수 불신, 음절 편집, 자모 오타, 자판 오입력, 한자음 표기, 영문 혼합 가설을 제출 하나씩으로 판정. 대부분 기각했고 근거를 [실험 기록](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/docs/experiment-log.md)에 남김",
-      "언어 모델 읽기를 켠 마지막 제출이 가장 높은 공개 점수를 기록. 라틴 예측은 그대로이므로 오른 점수는 모두 한글 행에서 나왔고, 고쳐진 행이 뜻을 옮긴 이름인지 철자가 깨진 이름인지는 점수로 구분하지 못함([언어 모델 읽기](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#56-언어-모델-읽기))",
-      "최종 제출의 비공개 점수는 공개 점수보다 낮게 나와, 공개 구간 밖의 평가 행에서 더 많이 틀렸음. 진단 제출로는 공개 점수만 풀 수 있어 그 행들은 재지 못했고, 상위권과의 차이와 남은 한글 오답의 표기도 확인하지 못함([한계와 다음 단계](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#13-한계와-다음-단계))",
-      "대회 뒤 평가 서버와 같은 패키지 버전으로 교차검증, 사전 실행, 손상 지문이 다시 돌아가는 것을 확인([빠른 시작](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#10-빠른-시작))"
-    ],
-    "competency": "문자가 다른 이름을 발음 키로 비교하고, 후보 검색과 랭킹을 나눠 따로 재는 엔티티 매칭 설계를 익혔습니다. 교차검증 점수가 높아도 평가 데이터가 다르게 적혀 있으면 그 점수로는 변형을 고를 수 없었고, 리더보드 점수를 정답 행 수로 풀어 가설을 하나씩 판정하는 절차를 만들어 썼습니다. 가설 대부분이 기각된 과정도 숫자와 함께 기록으로 남겼습니다.",
-    "links": {
-      "repo": "https://github.com/jinw00ch01/vessel_identification_challenge"
-    },
-    "media": [
-      {
-        "id": "data-profile",
-        "type": "image",
-        "src": "/projects/vessel-identification/data-profile.png",
-        "width": 2360,
-        "height": 940,
-        "section": "situation",
-        "wide": true,
-        "caption": "학습 데이터와 카탈로그에서 센 분포. 한글 이름 기록은 적지만 점수의 대부분을 차지하고, 카탈로그에 많은 소형선이 학습 정답에는 거의 없습니다."
-      },
-      {
-        "id": "train-vs-public",
-        "type": "image",
-        "src": "/projects/vessel-identification/train-vs-public.png",
-        "width": 2080,
-        "height": 920,
-        "section": "situation",
-        "wide": true,
-        "caption": "같은 지표를 학습 데이터와 평가 데이터에서 잰 값. 평가 쪽은 [진단 제출](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#62-진단-제출로-public-점수-풀기)로 구했고, 평가 기록의 이름은 두 문자 모두 훨씬 많이 손상돼 있습니다."
-      },
-      {
-        "id": "system-architecture",
-        "type": "image",
-        "src": "/projects/vessel-identification/system-architecture.png",
-        "width": 2908,
-        "height": 1220,
-        "section": "task",
-        "wide": true,
-        "caption": "전체 구성. 위는 제출물을 만드는 흐름이고 아래는 그 제출물로 평가 데이터를 재는 흐름입니다. 어떤 손상이 공개 점수와 맞는지가 다음에 만들 것을 정했습니다([구성 요소 표](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#3-시스템-구성))."
-      },
-      {
-        "id": "inference-flow",
-        "type": "image",
-        "src": "/projects/vessel-identification/inference-flow.png",
-        "width": 2872,
-        "height": 1436,
-        "section": "task",
-        "wide": true,
-        "caption": "기록 한 행이 선박 하나로 정해지는 과정. 호출부호 조회, 문자별 후보 검색, 쌍 특징, 랭킹, 보조 읽기 순서로 진행합니다([추론 코드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/script.py#L52-L181))."
-      },
-      {
-        "id": "phonetic-keys",
-        "type": "image",
-        "src": "/projects/vessel-identification/phonetic-keys.png",
-        "width": 2240,
-        "height": 1458,
-        "section": "action",
-        "wide": true,
-        "caption": "한글 기록과 카탈로그 이름의 발음 키. [코드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py#L597-L660)가 실제로 내놓은 키이고, 파란 칸이 양쪽에서 만난 읽기입니다."
-      },
-      {
-        "id": "feature-families",
-        "type": "image",
-        "src": "/projects/vessel-identification/feature-families.png",
-        "width": 2080,
-        "height": 940,
-        "section": "action",
-        "wide": true,
-        "caption": "랭커가 [특징](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/submit/model/vlib.py#L748-L765) 묶음별로 얻은 분할 이득의 비율. 한글 행을 맡은 쌍은 발음 키와 선종·국적에, 라틴 행을 맡은 쌍은 톤수에 기댑니다."
-      },
-      {
-        "id": "terminal-cv-onefold",
-        "type": "image",
-        "src": "/projects/vessel-identification/terminal-cv-onefold.png",
-        "width": 2120,
-        "height": 712,
-        "section": "action",
-        "wide": true,
-        "caption": "한 폴드 교차검증의 출력. 깨끗한 행은 거의 다 맞히지만, 음절이 바뀐 한글 이름과 잘린 라틴 이름에서는 정확도가 크게 떨어집니다([스트레스 모드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/train.py#L392-L450))."
-      },
-      {
-        "id": "stress-matrix",
-        "type": "image",
-        "src": "/projects/vessel-identification/stress-matrix.png",
-        "width": 2320,
-        "height": 1520,
-        "section": "action",
-        "wide": true,
-        "caption": "제출 여섯 개를 같은 손상 행으로 다시 돌린 정확도. 뒤 버전일수록 대부분의 손상에 강해졌고, 톤수가 크게 틀린 라틴 행만 반대로 약해졌습니다([측정 스크립트](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/docs/assets/src/stress_matrix.py))."
-      },
-      {
-        "id": "probe-decoding",
-        "type": "image",
-        "src": "/projects/vessel-identification/probe-decoding.png",
-        "width": 2240,
-        "height": 922,
-        "section": "action",
-        "wide": true,
-        "caption": "공개 점수 두 개에서 한글과 라틴 정답 행 수를 푸는 계산. 진단 제출은 고른 행 외에는 절대 정답이 될 수 없는 선박을 답합니다([진단 제출 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/probe.py))."
-      },
-      {
-        "id": "terminal-fingerprint",
-        "type": "image",
-        "src": "/projects/vessel-identification/terminal-fingerprint.png",
-        "width": 2120,
-        "height": 792,
-        "section": "action",
-        "wide": true,
-        "caption": "완성된 제출의 손상 지문. 손상 종류마다 정확도, 차순위 정답 비율, 후보 재현율을 내서 공개 점수의 모양과 비교합니다([손상 지문 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/fingerprint.py))."
-      },
-      {
-        "id": "fallback-readers",
-        "type": "image",
-        "src": "/projects/vessel-identification/fallback-readers-v2.png",
-        "width": 2240,
-        "height": 1358,
-        "section": "action",
-        "wide": true,
-        "caption": "읽히지 않는 이름에 대한 가설 여섯 개와 [읽기 스위치](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#55-보조-읽기-스위치). 스위치를 켠 제출의 점수가 기준 제출과 끝자리까지 같으면 평가 데이터에 그런 기록이 없다는 뜻입니다. 여섯 개 가운데 점수를 올린 것은 언어 모델 읽기 하나였습니다."
-      },
-      {
-        "id": "terminal-smoke",
-        "type": "image",
-        "src": "/projects/vessel-identification/terminal-smoke.png",
-        "width": 2120,
-        "height": 1356,
-        "section": "action",
-        "wide": true,
-        "caption": "제출 전 사전 실행. 같은 zip을 서버와 같은 폴더 구조에서 여덟 가지 입력으로 돌려 멈추지 않는지 확인합니다([사전 실행 코드](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/package.py#L75-L135))."
-      },
-      {
-        "id": "lm-read-eval",
-        "type": "image",
-        "src": "/projects/vessel-identification/lm-read-eval.png",
-        "width": 2320,
-        "height": 1000,
-        "section": "action",
-        "wide": true,
-        "caption": "[언어 모델 읽기](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/README.md#56-언어-모델-읽기)를 켜기 전과 후. 뜻을 옮긴 이름이 가장 크게 오르고 철자가 깨진 이름도 함께 오르며, 깨끗한 이름은 조금 내려갑니다."
-      },
-      {
-        "id": "terminal-lm-eval",
-        "type": "image",
-        "src": "/projects/vessel-identification/terminal-lm-eval.png",
-        "width": 2120,
-        "height": 1156,
-        "section": "action",
-        "wide": true,
-        "caption": "[언어 모델 평가 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/lm_eval.py)의 출력 일부. 바꾸는 기준값마다 평가 세트별 정확도를 내고, 마지막 줄에 추천 설정을 적습니다."
-      },
-      {
-        "id": "terminal-package-lm",
-        "type": "image",
-        "src": "/projects/vessel-identification/terminal-package-lm.png",
-        "width": 2120,
-        "height": 632,
-        "section": "action",
-        "wide": true,
-        "caption": "언어 모델을 넣은 제출을 묶은 기록. 순서를 뒤집은 절반만 다시 돌려 행마다 예측이 같은지 확인합니다([묶기 도구](https://github.com/jinw00ch01/vessel_identification_challenge/blob/0c2bdf66eb9d5e01e2da41b6a1dc7f00c4701f3a/tools/package_lm.py))."
-      },
-      {
-        "id": "public-score-timeline",
-        "type": "image",
-        "src": "/projects/vessel-identification/public-score-timeline-v2.png",
-        "width": 2080,
-        "height": 940,
-        "section": "result",
-        "wide": true,
-        "caption": "채점된 제출의 공개 점수. 톤수를 믿지 않게 학습한 제출에서 떨어졌고, 손상 사본 학습과 넓은 검색을 넣은 제출에서 가장 크게 올랐습니다. 언어 모델 읽기를 켠 마지막 제출이 가장 높습니다."
-      },
-      {
-        "id": "public-breakdown",
-        "type": "image",
-        "src": "/projects/vessel-identification/public-breakdown-v2.png",
-        "width": 2080,
-        "height": 940,
-        "section": "result",
-        "wide": true,
-        "caption": "공개 점수를 정답 수로 푼 한글과 라틴 정확도. 라틴 행은 거의 해결됐고, 한글 행은 한동안 움직이지 않다가 언어 모델 읽기를 켠 마지막 제출에서 올랐습니다."
-      }
-    ]
-  },
-  {
-    "no": 15,
-    "slug": "reaction-ai",
-    "sector": "ai-llm",
-    "icon": "🧸",
-    "thumbnail": "/projects/reaction-ai/thumbnail.jpg",
-    "category": "한성대학교 과목 프로젝트",
-    "role": "팀 과제, 사실상 단독 개발",
-    "title": "ReactionAI: 감정 일기 분석 AI",
-    "summary": "그날의 감정을 일기로 쓰면 AI가 분석해 답해 주고 일기 내용으로 이미지도 만들어 주는, 회원 기능을 갖춘 웹 서비스입니다.",
-    "periodStart": "2024-11",
-    "periodEnd": "2024-12",
-    "softSkills": [
-      "공감",
-      "사용자 관점 설계"
-    ],
-    "hardSkills": [
-      "React",
-      "Vite",
-      "Node.js",
-      "Express",
-      "SQLite",
-      "OpenAI API",
-      "JWT"
-    ],
-    "competencies": [
-      "감정 일기 분석",
-      "이미지 생성",
-      "액세스·리프레시 토큰 인증",
-      "회원 탈퇴",
-      "일기 기록 관리"
-    ],
-    "situation": "하루의 감정을 글로 적어도, 그 글을 혼자 돌아보며 정리하기는 쉽지 않습니다.",
-    "task": "일기를 쓰면 바로 AI 분석을 받아 보고, 지난 일기는 계정에 쌓여 언제든 다시 볼 수 있게 하려 했습니다.",
-    "actions": [
-      "회원가입, 로그인, 토큰 갱신, 탈퇴와 JWT 인증 미들웨어 구현",
-      "일기 작성, 최근 일기와 기록 조회 API와 화면 구현",
-      "LLM으로 감정 분석 응답을 생성하고, 일기 내용으로 이미지를 생성하는 기능 구현",
-      "SQLite로 사용자와 일기 데이터 저장",
-      "설치와 실행, 문제 해결 안내 문서화"
-    ],
-    "results": [
-      "가입부터 일기 작성, AI 분석, 기록 조회까지 동작하는 서비스 완성"
-    ],
-    "competency": "가입부터 일기 저장까지 이어지는 흐름 중간에 LLM API 호출을 끼워 넣는 법을 익혔고, 액세스 토큰이 만료되면 리프레시 토큰으로 다시 발급하는 인증을 구현했습니다.",
-    "links": {
-      "repo": "https://github.com/jinw00ch01/Reaction"
-    }
-  },
-  {
-    "no": 16,
-    "slug": "weather-app",
-    "sector": "web",
-    "icon": "🌦️",
-    "category": "한성대학교 팀 프로젝트",
-    "role": "",
-    "title": "날씨 조회 웹 앱",
-    "summary": "도시 이름으로 날씨를 찾으면 AI 조언, 지도, 검색 기록, 네트워크 패킷 그래프를 한 화면에 함께 보여 주는 Flask 웹 앱입니다.",
-    "periodStart": "2024-10",
-    "periodEnd": "2024-11",
-    "softSkills": [
-      "협업"
-    ],
-    "hardSkills": [
-      "Python",
-      "Flask",
-      "OpenWeatherMap API",
-      "OpenAI API",
-      "Scapy",
-      "RapidFuzz",
-      "HTML/CSS/JavaScript"
-    ],
-    "competencies": [
-      "날씨 조회",
-      "도시명 유사 검색",
-      "LLM 날씨 조언",
-      "지도 표시",
-      "검색 기록",
-      "네트워크 패킷 수 시각화"
-    ],
-    "situation": "팀 과제는 날씨 조회 앱에 AI 조언, 지도, 네트워크 트래픽 표시까지 함께 넣으라고 요구했습니다.",
-    "task": "도시를 검색하면 Flask 서버 하나가 날씨 API 응답, LLM 조언, 패킷 측정값을 모아 결과 화면에 한꺼번에 내보내는 구조로 만들기로 했습니다.",
-    "actions": [
-      "날씨 API로 기온, 습도, 풍속, 강수 정보 조회",
-      "잘못 입력한 도시명에 대해 유사한 도시 제안",
-      "LLM으로 날씨에 맞는 활동과 옷차림 조언 생성",
-      "좌표로 지도에 위치를 표시하고 화면 스타일링과 검색 기록 구현",
-      "Scapy로 초당 패킷 수를 측정해 그래프로 표시"
-    ],
-    "results": [
-      "날씨 조회, AI 조언, 지도, 패킷 그래프가 한 화면에서 동작하는 웹 앱 완성"
-    ],
-    "competency": "Flask 서버 하나에 날씨 API와 LLM 호출을 묶는 방법을 익혔고, Scapy로 초당 패킷 수를 세어 보며 네트워크 패킷 캡처의 기초를 접했습니다.",
-    "links": {}
-  },
-  {
-    "no": 17,
-    "slug": "mars-rover-isaac-sim",
-    "sector": "physical-ai",
-    "icon": "🛰️",
-    "thumbnail": "/projects/mars-rover-isaac-sim/thumbnail.jpg",
-    "category": "두산로보틱스 ROKEY 부트캠프",
-    "role": "",
-    "title": "Isaac Sim 기반 화성 탐사 로버 자원 채취 시스템",
-    "summary": "절차 생성된 화성 지형에서 로버 여러 대가 탐색, 광물 채취, 기지 복귀까지 스스로 해내는 Isaac Sim 시뮬레이션 팀 프로젝트입니다. 이후 SuperDOGE의 출발점이 되었습니다.",
-    "periodStart": "2026-05",
-    "periodEnd": "2026-05",
-    "softSkills": [
-      "협업",
-      "인터페이스 조율",
-      "일정 내 통합"
-    ],
-    "hardSkills": [
-      "ROS 2 Humble",
-      "NVIDIA Isaac Sim",
-      "Python",
-      "YOLOv8",
-      "PPO",
-      "Doosan M0609 + RG2",
-      "EKF",
-      "Web HUD"
-    ],
-    "competencies": [
-      "절차 생성 지형과 로버 모델 빌드",
-      "화성 물리 설정",
-      "광물 검출과 depth 역투영",
-      "DLS-IK 팔 제어",
-      "커버리지 탐색과 A* 경로 계획",
-      "임무 상태 기계와 로버 간 협조",
-      "EKF·지형 상대 항법·태양 방위 기반 위치 추정",
-      "실시간 Web HUD"
-    ],
-    "situation": "바퀴형 로버가 광물을 인식하고 다가가 채취한 뒤 기지로 돌아와야 했습니다. 팀은 환경, 인식·매니퓰레이션, 주행, 통합, 위치 추정 트랙으로 나뉘어 동시에 개발했습니다.",
-    "task": "트랙마다 따로 만든 결과물을 임무 루프 하나로 묶어, 여러 로버가 한 맵에서 탐색부터 기지 복귀까지 스스로 해내게 해야 했습니다.",
-    "actions": [
-      "절차 생성 지형과 베이스캠프, 액션그래프를 내장한 로버 모델을 만들고 화성 중력 실험 환경 구성",
-      "YOLOv8 광물 검출 모델을 학습하고 depth 역투영으로 좌표를 추정한 뒤, DLS-IK 기반 팔 제어로 pick & place 구현",
-      "영역을 나눠 훑는 커버리지 탐색, A* 장애물 회피와 재계획, 미니맵 발행 구현",
-      "임무 상태 기계, 로버 간 협조, 배터리 모니터, 메시지·액션 인터페이스, launch 구성, 실시간 Web HUD 구현",
-      "위치 추정용으로 바퀴 오도메트리, 지형 상대 항법, 태양 방위, EKF 융합 노드 구현",
-      "한 맵에서 여러 로버를 운용하며 탐색, 접근, 채취, 적재, 복귀를 하나의 루프로 통합"
-    ],
-    "results": [
-      "여러 로버가 탐색부터 기지 복귀까지 해내는 발표 시연 완성",
-      "카메라, 커버리지 지도, 상태를 보여 주는 Web HUD 동작",
-      "위치 추정 정확도와 시연용 임시방편은 과제로 남았고, 이후 SuperDOGE에서 개선"
-    ],
-    "competency": "시뮬레이션에서 인식 결과를 팔 동작까지 잇는 파이프라인을 만들었고, 트랙끼리 인터페이스를 맞춰 가며 통합하는 방식을 익혔습니다.",
-    "links": {
-      "repo": "https://github.com/sungyu-sung/a-2_isaac"
-    }
-  },
-  {
     "no": 18,
     "slug": "stock-emotional-analysis",
     "sector": "data-ml",
@@ -2750,46 +3276,59 @@
   },
   {
     "no": 19,
-    "slug": "dr-pendant-studio",
+    "slug": "mars-rover-isaac-sim",
     "sector": "physical-ai",
-    "icon": "🎛️",
-    "category": "개인 프로젝트",
-    "role": "단독 개발",
-    "title": "DR Pendant Studio: 로봇 티칭펜던트 UI 데모",
-    "summary": "산업용 로봇 컨트롤러의 운전 흐름을 참고해 만든 티칭펜던트 UI로, 운전 모드, 안전 인터록, JOG 조작, I/O 모니터링을 한 화면에서 다룹니다.",
-    "periodStart": "2026-08",
-    "periodEnd": "2026-08",
+    "icon": "🛰️",
+    "thumbnail": "/projects/mars-rover-isaac-sim/thumbnail.jpg",
+    "category": "두산로보틱스 ROKEY 부트캠프",
+    "role": "",
+    "title": "Isaac Sim 기반 화성 탐사 로버 자원 채취 시스템",
+    "summary": "절차 생성된 화성 지형에서 로버 여러 대가 탐색, 광물 채취, 기지 복귀까지 스스로 해내는 Isaac Sim 시뮬레이션 팀 프로젝트입니다. 이후 SuperDOGE의 출발점이 되었습니다.",
+    "periodStart": "2026-05",
+    "periodEnd": "2026-05",
     "softSkills": [
-      "직무 이해",
-      "사용자 관점 설계"
+      "협업",
+      "인터페이스 조율",
+      "일정 내 통합"
     ],
     "hardSkills": [
-      "C#",
-      "WinForms",
-      ".NET Framework"
+      "ROS 2 Humble",
+      "NVIDIA Isaac Sim",
+      "Python",
+      "YOLOv8",
+      "PPO",
+      "Doosan M0609 + RG2",
+      "EKF",
+      "Web HUD"
     ],
     "competencies": [
-      "운전 모드 전환",
-      "안전 인터록",
-      "JOG 조작",
-      "디지털 I/O 모니터링",
-      "커스텀 2D 뷰포트"
+      "절차 생성 지형과 로버 모델 빌드",
+      "화성 물리 설정",
+      "광물 검출과 depth 역투영",
+      "DLS-IK 팔 제어",
+      "커버리지 탐색과 A* 경로 계획",
+      "임무 상태 기계와 로버 간 협조",
+      "EKF·지형 상대 항법·태양 방위 기반 위치 추정",
+      "실시간 Web HUD"
     ],
-    "situation": "공정 검토와 POC를 맡는 로봇 엔지니어 직무를 준비하면서, 산업용 로봇 컨트롤러의 운전 흐름을 직접 구현해 보기로 했습니다.",
-    "task": "운전 모드, Servo 상태, 비상정지 여부를 한 화면에 띄우고, 조건이 맞지 않으면 조작이 막히는 데스크톱 앱을 목표로 잡았습니다.",
+    "situation": "바퀴형 로버가 광물을 인식하고 다가가 채취한 뒤 기지로 돌아와야 했습니다. 팀은 환경, 인식·매니퓰레이션, 주행, 통합, 위치 추정 트랙으로 나뉘어 동시에 개발했습니다.",
+    "task": "트랙마다 따로 만든 결과물을 임무 루프 하나로 묶어, 여러 로버가 한 맵에서 탐색부터 기지 복귀까지 스스로 해내게 해야 했습니다.",
     "actions": [
-      "MANUAL, AUTO, REMOTE 운전 모드 전환, Servo ON/OFF, 비상정지·리셋 인터록 구현",
-      "BASE, TOOL, WORLD 좌표계와 조그 단위를 고르고 축별로 JOG 조작하면 TCP 좌표가 갱신되도록 구현",
-      "프로그램 시퀀스를 실행하면서 현재 명령을 강조 표시하고 이벤트 로그를 남기도록 구현",
-      "로봇 암과 작업 좌표를 그리는 2D 뷰포트를 직접 작성"
+      "절차 생성 지형과 베이스캠프, 액션그래프를 내장한 로버 모델을 만들고 화성 중력 실험 환경 구성",
+      "YOLOv8 광물 검출 모델을 학습하고 depth 역투영으로 좌표를 추정한 뒤, DLS-IK 기반 팔 제어로 pick & place 구현",
+      "영역을 나눠 훑는 커버리지 탐색, A* 장애물 회피와 재계획, 미니맵 발행 구현",
+      "임무 상태 기계, 로버 간 협조, 배터리 모니터, 메시지·액션 인터페이스, launch 구성, 실시간 Web HUD 구현",
+      "위치 추정용으로 바퀴 오도메트리, 지형 상대 항법, 태양 방위, EKF 융합 노드 구현",
+      "한 맵에서 여러 로버를 운용하며 탐색, 접근, 채취, 적재, 복귀를 하나의 루프로 통합"
     ],
     "results": [
-      "외부 패키지 없이 빌드되는 티칭펜던트 UI 데모 완성",
-      "Servo와 비상정지 상태에 따라 조작이 제한되는 것을 확인"
+      "여러 로버가 탐색부터 기지 복귀까지 해내는 발표 시연 완성",
+      "카메라, 커버리지 지도, 상태를 보여 주는 Web HUD 동작",
+      "위치 추정 정확도와 시연용 임시방편은 과제로 남았고, 이후 SuperDOGE에서 개선"
     ],
-    "competency": "산업용 로봇의 운전 모드와 안전 인터록이 화면에 어떻게 드러나고 조작을 어떻게 막는지 이해했습니다.",
+    "competency": "시뮬레이션에서 인식 결과를 팔 동작까지 잇는 파이프라인을 만들었고, 트랙끼리 인터페이스를 맞춰 가며 통합하는 방식을 익혔습니다.",
     "links": {
-      "repo": "https://github.com/jinw00ch01/robot-teaching-pendant-ui"
+      "repo": "https://github.com/sungyu-sung/a-2_isaac"
     }
   },
   {
@@ -2841,49 +3380,46 @@
   },
   {
     "no": 21,
-    "slug": "robot-sw-practical-python",
+    "slug": "dr-pendant-studio",
     "sector": "physical-ai",
-    "icon": "📐",
-    "thumbnail": "/projects/robot-sw-practical-python/thumbnail.jpg",
-    "category": "자격증 준비 · 개인 학습",
-    "role": "해설 작성 (개인)",
-    "title": "로봇소프트웨어개발기사 실기 파이썬 예제 해설",
-    "summary": "로봇소프트웨어개발기사 실기 파이썬 예제를 개념, 식, 손계산, 코드 순으로 풀어 쓰고, 직접 그린 그림과 흐름도를 붙인 해설집입니다.",
-    "periodStart": "2026-11",
-    "periodEnd": "2026-11",
+    "icon": "🎛️",
+    "category": "개인 프로젝트",
+    "role": "단독 개발",
+    "title": "DR Pendant Studio: 로봇 티칭펜던트 UI 데모",
+    "summary": "산업용 로봇 컨트롤러의 운전 흐름을 참고해 만든 티칭펜던트 UI로, 운전 모드, 안전 인터록, JOG 조작, I/O 모니터링을 한 화면에서 다룹니다.",
+    "periodStart": "2026-08",
+    "periodEnd": "2026-08",
     "softSkills": [
-      "자기 주도 학습",
-      "설명력",
-      "문서화"
+      "직무 이해",
+      "사용자 관점 설계"
     ],
     "hardSkills": [
-      "Python",
-      "NumPy",
-      "Matplotlib",
-      "Robot Kinematics"
+      "C#",
+      "WinForms",
+      ".NET Framework"
     ],
     "competencies": [
-      "운동 프로파일",
-      "좌표 변환",
-      "순기구학·역기구학",
-      "자코비안",
-      "쿼터니언"
+      "운전 모드 전환",
+      "안전 인터록",
+      "JOG 조작",
+      "디지털 I/O 모니터링",
+      "커스텀 2D 뷰포트"
     ],
-    "situation": "실기를 준비하면서 공개 예제를 봤는데, 주석이 기호 위주라 처음 보는 사람은 따라가기 어려웠습니다.",
-    "task": "공개 예제를 하나도 빼지 않고, 혼자서도 따라갈 수 있는 해설로 다시 쓰려 했습니다.",
+    "situation": "공정 검토와 POC를 맡는 로봇 엔지니어 직무를 준비하면서, 산업용 로봇 컨트롤러의 운전 흐름을 직접 구현해 보기로 했습니다.",
+    "task": "운전 모드, Servo 상태, 비상정지 여부를 한 화면에 띄우고, 조건이 맞지 않으면 조작이 막히는 데스크톱 앱을 목표로 잡았습니다.",
     "actions": [
-      "에피소드마다 개념, 식, 손계산, 코드 해설, 자주 틀리는 부분을 담아 해설 작성",
-      "개념 그림, 계산 결과 그래프, 흐름도를 직접 계산해서 그림",
-      "원본 코드는 그대로 두고 한국어 주석판을 따로 작성",
-      "실기 연습 문제를 출제기준 항목별로 해설과 연결한 대응표 작성"
+      "MANUAL, AUTO, REMOTE 운전 모드 전환, Servo ON/OFF, 비상정지·리셋 인터록 구현",
+      "BASE, TOOL, WORLD 좌표계와 조그 단위를 고르고 축별로 JOG 조작하면 TCP 좌표가 갱신되도록 구현",
+      "프로그램 시퀀스를 실행하면서 현재 명령을 강조 표시하고 이벤트 로그를 남기도록 구현",
+      "로봇 암과 작업 좌표를 그리는 2D 뷰포트를 직접 작성"
     ],
     "results": [
-      "전체 에피소드의 해설, 그림, 흐름도 공개",
-      "실기 연습 문제 대응표 완성"
+      "외부 패키지 없이 빌드되는 티칭펜던트 UI 데모 완성",
+      "Servo와 비상정지 상태에 따라 조작이 제한되는 것을 확인"
     ],
-    "competency": "운동 프로파일부터 기구학, 자세 표현까지 로봇 소프트웨어 기초 이론을 손으로 계산하고 코드로 확인하며 다시 정리했습니다.",
+    "competency": "산업용 로봇의 운전 모드와 안전 인터록이 화면에 어떻게 드러나고 조작을 어떻게 막는지 이해했습니다.",
     "links": {
-      "repo": "https://github.com/jinw00ch01/robot-sw-practical-python"
+      "repo": "https://github.com/jinw00ch01/robot-teaching-pendant-ui"
     }
   },
   {
@@ -2932,51 +3468,49 @@
   },
   {
     "no": 23,
-    "slug": "turtlebot-guide-kiosk",
+    "slug": "robot-sw-practical-python",
     "sector": "physical-ai",
-    "icon": "🗺️",
-    "category": "두산로보틱스 ROKEY 부트캠프",
-    "role": "",
-    "title": "TurtleBot 경로 안내 로봇 (ALFRED 초기 버전)",
-    "summary": "터틀봇 여러 대로 경로 안내 로봇을 만들기 시작한 초기 프로토타입입니다. 로봇 상태 관리와 임무 조율의 뼈대에 음성으로도 쓸 수 있는 키오스크를 붙였고, 이 구조가 ALFRED로 이어졌습니다.",
-    "periodStart": "2026-06",
-    "periodEnd": "2026-06",
+    "icon": "📐",
+    "thumbnail": "/projects/robot-sw-practical-python/thumbnail.jpg",
+    "category": "자격증 준비 · 개인 학습",
+    "role": "해설 작성 (개인)",
+    "title": "로봇소프트웨어개발기사 실기 파이썬 예제 해설",
+    "summary": "로봇소프트웨어개발기사 실기 파이썬 예제를 개념, 식, 손계산, 코드 순으로 풀어 쓰고, 직접 그린 그림과 흐름도를 붙인 해설집입니다.",
+    "periodStart": "2026-11",
+    "periodEnd": "2026-11",
     "softSkills": [
-      "사용자 관점 설계",
-      "빠른 프로토타이핑"
+      "자기 주도 학습",
+      "설명력",
+      "문서화"
     ],
     "hardSkills": [
-      "ROS 2",
       "Python",
-      "TurtleBot4",
-      "Web Frontend",
-      "Soniox STT",
-      "Claude Haiku API",
-      "TTS"
+      "NumPy",
+      "Matplotlib",
+      "Robot Kinematics"
     ],
     "competencies": [
-      "로봇별 상태 관리자와 미션 코디네이터",
-      "mock 로봇",
-      "음성 대화 키오스크",
-      "다국어 UI",
-      "접근성(시각장애인 모드)",
-      "패키지·브랜치 협업 규칙"
+      "운동 프로파일",
+      "좌표 변환",
+      "순기구학·역기구학",
+      "자코비안",
+      "쿼터니언"
     ],
-    "situation": "프로젝트를 시작할 때는 여러 로봇의 상태와 임무를 조율할 구조도, 승객이 목적지를 입력할 수단도 없었습니다.",
-    "task": "로봇 상태 관리와 임무 조율의 뼈대를 먼저 세우고, 그 위에 시각장애인도 음성만으로 쓸 수 있는 키오스크 UI를 붙이기로 했습니다.",
+    "situation": "실기를 준비하면서 공개 예제를 봤는데, 주석이 기호 위주라 처음 보는 사람은 따라가기 어려웠습니다.",
+    "task": "공개 예제를 하나도 빼지 않고, 혼자서도 따라갈 수 있는 해설로 다시 쓰려 했습니다.",
     "actions": [
-      "로봇별 상태 관리자와 미션 코디네이터, 로봇 없이 시험할 수 있는 mock 로봇 구현",
-      "파트별 폴더, 개인 브랜치와 PR, ROS 2 패키지 형식 같은 협업 규칙 정리",
-      "키오스크 웹 UI 패키지를 추가하고, STT와 LLM을 이용한 음성 대화, 다국어 UI, 층별 빌드 구성",
-      "호출어와 TTS만으로 손을 쓰지 않고 이용하는 시각장애인 모드 구현"
+      "에피소드마다 개념, 식, 손계산, 코드 해설, 자주 틀리는 부분을 담아 해설 작성",
+      "개념 그림, 계산 결과 그래프, 흐름도를 직접 계산해서 그림",
+      "원본 코드는 그대로 두고 한국어 주석판을 따로 작성",
+      "실기 연습 문제를 출제기준 항목별로 해설과 연결한 대응표 작성"
     ],
     "results": [
-      "상태 관리 패키지와 키오스크 UI를 팀 저장소에 반영",
-      "이 구조와 UI가 이후 ALFRED 본 프로젝트로 이어짐"
+      "전체 에피소드의 해설, 그림, 흐름도 공개",
+      "실기 연습 문제 대응표 완성"
     ],
-    "competency": "접근성을 고려한 음성 인터페이스를 설계했고, 짧은 기간에 만든 프로토타입을 다음 프로젝트의 바탕으로 넘겼습니다.",
+    "competency": "운동 프로파일부터 기구학, 자세 표현까지 로봇 소프트웨어 기초 이론을 손으로 계산하고 코드로 확인하며 다시 정리했습니다.",
     "links": {
-      "repo": "https://github.com/junsu122/Rokey_turtlebot"
+      "repo": "https://github.com/jinw00ch01/robot-sw-practical-python"
     }
   },
   {
@@ -3027,6 +3561,99 @@
   },
   {
     "no": 25,
+    "slug": "turtlebot-guide-kiosk",
+    "sector": "physical-ai",
+    "icon": "🗺️",
+    "category": "두산로보틱스 ROKEY 부트캠프",
+    "role": "",
+    "title": "TurtleBot 경로 안내 로봇 (ALFRED 초기 버전)",
+    "summary": "터틀봇 여러 대로 경로 안내 로봇을 만들기 시작한 초기 프로토타입입니다. 로봇 상태 관리와 임무 조율의 뼈대에 음성으로도 쓸 수 있는 키오스크를 붙였고, 이 구조가 ALFRED로 이어졌습니다.",
+    "periodStart": "2026-06",
+    "periodEnd": "2026-06",
+    "softSkills": [
+      "사용자 관점 설계",
+      "빠른 프로토타이핑"
+    ],
+    "hardSkills": [
+      "ROS 2",
+      "Python",
+      "TurtleBot4",
+      "Web Frontend",
+      "Soniox STT",
+      "Claude Haiku API",
+      "TTS"
+    ],
+    "competencies": [
+      "로봇별 상태 관리자와 미션 코디네이터",
+      "mock 로봇",
+      "음성 대화 키오스크",
+      "다국어 UI",
+      "접근성(시각장애인 모드)",
+      "패키지·브랜치 협업 규칙"
+    ],
+    "situation": "프로젝트를 시작할 때는 여러 로봇의 상태와 임무를 조율할 구조도, 승객이 목적지를 입력할 수단도 없었습니다.",
+    "task": "로봇 상태 관리와 임무 조율의 뼈대를 먼저 세우고, 그 위에 시각장애인도 음성만으로 쓸 수 있는 키오스크 UI를 붙이기로 했습니다.",
+    "actions": [
+      "로봇별 상태 관리자와 미션 코디네이터, 로봇 없이 시험할 수 있는 mock 로봇 구현",
+      "파트별 폴더, 개인 브랜치와 PR, ROS 2 패키지 형식 같은 협업 규칙 정리",
+      "키오스크 웹 UI 패키지를 추가하고, STT와 LLM을 이용한 음성 대화, 다국어 UI, 층별 빌드 구성",
+      "호출어와 TTS만으로 손을 쓰지 않고 이용하는 시각장애인 모드 구현"
+    ],
+    "results": [
+      "상태 관리 패키지와 키오스크 UI를 팀 저장소에 반영",
+      "이 구조와 UI가 이후 ALFRED 본 프로젝트로 이어짐"
+    ],
+    "competency": "접근성을 고려한 음성 인터페이스를 설계했고, 짧은 기간에 만든 프로토타입을 다음 프로젝트의 바탕으로 넘겼습니다.",
+    "links": {
+      "repo": "https://github.com/junsu122/Rokey_turtlebot"
+    }
+  },
+  {
+    "no": 26,
+    "slug": "deep-learning-basic",
+    "sector": "data-ml",
+    "icon": "🧩",
+    "thumbnail": "/projects/deep-learning-basic/thumbnail.jpg",
+    "category": "개인 학습",
+    "role": "개인",
+    "title": "딥러닝 기초 학습",
+    "summary": "강의 자료를 따라 PyTorch의 텐서와 자동미분부터 CNN, LSTM, 전이학습, 앙상블까지 직접 실습한 학습 기록입니다.",
+    "periodStart": "2025-02",
+    "periodEnd": "2025-02",
+    "softSkills": [
+      "자기 주도 학습"
+    ],
+    "hardSkills": [
+      "Python",
+      "PyTorch",
+      "timm",
+      "Hugging Face Transformers"
+    ],
+    "competencies": [
+      "DNN",
+      "CNN",
+      "LSTM",
+      "전이학습",
+      "EfficientNet·ViT 앙상블"
+    ],
+    "situation": "딥러닝 프레임워크를 직접 다뤄 본 경험이 부족했습니다.",
+    "task": "텐서 연산부터 전이학습까지, PyTorch 코드를 손으로 써 가며 익히는 데 목표를 뒀습니다.",
+    "actions": [
+      "텐서, 자동미분, 경사하강법을 익히고 DNN 구현",
+      "회귀, 이진 분류, 다중 분류 예제 풀이",
+      "CNN과 LSTM을 이미지, 전력, 주가 데이터에 적용",
+      "ResNet, EfficientNet, ViT로 전이학습과 앙상블 실습"
+    ],
+    "results": [
+      "기초부터 전이학습까지의 실습 노트북 정리"
+    ],
+    "competency": "PyTorch로 모델을 정의하고 학습 루프를 짜는 법을 손에 익혔고, 사전학습 모델을 가져와 미세조정하는 전이학습의 기본도 다뤘습니다.",
+    "links": {
+      "repo": "https://github.com/jinw00ch01/DeepL01"
+    }
+  },
+  {
+    "no": 27,
     "slug": "turtlebot4-mini-project",
     "sector": "physical-ai",
     "icon": "🐢",
@@ -3076,51 +3703,7 @@
     }
   },
   {
-    "no": 26,
-    "slug": "deep-learning-basic",
-    "sector": "data-ml",
-    "icon": "🧩",
-    "thumbnail": "/projects/deep-learning-basic/thumbnail.jpg",
-    "category": "개인 학습",
-    "role": "개인",
-    "title": "딥러닝 기초 학습",
-    "summary": "강의 자료를 따라 PyTorch의 텐서와 자동미분부터 CNN, LSTM, 전이학습, 앙상블까지 직접 실습한 학습 기록입니다.",
-    "periodStart": "2025-02",
-    "periodEnd": "2025-02",
-    "softSkills": [
-      "자기 주도 학습"
-    ],
-    "hardSkills": [
-      "Python",
-      "PyTorch",
-      "timm",
-      "Hugging Face Transformers"
-    ],
-    "competencies": [
-      "DNN",
-      "CNN",
-      "LSTM",
-      "전이학습",
-      "EfficientNet·ViT 앙상블"
-    ],
-    "situation": "딥러닝 프레임워크를 직접 다뤄 본 경험이 부족했습니다.",
-    "task": "텐서 연산부터 전이학습까지, PyTorch 코드를 손으로 써 가며 익히는 데 목표를 뒀습니다.",
-    "actions": [
-      "텐서, 자동미분, 경사하강법을 익히고 DNN 구현",
-      "회귀, 이진 분류, 다중 분류 예제 풀이",
-      "CNN과 LSTM을 이미지, 전력, 주가 데이터에 적용",
-      "ResNet, EfficientNet, ViT로 전이학습과 앙상블 실습"
-    ],
-    "results": [
-      "기초부터 전이학습까지의 실습 노트북 정리"
-    ],
-    "competency": "PyTorch로 모델을 정의하고 학습 루프를 짜는 법을 손에 익혔고, 사전학습 모델을 가져와 미세조정하는 전이학습의 기본도 다뤘습니다.",
-    "links": {
-      "repo": "https://github.com/jinw00ch01/DeepL01"
-    }
-  },
-  {
-    "no": 27,
+    "no": 28,
     "slug": "ml-basic",
     "sector": "data-ml",
     "icon": "📓",

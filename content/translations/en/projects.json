@@ -249,75 +249,130 @@
     ],
     "competency": "I learned to attach JWT authentication to a custom User model and to write Django REST Framework APIs that aggregate across several models, such as grade distributions and per-course statistics."
   },
-  "voice-nut-pick-and-place": {
-    "category": "Doosan Robotics ROKEY Bootcamp",
-    "title": "Voice-Ordered Nut Pick & Place with a Collaborative Robot",
-    "summary": "A ROS 2 system in which you order by voice and a collaborative robot picks nuts by type, sends them out on a conveyor, and announces completion, with voice conversation, perception, and robot control tied together.",
+  "hotdog-mujoco": {
+    "category": "Personal project",
+    "role": "Solo developer",
+    "title": "Hotdog_Mujoco: Fire Search and Suppression Simulation with a Drone and Two Quadruped Robots",
+    "summary": "A firefighting quadruped robot simulation built with MuJoCo and ROS 2, which I learned at the PinkLAB ROBOTWORLD 2026 seminar. In a high-rise building in downtown Seoul, a scout drone scans the glass facade to find the floors on fire, and two Unitree Go2 robots with water cannons (Hotdog1 and Hotdog2) split those floors, climb the emergency stairs, put out the fires, and report where people are. A single policy trained with reinforcement learning handles walking and stair climbing.",
     "softSkills": [
+      "Self-direction",
       "Root-cause analysis",
-      "Collaboration",
-      "Interface coordination"
+      "Validation design",
+      "Structuring",
+      "Documentation"
     ],
     "competencies": [
-      "Oriented box detection and multi-frame fusion",
-      "Comparing and selecting detection models",
-      "Hand-eye based 3D coordinate transform",
-      "Motion sequences and workspace guard",
-      "Pushing clusters apart and recount-and-refill",
-      "Voice conversation pipeline (wake word, STT, LLM, TTS)",
-      "Real-time database session and stock deduction",
-      "Conveyor integration"
+      "Generating MJCF scenes from Python code",
+      "Training a quadruped policy with MuJoCo Warp and PPO",
+      "Terrain curriculum and reward design",
+      "numpy inference for the trained policy and parity checks",
+      "Reproducing rare bugs with soak tests",
+      "Perception with segmentation renders and ray casting",
+      "Quadrotor flight control and scan planning",
+      "Grid maps and A* path planning",
+      "Mission state machine in C++",
+      "Floor assignment and stair rules for two robots",
+      "Rules for avoiding moving people",
+      "One C++ core shared by ctypes and rclcpp",
+      "ROS 2 node layout and simulator lockstep",
+      "Web HUD for mission control"
     ],
-    "situation": "The plan was an unattended nut dispenser, a machine for places such as kiosks, office lounges, and gym vending corners that serves a combination suited to the user's job and how full they feel. It handles almonds, cashews, pistachios, and walnuts, which are small, look alike, point every which way, and often touch. An axis-aligned box could not tell which way to grip them, and with touching nuts the gripper fingers tended to knock the neighbor and miss. Coordinates computed from frames taken while the robot was moving missed, and a nut dropped in transit could still end as a success, a silent failure. Freely spoken orders also had to be turned into quantities the robot could execute.",
-    "task": "The whole flow, from taking the order to announcing completion, had to run as one ROS 2 system on the real robot and send out exactly the types and counts that were ordered. The conversation goes from the wake word to a question about the job, a question about fullness, and a recommended combination, and that combination becomes the robot's task list as is. The demo was meant to bring precise picking, speech recognition, a language model, and vision together, on a structure that could take more items later.",
+    "situation": "The seminar brings up a mobile dual-arm robot in MuJoCo and adds a ROS 2 bridge, sensors, Nav2, and a web dashboard step by step. The first scenario I wrote down had a low-rise building and one robot, and in the first commit the robot only stood in front of the building. The seminar did not cover reinforcement-learning locomotion, coordination between two robots, or drone flight, so I had to study those separately. MuJoCo does not compute combustion or fluids, so fire, smoke, and water had to be imitated with shapes and rules. The only downloaded 3D assets are the Go2 and the Skydio X2 from MuJoCo Menagerie, and all training and testing ran on one GPU laptop.",
+    "task": "I set out to run the whole mission autonomously from start to finish: the drone finds the fire floors, and the two robots put out every fire on them, report where people are, and return to the entrance. Walking on flat ground and going up and down stairs had to be learned as one policy and used unchanged in the building scene. Fire, smoke, and people were to be found and ranged without a trained detector, using a segmentation render and ray casting. The decision code was to live in one C++ library, so that the single-process run and the ROS 2 run use the same source. Success was judged against the simulator's ground truth across different fire scenarios.",
     "actions": [
-      "Collected images tagged with the TCP pose and trained detection models. Because the axis-aligned model needed a separate grip-angle calculation and merged touching nuts into one box, switched to an oriented box model (YOLOv8-OBB)",
-      "Saw in the confusion matrix that cashews were confused with other types and with the background, and shot additional mixed scenes with more cashews to strengthen the data",
-      "Trained a larger model for comparison and, since the gain in precision was small, kept the lighter, faster-training model for operation. Set a conservative confidence threshold to cut down wrong picks",
-      "Fused detections across frames to stabilize center, size, and angle, and redesigned perception as request and response so that only frames captured after the request are used",
-      "Computed base-frame coordinates from the median depth inside the oriented box, pinhole back-projection, and the hand-eye matrix, aligned the grip angle so the gripper closes across the short axis, and applied per-type offsets",
-      "Implemented the motion sequence from approach to return and Modbus TCP gripper control, with a workspace check before each motion. Loaded the robot and workbench into RoboDK to check the workspace and danger zones",
-      "Implemented cluster separation: the gap between two oriented boxes decides whether nuts are touching, and the robot comes down on the side not blocked by a neighbor and pushes them apart with the gripper closed",
-      "Wrote a verification and refill policy that picks the largest area first and compares counts before and after to pick again for any shortfall",
-      "Built the in-browser voice conversation, from wake word and recording to transcription, LLM analysis, and speech synthesis. It asks about job and fullness to recommend a combination and amount, falls back to a randomly chosen combination or a normal amount when an answer is not understood, and checks model output against an allowlist",
-      "Built a 3D web view that shows the robot's current step in real time and changes color with the nut being picked. The screen carries only the key information, and the reason for the recommendation is spoken",
-      "Implemented a real-time session in which the web and the robot read and write the same Supabase row, and an RPC that deducts stock",
-      "Drove the Arduino stepper conveyor through a topic, tied so that it runs only when the robot has opened the gripper at the place position",
-      "Set up launch files, shared configuration, and mock and real switching, and ran the detection node in a Docker container",
-      "Wrote up how problems such as an executor deadlock, a QoS mismatch, and frames captured in motion were solved"
+      "Generated the building, per-floor furniture, street, and rooftop as MJCF from Python code ([building](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/world/building.py), [interior](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/world/interior.py), [props](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/world/props.py)). The only downloaded 3D assets are the Go2 and the Skydio X2 from MuJoCo Menagerie, and everything else is built from primitive shapes",
+      "Wrote a [fire scenario](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/world/firefield.py) generator in which one seed decides the fire floors, the landing fires, and where people are. The same seed gives the same scenario, so a test can be repeated exactly",
+      "MuJoCo does not compute combustion or fluids, so [fire and smoke](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/world/hazards.py) are drawn as non-colliding shapes and each fire has HP that drops when water beads hit it. As HP drops the flame tongues disappear one by one, and only soot remains once the fire is out",
+      "Mounted a water tank, a pan-tilt water cannon, a LiDAR, an IMU, and a Body camera on the [Go2](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/robot/go2.py), and front and downward cameras on the [Skydio X2](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/robot/x2.py). Found that the Go2 trunk carries an explicit inertia, so mass given to added shapes did not reach the physics, and merged the weight of the tank and the LiDAR into the trunk inertia directly",
+      "Wrote the [locomotion training environment](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/rl/env.py) by hand. MuJoCo Warp runs thousands of Go2 robots at once on the GPU and rsl_rl's PPO trains the policy. This is the same combination MuJoCo Playground uses, and since Playground had no quadruped environment that fit, I wrote the terrain, curriculum, and rewards around the building's stairs",
+      "Built a [height-map terrain](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/rl/terrain.py) of flat ground, rough ground, ascending stairs, and descending stairs laid out by difficulty, and moved each robot to a harder or easier cell depending on how far it got compared with the distance its command implied",
+      "The policy observes trunk velocity, gyro and orientation, the velocity command, joint angles and velocities, its previous output, and a grid of ground heights around the body, and outputs target angles for the leg joints. Randomized floor friction, PD gains, trunk mass, and observation noise, with occasional sideways pushes, and ran two reward sets side by side under the same conditions to keep the one that learned faster",
+      "The first policy could barely climb stairs, so I [changed the training setup](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/locomotion-rl.md#계단을-오르게-되기까지-바꾼-것): added trunk velocity to the observations, raised the default stance, turned head contact with a step edge from a fall into a penalty, and fixed the curriculum criterion. Trunk velocity had the largest effect",
+      "Exported the trained weights and ran [inference in numpy](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/control/walk.py) in the building scene. The observation code exists separately on the training side and the building side, so the [training script](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/scripts/train_walk.py) has a check option that compares observations and actions from both for the same robot state",
+      "Reproduced a rare bug where the robot froze standing on the building stairs, using a [soak test](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/scripts/stair_soak.py) that goes up and down while varying the start position, heading, and speed. The [causes](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/locomotion-rl.md#계단에서-굳던-버그) were the height scan reading the stairwell's center wall as a deep ditch, and a reward that paid almost the same for standing still under slow commands. Filled in the scan points hidden by walls, changed the [stair route](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/control/route.py) to follow a line, and continued training with a progress reward added",
+      "Implemented the [Body camera detector](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/perception/camera.py) without a trained model. It counts fire, smoke, and person pixels per object in the segmentation render and accepts those above a threshold, then casts MuJoCo rays (mju_rayGeom) back through sampled pixels and takes the median distance to the hit points. This gives the same values a depth camera would, so it works like RGB-D",
+      "The [LiDAR](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/sensors/lidar.py) casts a ring of rays in one call to measure distances to obstacles, and the [people tracker](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/perception/people.py) reports the position and velocity of nearby people who are not hidden by walls",
+      "The [drone detector](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/perception/aerial.py) works the same way with the glass facade left out of the render, because the segmentation render draws translucent glass as opaque and would otherwise show only glass. It assigns a floor from the height of what it sees and also picks up smoke leaking from windows",
+      "The drone flies with a quadrotor geometric controller, and the C++ [scan plan](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/cpp/src/scout.cpp) sends it up and down the south glass wall in two columns and over the rooftop. Detections that are close together on the same floor are merged, only those seen several times are trusted, and a floor with confirmed fire or indoor smoke is reported as a fire floor",
+      "Extracted a [grid map per floor](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/nav/gridmap.py) from the MuJoCo model and wrote [A* path planning](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/cpp/src/planner.cpp) in C++. A traversal layer at trunk height and a visibility layer at camera height are kept separately, and planned paths are shortened with shortcuts. Nav2 is not used, so that floor changes and the stair rules stay inside one state machine",
+      "Implemented the [mission state machine](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/cpp/src/mission.cpp) in C++ with search, look around, approach, extinguish, stairs, and return. If a fire is no longer visible the robot moves and looks again, and if it cannot move for a while it backs off briefly and replans",
+      "Water is simulated as [individual beads](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/cpp/src/water.cpp) flying on parabolas. Each bead that enters a fire's volume lowers its HP, and a bead that hits a wall or furniture first just bounces off. Hits on walls and furniture are decided with [MuJoCo rays](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/mission/water.py), and the jet is held steady in the world frame while the body sways during walking",
+      "Implemented the [two-robot coordination](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/multi-robot.md) rules. Floors are split so that the robot finishing last finishes as early as possible, only one robot enters a stair flight at a time, and when two robots meet head-on one waits inside its floor. Every control tick the robots exchange positions and stair claims and tell each other which fires are out ([team runner](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/mission/team.py))",
+      "Moved the wandering and evacuating [people](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/world/crowd.py) as mocap bodies. They leave through the entrance if the stairs below are clear of fire and go up to the rooftop if blocked. A robot stops or detours when a person is ahead on its path, postpones the job and does something else first when blocked for long, and enters the stairs only after people have cleared them ([moving people](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/moving-people.md))",
+      "Put the decision code in hotdog_core, a C++ library that knows neither ROS nor MuJoCo. It takes time, robot pose, and a detection list and returns velocity commands and cannon angles, so [unit tests](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/cpp/tests/test_core.cpp) run against fake robots, Python calls it through a [C API](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/cpp/include/hotdog/c_api.h) with ctypes, and the rclcpp nodes use the same source",
+      "On ROS 2 Jazzy, the [simulator node](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/ros/sim.py), one [mission node](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/ros2/hotdog_mission/src/mission_node.cpp) per robot, the [scout and assignment node](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/ros2/hotdog_mission/src/scout_node.cpp), and the HUD node run separately and talk only over topics. Defined [messages](https://github.com/jinw00ch01/Hotdog_Mujoco/tree/main/ros2/hotdog_msgs/msg) for detections, cannon commands, mission status and events, the building plan, and floor assignment, and published LiDAR, IMU, joint states, and TF as standard messages",
+      "Implemented [lockstep](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/ros2-and-hud.md#발맞춤) between the simulator and the nodes. Each command carries the timestamp of the odom it was computed from, and the simulator holds physics until a reply with that timestamp arrives. The robots get the same reply for the same odom whether the run is real time or as fast as possible",
+      "Built the [Web HUD node](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/ros2/hotdog_hud/hotdog_hud/hud_node.py) and its [front end](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/ros2/hotdog_hud/web/hud.js) with only rclpy and the standard-library HTTP server. The unit select buttons pick the drone, Hotdog1, or Hotdog2, and the map, camera, sensor tiles, and status bar switch to that unit",
+      "From the HUD, the operator can send the drone to scan first and then dispatch the robots one at a time, or start everything with the start mission button. After the start the same buttons become pause and resume, and clicking a row in the alert list moves the map to that floor and marks the spot",
+      "Wrote a [mission script](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/scripts/mission.py) that runs the whole mission headless and compares the outcome with the simulator's ground truth, and a [test script](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/scripts/ros_test.py) that brings up all ROS 2 nodes and checks item by item. To separate detection errors from mission rules, the same missions were also run with a [ground-truth detector](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/hotdog/perception/truth.py)",
+      "While running at real-time speed with the HUD up, found that a robot would shoot at one large fire for a long time and then give up. It had stopped in the corridor seeing only one edge of the fire past a door jamb, and the water was hitting the jamb. Now, if the fire has not weakened after a while, the robot moves to a spot where the whole fire is visible, and a large fire counted as two is merged into one on approach ([state machine fix](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/mission.md#상태기계))",
+      "Wrote the README as a software engineering report and organized per-topic [engineering notes](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/engineering/README.md) and a [source list](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/docs/assets/MANIFEST.md) for the figures and videos. The demo video is produced with [recording](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/scripts/demo_record.py) and [editing](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/scripts/make_demo.py) scripts"
     ],
     "results": [
-      "The detection model reached high accuracy on the test set",
-      "After the switch to the oriented box model, cashew recall went up and the grip angle came straight from the model output",
-      "Demonstrated the full flow on the real robot, from voice order to picking, conveyor, and completion display",
-      "Presented real-robot footage of pick and place for each nut type, refill picks for a shortfall, and pushing touching nuts apart",
-      "Most unit tests, the web type check, and the build pass",
-      "Listed next steps: low-stock alerts, offsets that vary with type and size, and splitting nodes into separate containers"
+      "Completed the mission in every scenario tried, with different fire floors and numbers of fires. All fires were put out, everyone on the fire floors was found, and both robots returned to the entrance",
+      "The robots never touched a person in those missions",
+      "Across many fire scenarios the drone never missed a fire floor or reported a wrong one. The scan path depends only on the building's size, so the scan time is the same in every scenario",
+      "Splitting the floors between two robots shortens the robots' mission time compared with one robot doing everything. The time does not halve, because the climb to the highest floor and back stays the same",
+      "The robot went up the building stairs from the ground floor to the rooftop and back down, and after the freeze bug was fixed the soak test showed no falls and no freezes on any stair flight",
+      "The actions of the training-side policy and the numpy export differ only at the level of floating-point error",
+      "Compared with ground truth, the detectors' position error is small for fire and people and larger for smoke, which spreads across the ceiling. Smoke positions are used only for alerts and map display",
+      "From the start of shooting until a fire went out, most water beads hit the fire, and every landing fire was put out by shooting half a floor up from the foot of the stairs",
+      "With the ground-truth detector, two ROS 2 runs of the same mission produced event logs with not a single differing line, and no control tick was missed",
+      "The ROS 2 test that starts the drone and each robot one by one through HUD commands passed every item",
+      "All C++ unit tests pass (map, paths, mission, stair sharing between two robots, avoiding people, water beads, scan)",
+      "The remaining [limitations](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/README.md#15-한계와-다음-단계) are documented too. Robot and drone positions come from the simulator, the detectors have none of a real camera's noise or false detections, verification was done only in simulation on one laptop, and there is no CI"
     ],
-    "competency": "I learned that perception accuracy depends on matching the moment a frame is captured with the robot pose, and I now trace ROS 2 executor and QoS problems back to their cause. When choosing a detection model, I weighed accuracy together with training time, model size, and the post-processing left for later stages.",
+    "competency": "A rare bug did not show up in one or two runs. I could reproduce the stair freeze only after writing a test that repeats the climb while varying the start position, heading, and speed. The causes were in the height scan the policy observes and in a reward that paid for standing still, and tracing them taught me to go through a policy's observations and reward terms one by one. Keeping the decision code in one C++ library let me run unit tests against fake robots and compare the event logs of the single-process run and the ROS 2 run line by line. The fire behind the door jamb never appeared in the fastest runs and only turned up when I ran at real-time speed with the HUD, so I also learned that tests need to run at both speeds.",
     "media": {
-      "gripper-over-nuts": "Nuts on the work plate under the gripper. They are small and point in different directions, so the grip angle has to be known.",
-      "detection-overlap-error": "Detections on touching nuts. Boxes overlap and low-confidence detections are mixed in.",
-      "workspace": "Hardware setup. The collaborative robot, its gripper with a camera mounted on it, the work plate, and the conveyor share one workbench.",
-      "system-architecture": "System architecture. The web app and the robot are connected through Supabase, and the detection model runs in a Docker container.",
-      "service-flow-timeline": "Order processing flow. It moves through standby, voice input, recommendation, dispatch, the task loop, verification, and completion.",
-      "node-architecture": "Node architecture. An order placed on the web goes through Supabase to the task manager node, which calls the perception node and the robot control node.",
-      "dataset-labeling": "Images labeled in Roboflow. Each nut is outlined in a color for its type, and the set mixes scenes where the nuts are apart with scenes where they touch.",
-      "detection-samples-obb": "Test predictions from the oriented box model. Boxes tilt with each nut, and touching nuts are separated one by one. The top row comes from a capture session not used in training.",
-      "perception-pipeline": "Perception pipeline. Oriented boxes are detected in the color image and duplicates are removed, then depth and the hand-eye transform give the position in the robot base frame and the grip angle.",
-      "robodk-safety-zone": "The robot and workbench were loaded into RoboDK to check the workspace. The red boxes are the danger zones.",
-      "task-manager-flow": "Task manager flow. Orders go into a queue, and the state machine calls detection, target selection, pick and place, and the retry policy in turn.",
-      "cluster-gap": "Gap between two oriented boxes. If the gap is below the threshold, the nuts are judged to be touching.",
-      "cluster-entry-point": "Choosing the entry point. The gripper comes straight down on the side that is not blocked by a neighboring nut.",
-      "cluster-push-demo": "Cluster detection and push separation on the real robot. With the gripper closed, the robot pushes touching nuts apart, then picks them one at a time and places them on the conveyor.",
-      "refill-pick": "Refill pick demo. If the recount comes up short, the robot picks the same type again.",
-      "verification-flow": "Verification after a pick. Everything is detected again to see whether the count of the target type went down, and if it did not, the retry policy takes over.",
-      "web-ui-idle-and-working": "Web screens. The left one waits for the wake word, and the right one shows the spoken order, the recommended combination, and the nut being picked while the robot works.",
-      "web-ui-nut-themes": "The terrain and colors on screen change with the type of nut being picked.",
-      "inventory-logs": "Stock change log in Supabase. Each successful pick adds a row, and the reason column tells first picks from refill picks made during verification.",
-      "conveyor-event-gate": "Conveyor event gate. The conveyor runs for a set time only when the robot is inside the place area and the gripper has opened.",
-      "detection-aabb-per-class": "Per-class test metrics of the first model (axis-aligned boxes). Cashew recall lagged behind the other types.",
-      "detection-obb-per-class": "Per-class test metrics of the oriented box model. Cashew recall rose to the level of the other types."
+      "first-commit-vs-now": "Left: the scene at the first commit. Right: the scene now. At the start, one robot only stood in front of a low-rise building.",
+      "floors": "Floor plans seen from above. Every floor has rooms, a corridor, a lobby, and a stairwell in the north-east corner, and the retail, office, and residential floors are furnished differently.",
+      "tower": "The building seen from across the street. The south face is glass, so the drone can see inside from outside. Smoke leaks from the windows of the floors on fire.",
+      "street": "The street in front of the entrance, with a fire engine, parked cars, traffic cones, a hydrant, and street trees. The robots start from the entrance and return to it.",
+      "rooftop": "The rooftop. The H mark is the evacuation point. People whose way down is blocked come up here and wave, and the drone sees them from above.",
+      "stairs-cutaway": "The emergency stairwell with its outer wall drawn translucent. The stairs switch back at each landing and are narrow, so only one robot enters a flight at a time.",
+      "system-architecture": "System architecture. The simulator node runs physics, the walking policy, and detection. The scout node and one mission node per robot wrap the C++ core and make the decisions. The HUD node connects to the browser. Nodes talk only over topics.",
+      "mission-flow": "Mission flow. The drone scans the south glass wall up to the roof and reports the fire floors, which are then split between the two robots. Each robot climbs the emergency stairs, putting out landing fires on the way, searches its floors, puts out fires, reports people, and returns to the entrance. The drone keeps watching from outside.",
+      "state-machine": "The mission state machine of one robot. It moves between stairs, search, look around, approach, extinguish, and return. A fire seen on a landing is put out on the spot, and the robot returns once its floors are done.",
+      "mission-frames": "Scenes from one mission. From top left: the drone scanning the facade, Hotdog1 entering the lobby, Hotdog2 waiting for a person to pass, Hotdog2 putting out a fire, a fire seen by Hotdog1's Body camera, and both robots back at the entrance.",
+      "hotdog-parts": "Hotdog: a Unitree Go2 with a water tank, a pan-tilt water cannon, a LiDAR, an IMU, and a Body camera.",
+      "drone-parts": "The scout drone: a Skydio X2 with a front camera and a downward camera. The cameras have no geometry, so blue circles mark where they sit.",
+      "props-catalog": "One of each prop type laid out in a grid (names are in Korean). Furniture blocks paths on the map and occludes cameras and the water jet, and boxes can be pushed.",
+      "ember": "The same fire as its HP drops. Flame tongues disappear one by one, and only soot remains once it is out.",
+      "fire-big": "A large fire that reaches the ceiling. It has more HP than a regular fire and takes longer to put out.",
+      "fire-stair": "A fire on a stair landing. It sits half a floor up, so the robot stands at the foot of the stairs and shoots upward.",
+      "people-kinds": "The kinds of people. From left: standing, collapsed, walking around a floor, and waving on the rooftop.",
+      "people-evacuate": "Evacuation. A person who came down from an upper floor leaves through the entrance. If the stairs below have no fire, people go down and gather on the sidewalk, and if the way is blocked they go up to the rooftop.",
+      "smoke-window": "Smoke leaking through window gaps on the floors on fire. It is one of the cues the drone sees from outside.",
+      "train-stages": "Checkpoints saved during training, played in order from untrained to final. Left: rough ground. Right: ascending stairs. All robots get the same forward command. Several fall under the early policy, and none fall under the final one.",
+      "stairs-stages": "Training stairs with nearly the same riser height as the building stairs. From left: an early, a mid-training, and the final policy. In the same time, only the final policy reaches the top.",
+      "rl-curves": "Training curves taken from the TensorBoard logs. The horizontal axis is the update count, and the dashed line marks the start of continued training with the progress reward added. The early dip is where a run was interrupted and resumed from a checkpoint.",
+      "rl-terrain": "The training terrain seen from above. Columns are terrain types (flat, rough, ascending stairs, descending stairs) and rows are difficulty levels. A robot that covers most of the distance its command implies moves to a harder cell, and one that covers less than half moves to an easier cell.",
+      "building-stairs": "Hotdog climbing one floor of the building's emergency stairs with the trained policy.",
+      "building-walk": "In the lobby, the robot follows stand, forward, backward, sideways, and turn-in-place commands in turn.",
+      "height-scan": "The height scan under the robot (light blue points) that the policy observes while climbing stairs.",
+      "hotdog-pipeline": "How one Body camera frame becomes detections: the color image, the segmentation (fire red, smoke gray, people blue), the pixels whose depth is measured, and the resulting boxes with distances.",
+      "hotdog-detect": "Hotdog2's Body camera as it approaches a fire. The number on each box is the distance, and red is fire, gray is smoke, blue is a person. It starts shooting water once it is close.",
+      "lidar": "Hotdog1's LiDAR as it walks a fire floor. Light blue lines are the rays and blue dots are the hits.",
+      "detections": "Detections from several spots in the building.",
+      "drone-pipeline": "The drone's front camera. The segmentation render draws translucent glass as opaque. With the glass included, it covers the frame and only the smoke outside the windows shows. With the glass left out, the fire, smoke, and people inside show.",
+      "drone-detect": "The drone's cameras during the scan: the front camera climbing along the south wall, the downward camera looking at the people on the rooftop, then the front camera on the way down. Each box shows the type, floor, and distance.",
+      "drone-outside": "The scout drone climbing past a floor on fire.",
+      "drone-scan": "Frames from the drone's cameras during the scan: fire floors on the way up, the rooftop through the downward camera, fire floors on the way down, and the building from the spot where the drone keeps watch afterward.",
+      "water-jet": "Hotdog1 putting out a fire (chase camera). Water beads fly on a parabola and hit the fire. The right frame is just before the fire goes out.",
+      "fire-extinguish": "Hotdog1 putting out one fire from a doorway. The water is a stream of beads from the nozzle, and each bead that enters the fire's volume lowers its HP. Beads that hit a wall or furniture first just bounce off.",
+      "team-split": "Hotdog1 and Hotdog2 each putting out a fire on a different floor at the same moment (chase cameras).",
+      "two-go2": "The two-robot mission: both robots side by side at the entrance with the drone on its pad, Hotdog2 waiting its turn in the lobby while Hotdog1 climbs the stairs, and the two putting out fires on their own floors at the same moment.",
+      "people-wait": "Hotdog2 waiting for a person to pass, people going down the emergency stairs, and people gathered outside the building and on the rooftop.",
+      "hud-annotated": "The Web HUD with Hotdog1 selected (the HUD is in Korean). Red circles mark things you click and blue boxes mark things you only read. The [table in the README](https://github.com/jinw00ch01/Hotdog_Mujoco/blob/main/README.md#8-관제-화면-web-hud) explains each number.",
+      "hud-tour": "A tour of the HUD that clicks through the controls: start mission, camera tabs, unit select buttons, floor tabs, follow, pause and resume. The red outline on each target and the caption bar at the bottom were added to the recording.",
+      "hud-buttons": "The labels on the unit toggle button and the team button change with the state. From top: before the start, in progress, and after the mission ends.",
+      "hud-scout": "The drone selected during the scan. The front camera shows boxes around the fire, smoke, and people behind the windows, and the alert list fills with what the drone sees. The robots wait on the ground floor until the floors are assigned.",
+      "hud-drone": "Selecting the drone switches the status bar, sensor tiles, and camera tabs to the drone's.",
+      "hud-fight": "While Hotdog1 puts out a large fire in a lobby, the target panel on the right shows the fire's number, distance, and HP bar. The map shows a white dashed circle around the targeted fire and the line of the water jet.",
+      "hud-alert": "The alert list filtered to the drone's alerts, with one row clicked. The map switches to that floor and a white ring spreads from the spot. The red outline on the clicked row was drawn onto the image.",
+      "distance-error": "Estimated distance against true distance. Points on the gray line are exact. The top row is Hotdog and the bottom row is the drone. Fire and people sit on the line, and smoke strays from it.",
+      "team-map": "The paths the two robots took on two fire floors. Hotdog2 handled one floor and Hotdog1 the other.",
+      "hud-done": "The HUD after the mission. Both robots are back at the entrance, and the number of fires found matches the number put out. The bottom line is the ground truth known to the simulator."
     }
   },
   "dacon-robot-world-model": {
@@ -457,67 +512,75 @@
     ],
     "competency": "I designed the relationships between many entities as a schema and carried that schema through the API to the screens, doing every step myself."
   },
-  "fairy-pancake-workshop": {
+  "voice-nut-pick-and-place": {
     "category": "Doosan Robotics ROKEY Bootcamp",
-    "title": "Fairy Pancake Workshop: Pancake Process Automation with a Collaborative Robot",
-    "summary": "A pancake cooking automation system in which one collaborative robot changes its own tools to go from placing the dough to adding toppings. Ordering and recovery after a stop are handled from a customer kiosk and an admin dashboard.",
+    "title": "Voice-Ordered Nut Pick & Place with a Collaborative Robot",
+    "summary": "A ROS 2 system in which you order by voice and a collaborative robot picks nuts by type, sends them out on a conveyor, and announces completion, with voice conversation, perception, and robot control tied together.",
     "softSkills": [
-      "Problem solving",
+      "Root-cause analysis",
       "Collaboration",
-      "Structuring",
-      "Documentation"
+      "Interface coordination"
     ],
     "competencies": [
-      "Force and compliance control",
-      "Spline, arc, spiral, and periodic motion",
-      "Gripper-based tool changing",
-      "Protective and emergency stop detection and recovery",
-      "Customer kiosk and admin dashboard",
-      "Central coordinate management and per-step standalone tools",
-      "Requirements and test design following the V-model",
-      "Safety zone setup for a collaborative workspace"
+      "Oriented box detection and multi-frame fusion",
+      "Comparing and selecting detection models",
+      "Hand-eye based 3D coordinate transform",
+      "Motion sequences and workspace guard",
+      "Pushing clusters apart and recount-and-refill",
+      "Voice conversation pipeline (wake word, STT, LLM, TTS)",
+      "Real-time database session and stock deduction",
+      "Conveyor integration"
     ],
-    "situation": "Cooking pancakes keeps a person at the grill the whole time, the hot plate is a hazard, and toppings make the process more involved. Handing the job to a robot was not simple either: gripping, pressing, flipping, squeezing, and sprinkling are all different motions, more than a single end effector could easily cover. The dough is soft and takes a different shape each time, so position control alone could not handle it. The robot works next to people, so it needed a way to carry on after a stop, and customers and staff needed screens to order and watch without touching the robot.",
-    "task": "One robot had to finish the whole process by switching tools, and people had to be able to order, track progress, and recover from a stop from web screens alone, without touching the robot. The requirements were split into order intake, real-time feedback, tool use, repeated work, extra work for toppings, exception handling, and safety, and following the V-model each one was paired with the test stage that would check it.",
+    "situation": "The plan was an unattended nut dispenser, a machine for places such as kiosks, office lounges, and gym vending corners that serves a combination suited to the user's job and how full they feel. It handles almonds, cashews, pistachios, and walnuts, which are small, look alike, point every which way, and often touch. An axis-aligned box could not tell which way to grip them, and with touching nuts the gripper fingers tended to knock the neighbor and miss. Coordinates computed from frames taken while the robot was moving missed, and a nut dropped in transit could still end as a success, a silent failure. Freely spoken orders also had to be turned into quantities the robot could execute.",
+    "task": "The whole flow, from taking the order to announcing completion, had to run as one ROS 2 system on the real robot and send out exactly the types and counts that were ordered. The conversation goes from the wake word to a question about the job, a question about fullness, and a recommended combination, and that combination becomes the robot's task list as is. The demo was meant to bring precise picking, speech recognition, a language model, and vision together, on a structure that could take more items later.",
     "actions": [
-      "Followed the V-model from requirements, system architecture, and flow chart and screen design through implementation to unit, integration, system, and acceptance testing",
-      "Built a tool-changing structure in which the robot picks up, uses, and puts back the tongs, press, spatula, sauce bottle, and powder shaker itself, using combinations of gripper width presets",
-      "Made the press push with a target force, and made the flip stay against the grill surface at low stiffness before turning the pancake with a fast swing and a spline sweep",
-      "Dispensed sauce by squeezing the bottle with the gripper along a spiral path, and sprinkled powder by turning the shaker over and shaking it periodically",
-      "Tuned each step in unit tests: the grip and tong placement for holding the dough, the pressing force, the path for setting down the plate, the spatula coordinates, the squeeze on the sauce bottle, and the axes and range for shaking the powder",
-      "Merged the per-step scripts that had been run separately, refactored them into helpers, managers, and tasks layers, and kept the coordinates in one place",
-      "Built the Firebase backend that links the web and the robot, a customer kiosk with topping selection, progress animation, and voice guidance, and an admin dashboard for ordering, pausing, and releasing stops",
-      "Split the backend into a task node and a control node so that pause and resume commands still get through while a motion is running",
-      "Detected protective and emergency stops by polling the robot state, and added staged recovery, gripper state restoration, and motion retry",
-      "Divided the workspace into a reduced collision sensitivity zone, a space limit zone, and a collaborative workspace, with a lower force limit and higher collision sensitivity where people share the space",
-      "Wrote development tools such as standalone step runners, automatic Tool/TCP verification, and a robot monitor GUI"
+      "Collected images tagged with the TCP pose and trained detection models. Because the axis-aligned model needed a separate grip-angle calculation and merged touching nuts into one box, switched to an oriented box model (YOLOv8-OBB)",
+      "Saw in the confusion matrix that cashews were confused with other types and with the background, and shot additional mixed scenes with more cashews to strengthen the data",
+      "Trained a larger model for comparison and, since the gain in precision was small, kept the lighter, faster-training model for operation. Set a conservative confidence threshold to cut down wrong picks",
+      "Fused detections across frames to stabilize center, size, and angle, and redesigned perception as request and response so that only frames captured after the request are used",
+      "Computed base-frame coordinates from the median depth inside the oriented box, pinhole back-projection, and the hand-eye matrix, aligned the grip angle so the gripper closes across the short axis, and applied per-type offsets",
+      "Implemented the motion sequence from approach to return and Modbus TCP gripper control, with a workspace check before each motion. Loaded the robot and workbench into RoboDK to check the workspace and danger zones",
+      "Implemented cluster separation: the gap between two oriented boxes decides whether nuts are touching, and the robot comes down on the side not blocked by a neighbor and pushes them apart with the gripper closed",
+      "Wrote a verification and refill policy that picks the largest area first and compares counts before and after to pick again for any shortfall",
+      "Built the in-browser voice conversation, from wake word and recording to transcription, LLM analysis, and speech synthesis. It asks about job and fullness to recommend a combination and amount, falls back to a randomly chosen combination or a normal amount when an answer is not understood, and checks model output against an allowlist",
+      "Built a 3D web view that shows the robot's current step in real time and changes color with the nut being picked. The screen carries only the key information, and the reason for the recommendation is spoken",
+      "Implemented a real-time session in which the web and the robot read and write the same Supabase row, and an RPC that deducts stock",
+      "Drove the Arduino stepper conveyor through a topic, tied so that it runs only when the robot has opened the gripper at the place position",
+      "Set up launch files, shared configuration, and mock and real switching, and ran the detection node in a Docker container",
+      "Wrote up how problems such as an executor deadlock, a QoS mismatch, and frames captured in motion were solved"
     ],
     "results": [
-      "Demonstrated the whole process on the real robot, from web order to completion",
-      "Pause and resume, and recovery after real contact and emergency stops, work on the real robot",
-      "Confirmed the recovery procedure in system testing: a detected collision raises an error notice on the kiosk, an admin clears it from the admin screen, and the kiosk returns to the customer screen",
-      "Summarized the path from project background to safety zone acceptance testing in a presentation deck and a demo video",
-      "Documented requirements, architecture, process flow, safety and recovery, testing, and a retrospective",
-      "Recorded the limits: no unit tests or CI, reliance on taught coordinates, and no web authentication"
+      "The detection model reached high accuracy on the test set",
+      "After the switch to the oriented box model, cashew recall went up and the grip angle came straight from the model output",
+      "Demonstrated the full flow on the real robot, from voice order to picking, conveyor, and completion display",
+      "Presented real-robot footage of pick and place for each nut type, refill picks for a shortfall, and pushing touching nuts apart",
+      "Most unit tests, the web type check, and the build pass",
+      "Listed next steps: low-stock alerts, offsets that vary with type and size, and splitting nodes into separate containers"
     ],
-    "competency": "I designed force control and stop recovery for a collaborative robot myself, and saw that keeping robot calls in one place makes it easier to add exception handling.",
+    "competency": "I learned that perception accuracy depends on matching the moment a frame is captured with the robot pose, and I now trace ROS 2 executor and QoS problems back to their cause. When choosing a detection model, I weighed accuracy together with training time, model size, and the post-processing left for later stages.",
     "media": {
-      "system-architecture": "System architecture. The web screens and the control PC talk through Firebase over Wi-Fi, and the control PC connects to the robot and gripper over Ethernet.",
-      "flow-chart": "Process flow chart. It starts with a web order and goes through dough placement, pressing, plate setting, flipping, plating, sauce, and powder.",
-      "node-architecture": "Node architecture. The task node owns the tool manager and the per-step tasks, and every robot call goes through IOManager.",
-      "kiosk-robot-sync": "The kiosk progress screen (bottom right) advances together with the robot. The demo used a model pancake made of yellow clay.",
-      "kiosk-order": "Kiosk order screens. The customer picks eat-in or takeout on the start screen, then chooses syrup and powder.",
-      "kiosk-progress": "Kiosk progress screens. The picture and message change at each step, from order confirmation to sprinkling powder.",
-      "plate-good-case": "Plate setting. The motion was simplified so the plate no longer touches the other tools.",
-      "flip-to-plate": "The spatula lifts the pancake, flips it, and moves it to the plate.",
-      "spatula-coordinates": "Points tried on a grid while finding the spatula coordinates.",
-      "topping": "The powder shaker is tilted over the plate and shaken. The sauce was applied in the previous step.",
-      "press-force-profile": "Force record during pressing. After touching the dough, the press pushes to the target force and holds it, then lifts and shakes the tool off.",
-      "backend-threads": "Threads and nodes in the backend: a main thread reading the command queue, a task thread running the process, a thread checking robot state, and a thread spinning the control node.",
-      "safety-zones": "Safety zones. Blue is the reduced collision sensitivity zone, red is the space limit zone, and yellow is the collaborative workspace.",
-      "admin-recovery": "The kiosk error notice and the admin screen when a collision is detected.",
-      "final-plate": "The plate at the end of the process, with sauce and powder on the model pancake.",
-      "ui-cobot-integration": "Integration test: checking that an order sent from the web screen moves the robot."
+      "gripper-over-nuts": "Nuts on the work plate under the gripper. They are small and point in different directions, so the grip angle has to be known.",
+      "detection-overlap-error": "Detections on touching nuts. Boxes overlap and low-confidence detections are mixed in.",
+      "workspace": "Hardware setup. The collaborative robot, its gripper with a camera mounted on it, the work plate, and the conveyor share one workbench.",
+      "system-architecture": "System architecture. The web app and the robot are connected through Supabase, and the detection model runs in a Docker container.",
+      "service-flow-timeline": "Order processing flow. It moves through standby, voice input, recommendation, dispatch, the task loop, verification, and completion.",
+      "node-architecture": "Node architecture. An order placed on the web goes through Supabase to the task manager node, which calls the perception node and the robot control node.",
+      "dataset-labeling": "Images labeled in Roboflow. Each nut is outlined in a color for its type, and the set mixes scenes where the nuts are apart with scenes where they touch.",
+      "detection-samples-obb": "Test predictions from the oriented box model. Boxes tilt with each nut, and touching nuts are separated one by one. The top row comes from a capture session not used in training.",
+      "perception-pipeline": "Perception pipeline. Oriented boxes are detected in the color image and duplicates are removed, then depth and the hand-eye transform give the position in the robot base frame and the grip angle.",
+      "robodk-safety-zone": "The robot and workbench were loaded into RoboDK to check the workspace. The red boxes are the danger zones.",
+      "task-manager-flow": "Task manager flow. Orders go into a queue, and the state machine calls detection, target selection, pick and place, and the retry policy in turn.",
+      "cluster-gap": "Gap between two oriented boxes. If the gap is below the threshold, the nuts are judged to be touching.",
+      "cluster-entry-point": "Choosing the entry point. The gripper comes straight down on the side that is not blocked by a neighboring nut.",
+      "cluster-push-demo": "Cluster detection and push separation on the real robot. With the gripper closed, the robot pushes touching nuts apart, then picks them one at a time and places them on the conveyor.",
+      "refill-pick": "Refill pick demo. If the recount comes up short, the robot picks the same type again.",
+      "verification-flow": "Verification after a pick. Everything is detected again to see whether the count of the target type went down, and if it did not, the retry policy takes over.",
+      "web-ui-idle-and-working": "Web screens. The left one waits for the wake word, and the right one shows the spoken order, the recommended combination, and the nut being picked while the robot works.",
+      "web-ui-nut-themes": "The terrain and colors on screen change with the type of nut being picked.",
+      "inventory-logs": "Stock change log in Supabase. Each successful pick adds a row, and the reason column tells first picks from refill picks made during verification.",
+      "conveyor-event-gate": "Conveyor event gate. The conveyor runs for a set time only when the robot is inside the place area and the gripper has opened.",
+      "detection-aabb-per-class": "Per-class test metrics of the first model (axis-aligned boxes). Cashew recall lagged behind the other types.",
+      "detection-obb-per-class": "Per-class test metrics of the oriented box model. Cashew recall rose to the level of the other types."
     }
   },
   "dacon-afda-dashcam": {
@@ -604,80 +667,67 @@
     ],
     "competency": "I learned the Spring basics of configuring authentication and authorization with Spring Security and handling entities with JPA."
   },
-  "alfred-subway-escort": {
+  "fairy-pancake-workshop": {
     "category": "Doosan Robotics ROKEY Bootcamp",
-    "title": "ALFRED: Multi-Robot Relay Escort for Subway Stations",
-    "summary": "A ROS 2 system in which one TurtleBot4 per floor of a subway station hands a passenger on to the next and walks with them to their destination. Requests come in by kiosk touch or a wake word, and on patrol the robots look for fires, injured people, hazardous objects, and lost items and report them to the monitoring screens.",
+    "title": "Fairy Pancake Workshop: Pancake Process Automation with a Collaborative Robot",
+    "summary": "A pancake cooking automation system in which one collaborative robot changes its own tools to go from placing the dough to adding toppings. Ordering and recovery after a stop are handled from a customer kiosk and an admin dashboard.",
     "softSkills": [
+      "Problem solving",
       "Collaboration",
-      "User-centered design",
-      "Contract-first integration"
+      "Structuring",
+      "Documentation"
     ],
     "competencies": [
-      "Cross-floor multi-robot relay escort",
-      "Switching between patrol and escort, docking and undocking",
-      "Walking pace following from ArUco marker size",
-      "YOLOv8 detection with depth-based map coordinates",
-      "Emergency response by event type",
-      "Connecting the browser and ROS 2 through rosbridge",
-      "Kiosk screens driven by robot state",
-      "Voice guidance, a mode for visually impaired users, multiple languages",
-      "Observation-only monitoring server and per-floor 3D view",
-      "Remote monitoring built on Supabase and Vercel"
+      "Force and compliance control",
+      "Spline, arc, spiral, and periodic motion",
+      "Gripper-based tool changing",
+      "Protective and emergency stop detection and recovery",
+      "Customer kiosk and admin dashboard",
+      "Central coordinate management and per-step standalone tools",
+      "Requirements and test design following the V-model",
+      "Safety zone setup for a collaborative workspace"
     ],
-    "situation": "Stations are full of visitors who do not know the way, foreigners, and older people, and station staff answer the same directions questions over and over. A single robot cannot ride an elevator or escalator, so it could not finish a cross-floor trip on its own. Visually impaired people find touch kiosks hard to use, and because walking speeds differ, a robot moving at a fixed speed leaves slower people behind. Robot topics were visible only on the same LAN, so nobody off site could see what was happening.",
-    "task": "Two robots, one per floor, had to hand a passenger over at a transfer point, and a passenger who cannot see the screen had to reach the destination by voice alone. Incidents found on patrol had to appear with their map position on the on-site dashboard and on a remote status board.",
+    "situation": "Cooking pancakes keeps a person at the grill the whole time, the hot plate is a hazard, and toppings make the process more involved. Handing the job to a robot was not simple either: gripping, pressing, flipping, squeezing, and sprinkling are all different motions, more than a single end effector could easily cover. The dough is soft and takes a different shape each time, so position control alone could not handle it. The robot works next to people, so it needed a way to carry on after a stop, and customers and staff needed screens to order and watch without touching the robot.",
+    "task": "One robot had to finish the whole process by switching tools, and people had to be able to order, track progress, and recover from a stop from web screens alone, without touching the robot. The requirements were split into order intake, real-time feedback, tool use, repeated work, extra work for toppings, exception handling, and safety, and following the V-model each one was paired with the test stage that would check it.",
     "actions": [
-      "Built a scenario management node that hands over only after both robots have reached their transfer points, choosing the elevator route for visually impaired passengers and the escalator route for everyone else",
-      "Made a patrolling robot accept an escort goal only after cancelling its patrol goal had finished, which stopped the Nav2 connection from dropping during the switch. The robot undocks before guiding and docks at its charger afterwards",
-      "Estimated distance from how much of the frame the ArUco marker on the passenger's clothing takes up, and matched their pace by adjusting only the Nav2 speed limit while leaving drive commands alone. When the marker is lost the robot waits at the lowest speed",
-      "Paired color and depth frames, detected fires, injured people, hazardous objects, and lost items with YOLOv8, and took map coordinates from the depth at the center of each detection box. Confirmation over consecutive frames and duplicate suppression keep the same incident from being reported again and again",
-      "Split robot behavior by incident type, such as going to the emergency exit for a fire or approaching an injured person and waiting for staff to confirm, and returned the robot to patrol once the handled signal arrives",
-      "Had the kiosk exchange JSON messages with the robots over a single rosbridge WebSocket and change screens only on the state the robot sends. It reconnects when the link drops and queues outgoing messages until it is back",
-      "Matched spoken destinations to station facilities with real-time STT and an LLM. In the mode for visually impaired users, entered with a wake word, every step is read aloud and a beep marks the robot's position while moving. On-screen text, speech recognition, and replies follow Korean, English, Japanese, or Chinese",
-      "Stored incident history and robot status in a monitoring server that only collects ROS 2 topics, and drew a per-floor 3D view with Three.js. The same data also goes to Supabase so a Vercel status board shows it off site",
-      "Trialed a separate avoidance feature that finds low objects the LiDAR misses with the camera and adds them to the costmap as point clouds. Coordinates are converted with the TF from the moment the depth was measured, and obstacles that are no longer seen are cleared after a short delay so the path stops flipping back and forth"
+      "Followed the V-model from requirements, system architecture, and flow chart and screen design through implementation to unit, integration, system, and acceptance testing",
+      "Built a tool-changing structure in which the robot picks up, uses, and puts back the tongs, press, spatula, sauce bottle, and powder shaker itself, using combinations of gripper width presets",
+      "Made the press push with a target force, and made the flip stay against the grill surface at low stiffness before turning the pancake with a fast swing and a spline sweep",
+      "Dispensed sauce by squeezing the bottle with the gripper along a spiral path, and sprinkled powder by turning the shaker over and shaking it periodically",
+      "Tuned each step in unit tests: the grip and tong placement for holding the dough, the pressing force, the path for setting down the plate, the spatula coordinates, the squeeze on the sauce bottle, and the axes and range for shaking the powder",
+      "Merged the per-step scripts that had been run separately, refactored them into helpers, managers, and tasks layers, and kept the coordinates in one place",
+      "Built the Firebase backend that links the web and the robot, a customer kiosk with topping selection, progress animation, and voice guidance, and an admin dashboard for ordering, pausing, and releasing stops",
+      "Split the backend into a task node and a control node so that pause and resume commands still get through while a motion is running",
+      "Detected protective and emergency stops by polling the robot state, and added staged recovery, gripper state restoration, and motion retry",
+      "Divided the workspace into a reduced collision sensitivity zone, a space limit zone, and a collaborative workspace, with a lower force limit and higher collision sensitivity where people share the space",
+      "Wrote development tools such as standalone step runners, automatic Tool/TCP verification, and a robot monitor GUI"
     ],
     "results": [
-      "Demonstrated single-floor guidance, guidance handed over between floors, and guidance for visually impaired passengers on real robots",
-      "Demonstrated the flow of detecting and responding to a fire, an injured person, and a lost item on patrol, then returning to patrol when staff mark the incident as handled",
-      "Chose the detection model whose performance held over the widest range of confidence thresholds, and checked marker distance estimation with tests at several distances",
-      "System-level success rates and response times were not recorded, and low obstacle avoidance was not merged into the full scenario"
+      "Demonstrated the whole process on the real robot, from web order to completion",
+      "Pause and resume, and recovery after real contact and emergency stops, work on the real robot",
+      "Confirmed the recovery procedure in system testing: a detected collision raises an error notice on the kiosk, an admin clears it from the admin screen, and the kiosk returns to the customer screen",
+      "Summarized the path from project background to safety zone acceptance testing in a presentation deck and a demo video",
+      "Documented requirements, architecture, process flow, safety and recovery, testing, and a retrospective",
+      "Recorded the limits: no unit tests or CI, reliance on taught coordinates, and no web authentication"
     ],
-    "competency": "I learned that the state names and message format have to be fixed first if the kiosk and driving code are to be changed separately while the screens still follow the robots. When chaining robots, a step that waits for both to arrive keeps the passenger from being left alone, and keeping the monitoring server to observation stops a server problem from spreading into driving.",
+    "competency": "I designed force control and stop recovery for a collaborative robot myself, and saw that keeping robot calls in one place makes it easier to add exception handling.",
     "media": {
-      "background-demand": "Background. The need for wayfinding came from people with reduced mobility, an aging population, subway ridership, and foreign visitors.",
-      "system-architecture": "System architecture. Each floor pairs a kiosk laptop with a TurtleBot4, and the main PC runs scenario management and the monitoring server.",
-      "software-modules": "The software is split into four modules: user interaction, driving and escort, monitoring server and database, and vision and event detection.",
-      "hardware-components": "Hardware: TurtleBot4 robots, a laptop mounted on each robot, OAK-D cameras and LiDAR, and charging docks.",
-      "scenario-flow": "One cross-floor escort. The robot that receives the request during patrol guides the passenger to the transfer point, the next robot continues to the destination, and both return to patrol.",
-      "handover-steps": "Handover steps. Both robots set off together and wait until both have arrived, and once the passenger changes floors the upstairs robot takes over.",
-      "handover-relay": "The relay. Both robots move to the transfer points on their floors at the same time.",
-      "relay-screens": "Kiosk screens on both floors during a relay. Each screen changes with the state its own robot sends.",
-      "aruco-escort": "ArUco pace following. The robot leads and watches the passenger's marker, slows down as the passenger falls behind, and waits at the lowest speed when it loses the marker.",
-      "bbox-area-speed": "The larger the marker appears in the frame, the closer the passenger is taken to be, and the higher the speed limit goes.",
-      "camera-resolution": "Marker recognition by camera resolution. At low resolution the marker was missed at long range, so the resolution was raised.",
-      "state-screens": "Robot states mapped to kiosk screens. The patrol, guidance, arrival, and emergency screens change only on the state the robot sends.",
-      "voice-pipeline": "The voice pipeline. It gates out noise, transcribes in real time, detects the end of speech, and then an LLM matches the destination to a station facility.",
-      "wake-word-vi-mode": "The mode for visually impaired users starts with a wake word. The wake word is heard by the browser's built-in speech recognition, so the paid STT is not used while idle.",
-      "multilingual": "Multilingual screens. On-screen text, speech recognition, and LLM replies all follow the selected language.",
-      "detector-node": "Inputs and rules of the detector node. An event is issued only after per-class thresholds, confirmation over consecutive frames, duplicate suppression, and conversion to map coordinates.",
-      "detection-samples": "Detection examples: a fire prop, a knife, a fallen person, and a wallet. Faces are blurred.",
-      "cctv-depth-position": "Locating objects from the camera acting as CCTV. The position comes from where the bottom of the detection box meets the floor.",
-      "fire-response": "Fire response. A patrolling robot that detects a fire stops and heads to the emergency exit. Played at higher speed.",
-      "lost-item-detect": "Lost item detection. The robot sees a wallet on the floor, records its position, and continues the patrol.",
-      "monitor-architecture": "Monitoring architecture. Robot topics are collected and stored in both SQLite and Supabase, while video goes separately over WebRTC.",
-      "viz3d-floors": "Per-floor 3D monitoring view drawn with Three.js. The combined view shows both floors at once, and robot markers follow the robots' actual positions.",
-      "dashboard-overview": "Overview tab of the on-site dashboard, with headline indicators, the 3D view, and per-robot status on one screen.",
-      "monitor-lost-item-alarm": "The monitoring screen when a lost item event arrives. An alert appears at the top and the position is marked on the 3D map.",
-      "vercel-board": "The remote status board hosted on Vercel. Only signed-in users can view it, read-only.",
-      "vercel-mobile": "The mobile layout of the remote board. Tables become card lists and the tab bar sits at the bottom.",
-      "obstacle-pipeline": "Low obstacle avoidance trial. The distance to an object found by the camera is measured, the object is turned into a point cloud and put into the costmap, and Nav2 replans the path.",
-      "obstacle-avoid": "The robot goes around a low obstacle that the LiDAR cannot see.",
-      "obstacle-fix": "After the fix. The obstacle stays in place while it is still observed, so the path no longer flips back.",
-      "distance-accuracy": "Marker distance estimation check. The error grows with distance, and estimates come out slightly shorter than the true distance.",
-      "model-comparison": "Detection model comparison. Accuracy was similar across models, so the one whose performance held over the widest range of confidence thresholds was chosen.",
-      "fire-event-log": "The monitoring screen after fire detections were recorded in the event history and operating statistics."
+      "system-architecture": "System architecture. The web screens and the control PC talk through Firebase over Wi-Fi, and the control PC connects to the robot and gripper over Ethernet.",
+      "flow-chart": "Process flow chart. It starts with a web order and goes through dough placement, pressing, plate setting, flipping, plating, sauce, and powder.",
+      "node-architecture": "Node architecture. The task node owns the tool manager and the per-step tasks, and every robot call goes through IOManager.",
+      "kiosk-robot-sync": "The kiosk progress screen (bottom right) advances together with the robot. The demo used a model pancake made of yellow clay.",
+      "kiosk-order": "Kiosk order screens. The customer picks eat-in or takeout on the start screen, then chooses syrup and powder.",
+      "kiosk-progress": "Kiosk progress screens. The picture and message change at each step, from order confirmation to sprinkling powder.",
+      "plate-good-case": "Plate setting. The motion was simplified so the plate no longer touches the other tools.",
+      "flip-to-plate": "The spatula lifts the pancake, flips it, and moves it to the plate.",
+      "spatula-coordinates": "Points tried on a grid while finding the spatula coordinates.",
+      "topping": "The powder shaker is tilted over the plate and shaken. The sauce was applied in the previous step.",
+      "press-force-profile": "Force record during pressing. After touching the dough, the press pushes to the target force and holds it, then lifts and shakes the tool off.",
+      "backend-threads": "Threads and nodes in the backend: a main thread reading the command queue, a task thread running the process, a thread checking robot state, and a thread spinning the control node.",
+      "safety-zones": "Safety zones. Blue is the reduced collision sensitivity zone, red is the space limit zone, and yellow is the collaborative workspace.",
+      "admin-recovery": "The kiosk error notice and the admin screen when a collision is detected.",
+      "final-plate": "The plate at the end of the process, with sauce and powder on the model pancake.",
+      "ui-cobot-integration": "Integration test: checking that an order sent from the web screen moves the robot."
     }
   },
   "vessel-identification": {
@@ -806,6 +856,116 @@
     ],
     "competency": "I learned to combine weather API and LLM calls in one Flask server, and got a first look at network packet capture by counting packets per second with Scapy."
   },
+  "alfred-subway-escort": {
+    "category": "Doosan Robotics ROKEY Bootcamp",
+    "title": "ALFRED: Multi-Robot Relay Escort for Subway Stations",
+    "summary": "A ROS 2 system in which one TurtleBot4 per floor of a subway station hands a passenger on to the next and walks with them to their destination. Requests come in by kiosk touch or a wake word, and on patrol the robots look for fires, injured people, hazardous objects, and lost items and report them to the monitoring screens.",
+    "softSkills": [
+      "Collaboration",
+      "User-centered design",
+      "Contract-first integration"
+    ],
+    "competencies": [
+      "Cross-floor multi-robot relay escort",
+      "Switching between patrol and escort, docking and undocking",
+      "Walking pace following from ArUco marker size",
+      "YOLOv8 detection with depth-based map coordinates",
+      "Emergency response by event type",
+      "Connecting the browser and ROS 2 through rosbridge",
+      "Kiosk screens driven by robot state",
+      "Voice guidance, a mode for visually impaired users, multiple languages",
+      "Observation-only monitoring server and per-floor 3D view",
+      "Remote monitoring built on Supabase and Vercel"
+    ],
+    "situation": "Stations are full of visitors who do not know the way, foreigners, and older people, and station staff answer the same directions questions over and over. A single robot cannot ride an elevator or escalator, so it could not finish a cross-floor trip on its own. Visually impaired people find touch kiosks hard to use, and because walking speeds differ, a robot moving at a fixed speed leaves slower people behind. Robot topics were visible only on the same LAN, so nobody off site could see what was happening.",
+    "task": "Two robots, one per floor, had to hand a passenger over at a transfer point, and a passenger who cannot see the screen had to reach the destination by voice alone. Incidents found on patrol had to appear with their map position on the on-site dashboard and on a remote status board.",
+    "actions": [
+      "Built a scenario management node that hands over only after both robots have reached their transfer points, choosing the elevator route for visually impaired passengers and the escalator route for everyone else",
+      "Made a patrolling robot accept an escort goal only after cancelling its patrol goal had finished, which stopped the Nav2 connection from dropping during the switch. The robot undocks before guiding and docks at its charger afterwards",
+      "Estimated distance from how much of the frame the ArUco marker on the passenger's clothing takes up, and matched their pace by adjusting only the Nav2 speed limit while leaving drive commands alone. When the marker is lost the robot waits at the lowest speed",
+      "Paired color and depth frames, detected fires, injured people, hazardous objects, and lost items with YOLOv8, and took map coordinates from the depth at the center of each detection box. Confirmation over consecutive frames and duplicate suppression keep the same incident from being reported again and again",
+      "Split robot behavior by incident type, such as going to the emergency exit for a fire or approaching an injured person and waiting for staff to confirm, and returned the robot to patrol once the handled signal arrives",
+      "Had the kiosk exchange JSON messages with the robots over a single rosbridge WebSocket and change screens only on the state the robot sends. It reconnects when the link drops and queues outgoing messages until it is back",
+      "Matched spoken destinations to station facilities with real-time STT and an LLM. In the mode for visually impaired users, entered with a wake word, every step is read aloud and a beep marks the robot's position while moving. On-screen text, speech recognition, and replies follow Korean, English, Japanese, or Chinese",
+      "Stored incident history and robot status in a monitoring server that only collects ROS 2 topics, and drew a per-floor 3D view with Three.js. The same data also goes to Supabase so a Vercel status board shows it off site",
+      "Trialed a separate avoidance feature that finds low objects the LiDAR misses with the camera and adds them to the costmap as point clouds. Coordinates are converted with the TF from the moment the depth was measured, and obstacles that are no longer seen are cleared after a short delay so the path stops flipping back and forth"
+    ],
+    "results": [
+      "Demonstrated single-floor guidance, guidance handed over between floors, and guidance for visually impaired passengers on real robots",
+      "Demonstrated the flow of detecting and responding to a fire, an injured person, and a lost item on patrol, then returning to patrol when staff mark the incident as handled",
+      "Chose the detection model whose performance held over the widest range of confidence thresholds, and checked marker distance estimation with tests at several distances",
+      "System-level success rates and response times were not recorded, and low obstacle avoidance was not merged into the full scenario"
+    ],
+    "competency": "I learned that the state names and message format have to be fixed first if the kiosk and driving code are to be changed separately while the screens still follow the robots. When chaining robots, a step that waits for both to arrive keeps the passenger from being left alone, and keeping the monitoring server to observation stops a server problem from spreading into driving.",
+    "media": {
+      "background-demand": "Background. The need for wayfinding came from people with reduced mobility, an aging population, subway ridership, and foreign visitors.",
+      "system-architecture": "System architecture. Each floor pairs a kiosk laptop with a TurtleBot4, and the main PC runs scenario management and the monitoring server.",
+      "software-modules": "The software is split into four modules: user interaction, driving and escort, monitoring server and database, and vision and event detection.",
+      "hardware-components": "Hardware: TurtleBot4 robots, a laptop mounted on each robot, OAK-D cameras and LiDAR, and charging docks.",
+      "scenario-flow": "One cross-floor escort. The robot that receives the request during patrol guides the passenger to the transfer point, the next robot continues to the destination, and both return to patrol.",
+      "handover-steps": "Handover steps. Both robots set off together and wait until both have arrived, and once the passenger changes floors the upstairs robot takes over.",
+      "handover-relay": "The relay. Both robots move to the transfer points on their floors at the same time.",
+      "relay-screens": "Kiosk screens on both floors during a relay. Each screen changes with the state its own robot sends.",
+      "aruco-escort": "ArUco pace following. The robot leads and watches the passenger's marker, slows down as the passenger falls behind, and waits at the lowest speed when it loses the marker.",
+      "bbox-area-speed": "The larger the marker appears in the frame, the closer the passenger is taken to be, and the higher the speed limit goes.",
+      "camera-resolution": "Marker recognition by camera resolution. At low resolution the marker was missed at long range, so the resolution was raised.",
+      "state-screens": "Robot states mapped to kiosk screens. The patrol, guidance, arrival, and emergency screens change only on the state the robot sends.",
+      "voice-pipeline": "The voice pipeline. It gates out noise, transcribes in real time, detects the end of speech, and then an LLM matches the destination to a station facility.",
+      "wake-word-vi-mode": "The mode for visually impaired users starts with a wake word. The wake word is heard by the browser's built-in speech recognition, so the paid STT is not used while idle.",
+      "multilingual": "Multilingual screens. On-screen text, speech recognition, and LLM replies all follow the selected language.",
+      "detector-node": "Inputs and rules of the detector node. An event is issued only after per-class thresholds, confirmation over consecutive frames, duplicate suppression, and conversion to map coordinates.",
+      "detection-samples": "Detection examples: a fire prop, a knife, a fallen person, and a wallet. Faces are blurred.",
+      "cctv-depth-position": "Locating objects from the camera acting as CCTV. The position comes from where the bottom of the detection box meets the floor.",
+      "fire-response": "Fire response. A patrolling robot that detects a fire stops and heads to the emergency exit. Played at higher speed.",
+      "lost-item-detect": "Lost item detection. The robot sees a wallet on the floor, records its position, and continues the patrol.",
+      "monitor-architecture": "Monitoring architecture. Robot topics are collected and stored in both SQLite and Supabase, while video goes separately over WebRTC.",
+      "viz3d-floors": "Per-floor 3D monitoring view drawn with Three.js. The combined view shows both floors at once, and robot markers follow the robots' actual positions.",
+      "dashboard-overview": "Overview tab of the on-site dashboard, with headline indicators, the 3D view, and per-robot status on one screen.",
+      "monitor-lost-item-alarm": "The monitoring screen when a lost item event arrives. An alert appears at the top and the position is marked on the 3D map.",
+      "vercel-board": "The remote status board hosted on Vercel. Only signed-in users can view it, read-only.",
+      "vercel-mobile": "The mobile layout of the remote board. Tables become card lists and the tab bar sits at the bottom.",
+      "obstacle-pipeline": "Low obstacle avoidance trial. The distance to an object found by the camera is measured, the object is turned into a point cloud and put into the costmap, and Nav2 replans the path.",
+      "obstacle-avoid": "The robot goes around a low obstacle that the LiDAR cannot see.",
+      "obstacle-fix": "After the fix. The obstacle stays in place while it is still observed, so the path no longer flips back.",
+      "distance-accuracy": "Marker distance estimation check. The error grows with distance, and estimates come out slightly shorter than the true distance.",
+      "model-comparison": "Detection model comparison. Accuracy was similar across models, so the one whose performance held over the widest range of confidence thresholds was chosen.",
+      "fire-event-log": "The monitoring screen after fire detections were recorded in the event history and operating statistics."
+    }
+  },
+  "stock-emotional-analysis": {
+    "category": "Hansung University team project",
+    "title": "News and Social Media Driven Investment Insight System",
+    "summary": "A team project that runs sentiment analysis on news and on tweets by influential figures, combines the scores with stock price series to classify price direction, and shows the result on the web along with investment advice.",
+    "softSkills": [
+      "Collaboration",
+      "Data-driven thinking",
+      "Clear explanation"
+    ],
+    "competencies": [
+      "News and tweet collection",
+      "Financial text sentiment analysis",
+      "Technical indicators and time-series windowing",
+      "Labeling and imbalance handling",
+      "Model comparison experiments",
+      "Company name to ticker conversion",
+      "Real-time investment advice web app"
+    ],
+    "situation": "News and statements by influential figures move stock prices, but individual investors cannot read every article and tweet and weigh them against the price.",
+    "task": "The aim was to feed sentiment scores and price series in together, classify whether a stock would go up, stay flat, or go down, and show the result to individual investors on the web.",
+    "actions": [
+      "Collected financial news, tweets by influential figures, hourly stock prices, and technical indicators",
+      "Scored news with FinBERT and tweets with VADER, and labeled each item up, flat, or down from the price movement that followed it",
+      "Trained a hybrid model that joins an LSTM path over the price series with an MLP path over the sentiment scores",
+      "Compared it with Random Forest, SVM, XGBoost, and others, and handled class imbalance with SMOTE",
+      "Built a Flask web app that converts a company name to a ticker, collects and analyzes the latest news, and shows a pie chart with rule-based advice",
+      "Documented the process in notebook explanations and a README, and organized the results into a public repository"
+    ],
+    "results": [
+      "The hybrid model was more accurate than the traditional models it was compared with",
+      "Completed a web page that shows news sentiment and investment advice when you enter a company name"
+    ],
+    "competency": "I worked through the preprocessing and labeling it takes to combine text sentiment with time-series data, and got into the habit of organizing results so that others can read them."
+  },
   "mars-rover-isaac-sim": {
     "category": "Doosan Robotics ROKEY Bootcamp",
     "title": "Mars Exploration Rover Resource Collection in Isaac Sim",
@@ -842,39 +1002,35 @@
     ],
     "competency": "I built a pipeline in simulation that carries perception results through to arm motion, and learned to integrate by working out the interfaces between tracks as we went."
   },
-  "stock-emotional-analysis": {
-    "category": "Hansung University team project",
-    "title": "News and Social Media Driven Investment Insight System",
-    "summary": "A team project that runs sentiment analysis on news and on tweets by influential figures, combines the scores with stock price series to classify price direction, and shows the result on the web along with investment advice.",
+  "ai-text-detection": {
+    "category": "Competition",
+    "role": "Solo entrant",
+    "title": "Generative AI Text Detection Challenge",
+    "summary": "In a Korean-language competition to tell whether a paragraph was written by a person or by generative AI, I made a first submission with a RoBERTa classifier, then designed a second approach that combines hierarchical document and paragraph modeling, Korean-specific features, and an ensemble.",
     "softSkills": [
-      "Collaboration",
-      "Data-driven thinking",
-      "Clear explanation"
+      "Problem framing",
+      "Hypothesis testing"
     ],
     "competencies": [
-      "News and tweet collection",
-      "Financial text sentiment analysis",
-      "Technical indicators and time-series windowing",
-      "Labeling and imbalance handling",
-      "Model comparison experiments",
-      "Company name to ticker conversion",
-      "Real-time investment advice web app"
+      "Korean text classification",
+      "Hierarchical document and paragraph modeling",
+      "Korean-specific feature engineering",
+      "Ensembling",
+      "Class imbalance handling"
     ],
-    "situation": "News and statements by influential figures move stock prices, but individual investors cannot read every article and tweet and weigh them against the price.",
-    "task": "The aim was to feed sentiment scores and price series in together, classify whether a stock would go up, stay flat, or go down, and show the result to individual investors on the web.",
+    "situation": "The training data carried labels only for whole documents, but evaluation was per paragraph. Most of the data was in Korean.",
+    "task": "Using only document-level labels, I had to predict how likely each paragraph was to be AI-written and push the evaluation metric up.",
     "actions": [
-      "Collected financial news, tweets by influential figures, hourly stock prices, and technical indicators",
-      "Scored news with FinBERT and tweets with VADER, and labeled each item up, flat, or down from the price movement that followed it",
-      "Trained a hybrid model that joins an LSTM path over the price series with an MLP path over the sentiment scores",
-      "Compared it with Random Forest, SVM, XGBoost, and others, and handled class imbalance with SMOTE",
-      "Built a Flask web app that converts a company name to a ticker, collects and analyzes the latest news, and shows a pie chart with rule-based advice",
-      "Documented the process in notebook explanations and a README, and organized the results into a public repository"
+      "Ran the baseline, then made a first submission with a RoBERTa-based classifier",
+      "Weighted the classes to handle the imbalance, and stabilized training with learning rate tuning and gradient clipping",
+      "Added hierarchical document and paragraph modeling and Korean-specific features",
+      "Built an ensemble of transformer and boosting models with a post-processing pipeline"
     ],
     "results": [
-      "The hybrid model was more accurate than the traditional models it was compared with",
-      "Completed a web page that shows news sentiment and investment advice when you enter a company name"
+      "Secured a reference score with a first submission from the RoBERTa classifier",
+      "Completed the pipeline design for a second approach that accounts for the difference in label units"
     ],
-    "competency": "I worked through the preprocessing and labeling it takes to combine text sentiment with time-series data, and got into the habit of organizing results so that others can read them."
+    "competency": "I learned to break a problem into a hierarchy when the labeled unit differs from the evaluated unit, and got hands-on experience fine-tuning Korean pretrained models."
   },
   "dr-pendant-studio": {
     "category": "Personal project",
@@ -906,35 +1062,33 @@
     ],
     "competency": "I came to understand how the operation modes and safety interlocks of an industrial robot show up on screen and restrict what the operator can do."
   },
-  "ai-text-detection": {
-    "category": "Competition",
-    "role": "Solo entrant",
-    "title": "Generative AI Text Detection Challenge",
-    "summary": "In a Korean-language competition to tell whether a paragraph was written by a person or by generative AI, I made a first submission with a RoBERTa classifier, then designed a second approach that combines hierarchical document and paragraph modeling, Korean-specific features, and an ensemble.",
+  "hidden-letters": {
+    "category": "Competition (practice)",
+    "role": "Individual",
+    "title": "Dacon Hidden Letters: Classifying Letters Hidden in Images",
+    "summary": "For a Dacon practice problem that classifies letters hidden in small images, I built a CNN with K-fold cross-validation and tuned the training pipeline for a high-end GPU.",
     "softSkills": [
-      "Problem framing",
-      "Hypothesis testing"
+      "Self-directed learning",
+      "Performance optimization"
     ],
     "competencies": [
-      "Korean text classification",
-      "Hierarchical document and paragraph modeling",
-      "Korean-specific feature engineering",
-      "Ensembling",
-      "Class imbalance handling"
+      "Image classification",
+      "Stratified K-fold",
+      "Mixed precision",
+      "XLA",
+      "tf.data pipeline"
     ],
-    "situation": "The training data carried labels only for whole documents, but evaluation was per paragraph. Most of the data was in Korean.",
-    "task": "Using only document-level labels, I had to predict how likely each paragraph was to be AI-written and push the evaluation metric up.",
+    "situation": "The original notebook used small batches and a slow data pipeline, so training took a long time.",
+    "task": "After building the classifier, the next step was to rework the training pipeline so it could make full use of a high-end GPU.",
     "actions": [
-      "Ran the baseline, then made a first submission with a RoBERTa-based classifier",
-      "Weighted the classes to handle the imbalance, and stabilized training with learning rate tuning and gradient clipping",
-      "Added hierarchical document and paragraph modeling and Korean-specific features",
-      "Built an ensemble of transformer and boosting models with a post-processing pipeline"
+      "Designed a CNN made of Conv2D, BatchNorm, and Dropout layers",
+      "Applied stratified K-fold cross-validation and shift augmentation",
+      "Wrote an optimized version using mixed precision, XLA compilation, tf.data with prefetch, and a larger batch size"
     ],
     "results": [
-      "Secured a reference score with a first submission from the RoBERTa classifier",
-      "Completed the pipeline design for a second approach that accounts for the difference in label units"
+      "Completed two notebooks: the original and a GPU-optimized version"
     ],
-    "competency": "I learned to break a problem into a hierarchy when the labeled unit differs from the evaluated unit, and got hands-on experience fine-tuning Korean pretrained models."
+    "competency": "I learned to find and reduce bottlenecks in GPU training by looking at data loading, batch size, and numeric precision."
   },
   "robot-sw-practical-python": {
     "category": "Certification prep · Self-study",
@@ -967,33 +1121,34 @@
     ],
     "competency": "I went back over the basics of robot software, from motion profiles to kinematics and orientation representation, calculating by hand and checking in code."
   },
-  "hidden-letters": {
-    "category": "Competition (practice)",
+  "dl-computer-vision": {
+    "category": "Self-study",
     "role": "Individual",
-    "title": "Dacon Hidden Letters: Classifying Letters Hidden in Images",
-    "summary": "For a Dacon practice problem that classifies letters hidden in small images, I built a CNN with K-fold cross-validation and tuned the training pipeline for a high-end GPU.",
+    "title": "Deep Learning for Computer Vision: Study Notes",
+    "summary": "Hands-on notes on the main object detection and instance segmentation model families, running each for inference and training them on custom data.",
     "softSkills": [
-      "Self-directed learning",
-      "Performance optimization"
+      "Self-directed learning"
     ],
     "competencies": [
-      "Image classification",
-      "Stratified K-fold",
-      "Mixed precision",
-      "XLA",
-      "tf.data pipeline"
+      "Object detection",
+      "Instance segmentation",
+      "Faster R-CNN",
+      "SSD",
+      "YOLO",
+      "EfficientDet",
+      "Mask R-CNN"
     ],
-    "situation": "The original notebook used small batches and a slow data pipeline, so training took a long time.",
-    "task": "After building the classifier, the next step was to rework the training pipeline so it could make full use of a high-end GPU.",
+    "situation": "Vision-based projects required an understanding of how the object detection model families differ.",
+    "task": "I wanted to run the main detection and segmentation models, from Faster R-CNN to Mask R-CNN, both for inference and for training on custom data.",
     "actions": [
-      "Designed a CNN made of Conv2D, BatchNorm, and Dropout layers",
-      "Applied stratified K-fold cross-validation and shift augmentation",
-      "Wrote an optimized version using mixed precision, XLA compilation, tf.data with prefetch, and a larger batch size"
+      "Worked through Selective Search, IoU, and the structure of the Pascal VOC dataset",
+      "Ran inference with Faster R-CNN, SSD, YOLO, and EfficientDet, and trained them on custom data",
+      "Trained an instance segmentation model with Mask R-CNN"
     ],
     "results": [
-      "Completed two notebooks: the original and a GPU-optimized version"
+      "Organized inference and training notebooks by model family"
     ],
-    "competency": "I learned to find and reduce bottlenecks in GPU training by looking at data loading, batch size, and numeric precision."
+    "competency": "I came to understand the object detection model families and how each is trained, and later drew on this when training YOLO for robot projects."
   },
   "turtlebot-guide-kiosk": {
     "category": "Doosan Robotics ROKEY Bootcamp",
@@ -1025,34 +1180,33 @@
     ],
     "competency": "I designed a voice interface with accessibility in mind, and the prototype I built in a short time became the base for the next project."
   },
-  "dl-computer-vision": {
+  "deep-learning-basic": {
     "category": "Self-study",
     "role": "Individual",
-    "title": "Deep Learning for Computer Vision: Study Notes",
-    "summary": "Hands-on notes on the main object detection and instance segmentation model families, running each for inference and training them on custom data.",
+    "title": "Deep Learning Basics: Study Notes",
+    "summary": "Notes from working through course material in PyTorch, from tensors and automatic differentiation to CNNs, LSTMs, transfer learning, and ensembles.",
     "softSkills": [
       "Self-directed learning"
     ],
     "competencies": [
-      "Object detection",
-      "Instance segmentation",
-      "Faster R-CNN",
-      "SSD",
-      "YOLO",
-      "EfficientDet",
-      "Mask R-CNN"
+      "DNN",
+      "CNN",
+      "LSTM",
+      "Transfer learning",
+      "EfficientNet and ViT ensemble"
     ],
-    "situation": "Vision-based projects required an understanding of how the object detection model families differ.",
-    "task": "I wanted to run the main detection and segmentation models, from Faster R-CNN to Mask R-CNN, both for inference and for training on custom data.",
+    "situation": "I had little hands-on experience with a deep learning framework.",
+    "task": "I aimed to learn PyTorch by writing the code by hand, from tensor operations through transfer learning.",
     "actions": [
-      "Worked through Selective Search, IoU, and the structure of the Pascal VOC dataset",
-      "Ran inference with Faster R-CNN, SSD, YOLO, and EfficientDet, and trained them on custom data",
-      "Trained an instance segmentation model with Mask R-CNN"
+      "Worked with tensors, automatic differentiation, and gradient descent, and implemented a DNN",
+      "Solved regression, binary classification, and multi-class classification examples",
+      "Applied CNNs and LSTMs to image, power, and stock price data",
+      "Practiced transfer learning and ensembling with ResNet, EfficientNet, and ViT"
     ],
     "results": [
-      "Organized inference and training notebooks by model family"
+      "Organized the practice notebooks from the basics through transfer learning"
     ],
-    "competency": "I came to understand the object detection model families and how each is trained, and later drew on this when training YOLO for robot projects."
+    "competency": "I got comfortable defining models and writing training loops in PyTorch, and covered the basics of transfer learning by fine-tuning pretrained models."
   },
   "turtlebot4-mini-project": {
     "category": "Doosan Robotics ROKEY Bootcamp",
@@ -1083,34 +1237,6 @@
       "Moving the hard-coded camera and coordinate constants into parameters and improving distance accuracy were left open"
     ],
     "competency": "I learned how a Discovery Server ties a TurtleBot4 and the team's PCs into one network, and how to agree on install scripts and branch rules up front when several people share one workspace."
-  },
-  "deep-learning-basic": {
-    "category": "Self-study",
-    "role": "Individual",
-    "title": "Deep Learning Basics: Study Notes",
-    "summary": "Notes from working through course material in PyTorch, from tensors and automatic differentiation to CNNs, LSTMs, transfer learning, and ensembles.",
-    "softSkills": [
-      "Self-directed learning"
-    ],
-    "competencies": [
-      "DNN",
-      "CNN",
-      "LSTM",
-      "Transfer learning",
-      "EfficientNet and ViT ensemble"
-    ],
-    "situation": "I had little hands-on experience with a deep learning framework.",
-    "task": "I aimed to learn PyTorch by writing the code by hand, from tensor operations through transfer learning.",
-    "actions": [
-      "Worked with tensors, automatic differentiation, and gradient descent, and implemented a DNN",
-      "Solved regression, binary classification, and multi-class classification examples",
-      "Applied CNNs and LSTMs to image, power, and stock price data",
-      "Practiced transfer learning and ensembling with ResNet, EfficientNet, and ViT"
-    ],
-    "results": [
-      "Organized the practice notebooks from the basics through transfer learning"
-    ],
-    "competency": "I got comfortable defining models and writing training loops in PyTorch, and covered the basics of transfer learning by fine-tuning pretrained models."
   },
   "ml-basic": {
     "category": "Self-study",
