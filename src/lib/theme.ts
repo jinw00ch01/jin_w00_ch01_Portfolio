@@ -29,6 +29,25 @@ export function setTheme(theme: Theme) {
 }
 
 /**
+ * 테마 버튼이 쓰는 전환. 브라우저가 화면 전환(View Transitions)을 지원하면 옛 화면과 새 화면을
+ * 겹쳐 부드럽게 바꾼다. 움직임을 줄이도록 설정한 기기에서는 바로 바꾼다.
+ * 전환하는 동안 <html data-theme-switch> 가 붙고, globals.css 가 이 표시로 화면 전체를 겹친다.
+ */
+export function switchTheme(theme: Theme) {
+  const root = document.documentElement;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion || typeof document.startViewTransition !== "function") {
+    setTheme(theme);
+    return;
+  }
+  root.dataset.themeSwitch = "";
+  const transition = document.startViewTransition(() => setTheme(theme));
+  transition.finished.finally(() => {
+    delete root.dataset.themeSwitch;
+  });
+}
+
+/**
  * 첫 화면이 그려지기 전에 테마를 적용하는 인라인 스크립트. resolveTheme 과 같은 규칙이다.
  * 페이지를 처음 열 때만 실행되므로, 그 뒤의 화면 전환은 ThemeKeeper 가 맡는다.
  */

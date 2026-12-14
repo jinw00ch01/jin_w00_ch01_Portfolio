@@ -131,6 +131,6 @@ slug 를 키로 하고, 번역할 필드만 적는다. 적지 않은 필드는 �
 1. `src/lib/types.ts` 의 `sectorIds`. 이 순서가 왼쪽 메뉴와 홈의 순서다.
 2. `src/i18n/dictionaries/*.json` 네 파일의 `sectors`. `name` 은 페이지 제목, `short` 는 왼쪽 메뉴에 쓰는 짧은 이름, `description` 은 한 줄 설명이다.
 3. `src/components/tag.tsx` 의 `sectorColors`.
-4. `src/lib/sectors.ts` 의 `sectorIcons`.
+4. `src/lib/sectors.ts` 의 `sectorIcons`. 값은 `src/lib/icons.ts` 의 아이콘 이름이다. 맞는 아이콘이 없으면 같은 파일에 24 격자 선 아이콘을 하나 더 그린다([디자인 규칙](design-rules.md#아이콘)).
 
 분야 id 는 `/en/<id>` 주소가 되므로 `projects`, `skills`, `contact` 와 겹치지 않게 짓는다.

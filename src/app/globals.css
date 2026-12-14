@@ -10,6 +10,8 @@
 :root {
   --bg: #ffffff;
   --surface: #f7f7f5;
+  /* 고른 칸(언어, 보기 전환)처럼 바탕 위로 한 단 올라온 면 */
+  --raised: #ffffff;
   --fg: #37352f;
   --muted: rgba(55, 53, 47, 0.65);
   --faint: rgba(55, 53, 47, 0.45);
@@ -19,7 +21,22 @@
   --active: rgba(55, 53, 47, 0.1);
   --callout: #f1f1ef;
   --accent: #2383e2;
+  /* 강조색을 옅게 깐 바탕. 글자 선택, 입력 칸 테두리 둘레 */
+  --accent-soft: rgba(35, 131, 226, 0.14);
+  /* 흰 글자를 얹는 버튼 바탕. 강조색보다 조금 짙게 해서 글자가 또렷하다 */
+  --accent-fill: #1f6fc5;
+  --on-accent: #ffffff;
+  /* 그림 보기 창과 서랍 뒤를 덮는 막. 그 위의 글자와 버튼은 두 테마 모두 밝은 색이다. */
+  --overlay: rgba(15, 15, 15, 0.94);
+  --on-overlay: rgba(255, 255, 255, 0.92);
+  --on-overlay-muted: rgba(255, 255, 255, 0.62);
+  --overlay-hover: rgba(255, 255, 255, 0.12);
   --card-shadow: 0 0 0 1px rgba(15, 15, 15, 0.08), 0 2px 4px rgba(15, 15, 15, 0.06);
+  /* 카드에 마우스를 올렸을 때 */
+  --raise-shadow: 0 0 0 1px rgba(15, 15, 15, 0.12), 0 12px 28px -16px rgba(15, 15, 15, 0.42);
+  /* 조준 표시(.lock-on)의 괄호 색과 그림 위에서 괄호를 띄우는 둘레 */
+  --lock: var(--accent);
+  --lock-halo: rgba(255, 255, 255, 0.95);
 
   --tag-gray-bg: #f1f1ef;
   --tag-gray-fg: #5a5955;
@@ -36,6 +53,7 @@
 [data-theme="dark"] {
   --bg: #191919;
   --surface: #202020;
+  --raised: #2f2f2f;
   --fg: rgba(255, 255, 255, 0.84);
   --muted: rgba(255, 255, 255, 0.56);
   --faint: rgba(255, 255, 255, 0.36);
@@ -45,7 +63,13 @@
   --active: rgba(255, 255, 255, 0.1);
   --callout: #252525;
   --accent: #529cca;
+  --accent-soft: rgba(82, 156, 202, 0.24);
+  --accent-fill: #2b74b8;
+  --on-accent: #ffffff;
+  --overlay: rgba(0, 0, 0, 0.92);
   --card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --raise-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 12px 28px -16px rgba(0, 0, 0, 0.9);
+  --lock-halo: rgba(0, 0, 0, 0.6);
 
   --tag-gray-bg: #2f2f2f;
   --tag-gray-fg: #b4b4b0;
@@ -62,6 +86,7 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-raised: var(--raised);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
@@ -71,47 +96,329 @@
   --color-active: var(--active);
   --color-callout: var(--callout);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fill: var(--accent-fill);
+  --color-on-accent: var(--on-accent);
+  --color-overlay: var(--overlay);
+  --color-on-overlay: var(--on-overlay);
+  --color-on-overlay-muted: var(--on-overlay-muted);
+  --color-overlay-hover: var(--overlay-hover);
   --shadow-card: var(--card-shadow);
+  --shadow-raise: var(--raise-shadow);
+
+  /* 움직임은 빨리 출발해서 부드럽게 멈춘다. 메뉴 표시, 서랍, 보기 전환이 같은 곡선을 쓴다. */
+  --ease-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* 한국어·영어·중국어·일본어 모두 기기 기본 글꼴을 쓴다. 웹폰트는 받지 않는다. */
   --font-sans:
-    ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
-    "Malgun Gothic", "Hiragino Sans", "Yu Gothic UI", "PingFang SC", "Microsoft YaHei",
-    "Noto Sans CJK KR", "Noto Sans KR", Helvetica, Arial, sans-serif, "Apple Color Emoji",
-    "Segoe UI Emoji";
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI",
+    "Apple SD Gothic Neo", "Malgun Gothic", "Hiragino Sans", "Yu Gothic UI", "PingFang SC",
+    "Microsoft YaHei", "Noto Sans CJK KR", "Noto Sans KR", Helvetica, Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  /* 제목용. 윈도우 11 에서는 큰 글자에 맞춘 Segoe UI Variable Display 가 잡힌다. */
+  --font-display:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI",
+    "Apple SD Gothic Neo", "Malgun Gothic", "Hiragino Sans", "Yu Gothic UI", "PingFang SC",
+    "Microsoft YaHei", "Noto Sans CJK KR", "Noto Sans KR", Helvetica, Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-html {
-  color-scheme: light;
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  /* 한국어만 단어 단위로 줄을 바꾼다. 중국어와 일본어는 글자 단위가 자연스럽다. */
+  :lang(ko) {
+    word-break: keep-all;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+  }
+
+  /* 키보드로 고른 곳. 윤곽선은 요소의 모서리를 따라간다. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* 그림 보기 창이나 좁은 화면의 메뉴 서랍이 열려 있으면 뒤 페이지가 스크롤되지 않게 한다. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  @media (max-width: 767.98px) {
+    html:has([data-drawer="open"]) {
+      overflow: hidden;
+    }
+  }
 }
 
-html[data-theme="dark"] {
-  color-scheme: dark;
+@layer components {
+  /* 왼쪽 메뉴 한 줄. 열린 페이지는 회색 바탕이고, 그 바탕(.nav-indicator)이 항목 사이를 미끄러져 옮겨 간다. */
+  .nav-link {
+    color: var(--muted);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .nav-link:hover {
+    background-color: var(--hover);
+    color: var(--fg);
+  }
+
+  .nav-link[aria-current="page"] {
+    background-color: var(--active);
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  /* 미끄러지는 바탕이 자리를 잡으면 항목 자체의 바탕은 지운다. */
+  [data-indicator] .nav-link[aria-current="page"] {
+    background-color: transparent;
+  }
+
+  .nav-indicator {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: var(--nav-h, 0px);
+    translate: 0 var(--nav-y, 0px);
+    border-radius: 0.375rem;
+    background-color: var(--active);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  [data-indicator] > .nav-indicator {
+    opacity: 1;
+  }
+
+  [data-indicator="glide"] > .nav-indicator {
+    transition:
+      translate 320ms var(--ease-glide),
+      height 320ms var(--ease-glide),
+      opacity 150ms ease;
+  }
+
+  /* 메뉴 아이콘의 관절 점. 열린 페이지에서는 강조색으로 켜지고, 머리말 타일에서는 늘 켜져 있다. */
+  .icon-joint {
+    transition: fill 200ms ease;
+  }
+
+  .nav-link[aria-current="page"] .icon-joint,
+  .page-icon .icon-joint {
+    fill: var(--accent);
+  }
+
+  /* 테마 버튼. 밝은 테마에서는 달, 어두운 테마에서는 해가 돌며 나타난다. */
+  .theme-icon {
+    transition:
+      opacity 200ms ease,
+      rotate 400ms var(--ease-glide),
+      scale 400ms var(--ease-glide);
+  }
+
+  .theme-icon-sun,
+  [data-theme="dark"] .theme-icon-moon {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.5;
+  }
+
+  [data-theme="dark"] .theme-icon-sun {
+    opacity: 1;
+    rotate: 0deg;
+    scale: 1;
+  }
+
+  /*
+   * 조준 표시. 프로젝트 그림 위 네 모서리에 괄호를 그려 두었다가, .lock-trigger 에 마우스를 올리거나
+   * 키보드로 고르면 물체를 찾은 검출 상자처럼 그림 쪽으로 좁혀 들어오며 한 번 맞물린다.
+   * 그림(.lock-zoom)은 그동안 조금 다가온다.
+   */
+  .lock-on {
+    --lock-length: 18px;
+    --lock-weight: 2px;
+    position: absolute;
+    inset: 14px;
+    pointer-events: none;
+    opacity: 0;
+    scale: 1.1;
+    background:
+      linear-gradient(var(--lock) 0 0) top left / var(--lock-length) var(--lock-weight),
+      linear-gradient(var(--lock) 0 0) top left / var(--lock-weight) var(--lock-length),
+      linear-gradient(var(--lock) 0 0) top right / var(--lock-length) var(--lock-weight),
+      linear-gradient(var(--lock) 0 0) top right / var(--lock-weight) var(--lock-length),
+      linear-gradient(var(--lock) 0 0) bottom left / var(--lock-length) var(--lock-weight),
+      linear-gradient(var(--lock) 0 0) bottom left / var(--lock-weight) var(--lock-length),
+      linear-gradient(var(--lock) 0 0) bottom right / var(--lock-length) var(--lock-weight),
+      linear-gradient(var(--lock) 0 0) bottom right / var(--lock-weight) var(--lock-length);
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 1px var(--lock-halo)) drop-shadow(0 0 1px var(--lock-halo));
+    transition:
+      opacity 120ms ease-out,
+      scale 360ms cubic-bezier(0.25, 1.5, 0.45, 1);
+  }
+
+  .lock-on-sm {
+    --lock-length: 10px;
+    inset: 8px;
+  }
+
+  .lock-zoom {
+    transition: scale 700ms var(--ease-glide);
+  }
+
+  .lock-trigger:focus-visible .lock-on {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @media (hover: hover) {
+    .lock-trigger:hover .lock-on {
+      opacity: 1;
+      scale: 1;
+    }
+
+    .lock-trigger:hover .lock-zoom {
+      scale: 1.04;
+    }
+  }
+
+  /* 프로젝트 카드. 평소에는 옅은 테두리, 마우스를 올리면 테두리가 짙어지고 그림자가 깔린다. */
+  .card {
+    background-color: var(--bg);
+    box-shadow: var(--card-shadow);
+    transition:
+      box-shadow 200ms ease,
+      scale 150ms ease;
+  }
+
+  .card:hover {
+    box-shadow: var(--raise-shadow);
+  }
+
+  .card:active {
+    scale: 0.995;
+  }
+
+  /* 글자판 키 모양. 키보드로 쓸 수 있는 동작 옆에 둔다. */
+  .kbd {
+    display: inline-flex;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background-color: var(--bg);
+    box-shadow: 0 1px 0 var(--line-strong);
+    color: var(--muted);
+    font-size: 0.6875rem;
+    line-height: 1;
+  }
+
+  /* 왼쪽 메뉴의 스크롤 막대는 가늘게 */
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  /* 갤러리와 표를 바꿀 때 새 보기가 옅게 떠오른다. */
+  .view-enter {
+    animation: view-enter 260ms var(--ease-glide) both;
+  }
+
+  /* 그림 보기 창에서 다른 그림으로 넘길 때 */
+  .fade-enter {
+    animation: vt-fade-in 220ms ease-out both;
+  }
+
+  /* 그림 보기 창은 화면 전체를 덮는다. 바탕 막은 창이 직접 칠해서 닫힐 때 함께 옅어진다. */
+  .viewer::backdrop {
+    background: transparent;
+  }
 }
 
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
 }
 
-/* 한국어만 단어 단위로 줄을 바꾼다. 중국어와 일본어는 글자 단위가 자연스럽다. */
-:lang(ko) {
-  word-break: keep-all;
+/*
+ * 페이지 전환. React 의 <ViewTransition>(PageBody)이 본문에 page-in, page-out 이름을 붙인다.
+ * 본문만 겹쳐 바뀌고, 왼쪽 메뉴를 포함한 나머지는 새 화면이 바로 보인다.
+ */
+::view-transition {
+  pointer-events: none;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(.page-out) {
+  animation: 120ms ease-in both vt-fade-out;
+}
+
+::view-transition-new(.page-in) {
+  animation: 260ms var(--ease-glide) 60ms both vt-rise;
+}
+
+/* 테마 전환(switchTheme)은 화면 전체를 겹쳐 바꾼다. */
+html[data-theme-switch]::view-transition-old(root) {
+  animation: 300ms ease both vt-fade-out;
+}
+
+html[data-theme-switch]::view-transition-new(root) {
+  animation: 300ms ease both vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     transition-duration: 0s !important;
     animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

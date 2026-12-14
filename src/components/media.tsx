@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LockOn } from "@/components/project-card";
 import { RichText } from "@/components/rich-text";
 import { plainText } from "@/lib/rich-text";
 import type { ProjectMedia } from "@/lib/types";
@@ -92,15 +93,26 @@ function Figure({ item, placement }: { item: ProjectMedia; placement: Placement 
           <source src={item.src} type="video/mp4" />
         </video>
       ) : (
-        <a href={item.src} target="_blank" rel="noreferrer" className="block">
+        // 누르면 그림 보기 창(ImageViewer)이 열린다. 스크립트가 없으면 원본 그림이 새 탭에서 열린다.
+        <a
+          href={item.src}
+          target="_blank"
+          rel="noreferrer"
+          data-viewer=""
+          data-caption={label}
+          data-width={item.width}
+          data-height={item.height}
+          className="lock-trigger relative block cursor-zoom-in overflow-hidden rounded-md bg-surface shadow-card"
+        >
           <Image
             src={item.src}
             alt={label}
             width={item.width}
             height={item.height}
             sizes={wide ? "(min-width: 768px) 688px, 100vw" : "(min-width: 640px) 336px, 100vw"}
-            className="block h-auto w-full rounded-md bg-surface shadow-card"
+            className="lock-zoom block h-auto w-full"
           />
+          <LockOn small />
         </a>
       )}
       <figcaption className="mt-2 text-center text-xs leading-5 text-muted">

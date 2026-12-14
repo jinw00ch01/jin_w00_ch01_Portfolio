@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageIcon } from "@/components/icon";
 import { PageBody, PageHeader } from "@/components/page";
 import { ProjectDatabase } from "@/components/project-database";
 import { locales } from "@/i18n/config";
@@ -54,7 +55,7 @@ export default async function SectorPage({ params }: Props) {
   return (
     <PageBody wide>
       <PageHeader
-        icon={sectorIcons[sector]}
+        icon={<PageIcon name={sectorIcons[sector]} />}
         title={dict.sectors[sector].name}
         description={dict.sectors[sector].description}
       />

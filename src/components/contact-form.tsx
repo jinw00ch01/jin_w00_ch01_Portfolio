@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Icon, Spinner } from "./icon";
 
 type Labels = {
   name: string;
@@ -47,36 +48,56 @@ export function ContactForm({ labels }: { labels: Labels }) {
   }
 
   const fieldClass =
-    "w-full rounded-md border border-line-strong bg-bg px-3 py-2 text-sm placeholder:text-faint";
+    "w-full rounded-lg border border-line-strong bg-bg px-3 py-2.5 text-sm transition-[border-color,box-shadow] duration-150 placeholder:text-faint focus:border-accent focus:ring-3 focus:ring-accent-soft focus:outline-none";
+  const labelClass = "flex flex-col gap-1.5 text-sm";
+  const nameClass = "text-[0.8125rem] font-medium text-muted";
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4">
+    <form onSubmit={submit} className="flex flex-col gap-5">
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <input name="topic" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="text-muted">{labels.name}</span>
-        <input name="name" required maxLength={100} autoComplete="name" className={fieldClass} />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="text-muted">{labels.email}</span>
-        <input name="email" type="email" required maxLength={200} autoComplete="email" className={fieldClass} />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="text-muted">{labels.message}</span>
-        <textarea name="message" required maxLength={5000} rows={6} className={fieldClass} />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <label className={labelClass}>
+          <span className={nameClass}>{labels.name}</span>
+          <input name="name" required maxLength={100} autoComplete="name" className={fieldClass} />
+        </label>
+        <label className={labelClass}>
+          <span className={nameClass}>{labels.email}</span>
+          <input name="email" type="email" required maxLength={200} autoComplete="email" className={fieldClass} />
+        </label>
+      </div>
+      <label className={labelClass}>
+        <span className={nameClass}>{labels.message}</span>
+        <textarea name="message" required maxLength={5000} rows={6} className={`${fieldClass} resize-y`} />
       </label>
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-lg bg-accent-fill px-4 py-2 text-sm font-medium text-on-accent transition-[filter,scale] duration-150 hover:brightness-110 active:scale-[0.98] disabled:opacity-70"
         >
+          {status === "sending" && <Spinner />}
           {status === "sending" ? labels.sending : labels.send}
         </button>
-        <p role="status" className="text-sm text-muted">
-          {status === "success" && labels.success}
-          {status === "error" && labels.error}
+        {/* 보낸 결과. 성공은 초록, 실패는 주황 태그 색으로 앞에 표시를 단다. */}
+        <p role="status" className="flex items-center gap-1.5 text-sm text-muted">
+          {status === "success" && (
+            <>
+              <span className="flex" style={{ color: "var(--tag-green-fg)" }}>
+                <Icon name="check" className="text-base" />
+              </span>
+              {labels.success}
+            </>
+          )}
+          {status === "error" && (
+            <>
+              <span className="flex" style={{ color: "var(--tag-orange-fg)" }}>
+                <Icon name="close" className="text-base" />
+              </span>
+              {labels.error}
+            </>
+          )}
           {status === "unavailable" && labels.unavailable}
         </p>
       </div>

@@ -36,6 +36,7 @@
     "next": "Next project",
     "ongoing": "Ongoing",
     "pending": "I'm still writing up the details.",
+    "breadcrumb": "Breadcrumb",
     "properties": {
       "sector": "Area",
       "category": "Type",
@@ -59,6 +60,12 @@
       "video": "Demo video"
     }
   },
+  "viewer": {
+    "close": "Close",
+    "previous": "Previous image",
+    "next": "Next image",
+    "original": "Open the original in a new tab"
+  },
   "skills": {
     "title": "Tech Stack",
     "description": "Technologies I have used in projects, grouped by area."
@@ -74,7 +81,9 @@
     "success": "Your message was sent. I will reply as soon as I can.",
     "error": "Sending failed. Please try again later or send an email.",
     "unavailable": "The contact form is not ready yet. Please send an email for now.",
-    "direct": "Reach me directly"
+    "direct": "Reach me directly",
+    "copy": "Copy",
+    "copied": "Copied"
   },
   "notFound": {
     "title": "Page not found",

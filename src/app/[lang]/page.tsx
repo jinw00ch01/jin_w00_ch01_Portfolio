@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Icon } from "@/components/icon";
 import { Callout, PageBody, PageHeader, SectionHeading } from "@/components/page";
 import { ProjectCard } from "@/components/project-card";
 import { SiteSymbol } from "@/components/site-symbol";
@@ -7,6 +8,7 @@ import { sectorColors } from "@/components/tag";
 import { getDictionary } from "@/i18n/dictionaries";
 import { requireLocale } from "@/i18n/server";
 import { getActiveSectors, getFeaturedProjects, getProfile } from "@/lib/content";
+import { sectorIcons } from "@/lib/sectors";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const locale = await requireLocale(params);
@@ -30,10 +32,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           alt={profile.name}
           width={112}
           height={112}
-          className="h-28 w-28 shrink-0 rounded-lg shadow-card"
+          className="h-28 w-28 shrink-0 rounded-xl shadow-card"
           priority
         />
-        <ul className="list-disc space-y-1.5 pl-5">
+        <ul className="list-disc space-y-2 pl-5 leading-relaxed marker:text-faint">
           {profile.about.map((line) => (
             <li key={line}>{line}</li>
           ))}
@@ -45,24 +47,24 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         const items = featured.filter((project) => project.sector === id);
         if (items.length === 0) return null;
         return (
-          <section key={id} className="mt-8 first-of-type:mt-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="flex items-center gap-2 text-lg font-semibold">
-                <span
-                  className="h-2.5 w-2.5 rounded-sm"
-                  style={{ backgroundColor: `var(--tag-${sectorColors[id]}-fg)` }}
-                  aria-hidden="true"
-                />
+          <section key={id} className="mt-10 first-of-type:mt-5">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+              <h3 className="flex items-center gap-2 font-display text-lg font-semibold tracking-[-0.01em]">
+                {/* 분야 아이콘은 그 분야의 태그 색으로 칠한다. */}
+                <span className="flex" style={{ color: `var(--tag-${sectorColors[id]}-fg)` }}>
+                  <Icon name={sectorIcons[id]} className="text-xl" />
+                </span>
                 {dict.sectors[id].name}
               </h3>
               <Link
                 href={`/${locale}/${id}`}
-                className="text-sm text-accent hover:underline"
+                className="group -mr-1.5 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-sm text-accent transition-colors hover:bg-accent-soft"
               >
-                {dict.home.viewSector} →
+                {dict.home.viewSector}
+                <Icon name="chevronRight" className="transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
             </div>
-            <p className="mt-1 mb-3 text-sm text-muted">{dict.sectors[id].description}</p>
+            <p className="mt-1 mb-4 text-sm text-muted">{dict.sectors[id].description}</p>
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((project) => (
                 <li key={project.slug}>
@@ -78,7 +80,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       })}
 
       <SectionHeading>{dict.home.education}</SectionHeading>
-      <ul className="list-disc space-y-1.5 pl-5">
+      <ul className="list-disc space-y-2 pl-5 leading-relaxed marker:text-faint">
         {profile.education.map((line) => (
           <li key={line}>{line}</li>
         ))}

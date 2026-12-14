@@ -42,7 +42,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const profile = getProfile(locale);
 
   const items: NavItem[] = [
-    { href: `/${locale}`, icon: "🏠", label: dict.nav.home },
+    { href: `/${locale}`, icon: "home", label: dict.nav.home },
     ...getActiveSectors().map((id) => ({
       href: `/${locale}/${id}`,
       icon: sectorIcons[id],
@@ -50,8 +50,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       // 프로젝트 상세를 보고 있을 때도 그 분야 메뉴가 켜지게 한다.
       children: getSectorProjects(locale, id).map((project) => `/${locale}/projects/${project.slug}`),
     })),
-    { href: `/${locale}/skills`, icon: "🛠️", label: dict.nav.skills },
-    { href: `/${locale}/contact`, icon: "📬", label: dict.nav.contact },
+    { href: `/${locale}/skills`, icon: "layers", label: dict.nav.skills },
+    { href: `/${locale}/contact`, icon: "mail", label: dict.nav.contact },
   ];
 
   return (
@@ -65,7 +65,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <div className="md:flex">
           <Sidebar
             locale={locale}
-            title={dict.site.title}
+            title={profile.name}
+            subtitle={profile.headline}
             icon={<SiteSymbol className="block" />}
             items={items}
             github={
