@@ -19,7 +19,7 @@ STAR 시트의 한 행이 배열의 한 항목이다. 타입 정의는 `src/lib/
 | --- | --- | --- |
 | `no` | NO. | 숫자. 목록 정렬 순서 |
 | `slug` | | 주소에 쓰는 식별자. 영문 소문자, 숫자, 하이픈. 중복 금지. 한 번 정하면 바꾸지 않음 |
-| `sector` | | `physical-ai`, `ai-llm`, `data-ml`, `web` 중 하나. 이 값이 분야 페이지 주소가 됨 |
+| `sector` | | `physical-ai`, `data-ml`, `ai-llm`, `web` 중 하나. 이 값이 분야 페이지 주소가 됨 |
 | `featured` | | `true` 면 홈의 주요 프로젝트에 노출 |
 | `icon` | | 이모지 한 글자. 상세 페이지 머리말에 나오고, `thumbnail` 이 없으면 카드에도 나옴 |
 | `thumbnail` | | 카드와 표에 나오는 대표 그림. `/projects/<slug>/thumbnail.jpg`. 아래 "대표 그림" 참고 |

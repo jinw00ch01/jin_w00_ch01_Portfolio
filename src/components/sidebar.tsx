@@ -26,6 +26,7 @@ type SidebarProps = {
   items: NavItem[];
   github?: ProfileLink;
   labels: {
+    /** 메뉴의 화면 낭독기용 이름. 화면에는 보이지 않는다. */
     pages: string;
     language: string;
     theme: string;
@@ -98,8 +99,8 @@ export function Sidebar({ locale, title, icon, items, github, labels }: SidebarP
           </div>
         </div>
 
+        {/* 목록 위에 묶음 제목은 달지 않는다. labels.pages 는 화면 낭독기용 이름으로만 쓴다. */}
         <nav aria-label={labels.pages} className="flex-1 overflow-y-auto px-2 py-2">
-          <p className="px-2 pb-1 text-xs font-medium text-faint">{labels.pages}</p>
           <ul>
             {items.map((item) => (
               <li key={item.href}>

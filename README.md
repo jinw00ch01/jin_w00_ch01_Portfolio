@@ -51,7 +51,7 @@
 | 한 줄 설명 | 프로젝트를 STAR 구조로 정리해 네 언어로 보여 주는 Notion 스타일 포트폴리오 사이트 |
 | 공개 주소 | https://jinw00ch01.com (`www` 와 `jin-w00-ch01-portfolio.vercel.app` 도 같은 사이트로 열림) |
 | 언어 | 영어(기본), 한국어, 중국어 간체, 일본어. 주소가 `/en`, `/ko`, `/zh`, `/ja` 로 시작 |
-| 분야 | Physical AI · Robotics, AI · LLM 서비스, 데이터 · ML, 웹 풀스택 |
+| 분야 | Physical AI · Robotics, 데이터 · ML, AI · LLM 서비스, 웹 풀스택 |
 | 페이지 | 홈, 분야별 프로젝트 목록(갤러리·표), 프로젝트 상세, 기술 스택, 연락처 |
 | 콘텐츠 원본 | `content/` 의 JSON. 한국어 원본 하나와 언어별 번역 파일 |
 | 소프트웨어 | Next.js 16(App Router), React 19, TypeScript, Tailwind CSS v4 |
@@ -154,7 +154,7 @@ flowchart LR
 | `/api/contact` | `src/app/api/contact/route.ts` | 문의 양식이 호출하는 주소. 요청이 올 때 실행 |
 | `/sitemap.xml`, `/robots.txt` | `src/app/sitemap.ts`, `src/app/robots.ts` | 검색 엔진용 |
 
-`<언어>` 는 `en`, `ko`, `zh`, `ja`, `<분야>` 는 `physical-ai`, `ai-llm`, `data-ml`, `web` 이다. 각 페이지의 `generateStaticParams` 가 언어, 분야, 프로젝트 slug 의 조합을 모두 넘겨서, 사이트에 있는 주소는 빌드할 때 HTML 이 만들어진다. 없는 분야나 slug 는 404 페이지로 간다.
+`<언어>` 는 `en`, `ko`, `zh`, `ja`, `<분야>` 는 `physical-ai`, `data-ml`, `ai-llm`, `web` 이다. 각 페이지의 `generateStaticParams` 가 언어, 분야, 프로젝트 slug 의 조합을 모두 넘겨서, 사이트에 있는 주소는 빌드할 때 HTML 이 만들어진다. 없는 분야나 slug 는 404 페이지로 간다.
 
 갤러리와 표 가운데 무엇을 볼지는 주소의 `?view=` 에 남아서 링크로 공유할 수 있다. 미리 만든 HTML 에는 갤러리가 들어 있고, 브라우저가 주소를 읽어 표로 바꾼다.
 

@@ -2,7 +2,7 @@
  * 분야. 화면 이름과 설명은 src/i18n/dictionaries 의 sectors 에 있다.
  * 이 순서가 왼쪽 메뉴와 홈의 분야 순서가 되고, 값은 분야 페이지의 주소("/en/physical-ai")가 된다.
  */
-export const sectorIds = ["physical-ai", "ai-llm", "data-ml", "web"] as const;
+export const sectorIds = ["physical-ai", "data-ml", "ai-llm", "web"] as const;
 export type SectorId = (typeof sectorIds)[number];
 
 export type ProjectLinks = {
