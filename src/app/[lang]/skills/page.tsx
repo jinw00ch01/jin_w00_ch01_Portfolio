@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageIcon } from "@/components/icon";
 import { PageBody, PageHeader } from "@/components/page";
 import { Tag } from "@/components/tag";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -28,7 +29,7 @@ export default async function SkillsPage({ params }: PageProps<"/[lang]/skills">
 
   return (
     <PageBody>
-      <PageHeader icon="🛠️" title={dict.skills.title} description={dict.skills.description} />
+      <PageHeader icon={<PageIcon name="layers" />} title={dict.skills.title} description={dict.skills.description} />
       <dl className="border-t border-line">
         {profile.skills.map((group) => (
           <div key={group.id} className="flex flex-col gap-2 border-b border-line py-3 sm:flex-row sm:gap-4">

@@ -36,6 +36,7 @@
     "next": "下一个项目",
     "ongoing": "进行中",
     "pending": "详细内容正在整理中。",
+    "breadcrumb": "当前位置",
     "properties": {
       "sector": "领域",
       "category": "类别",
@@ -59,6 +60,12 @@
       "video": "演示视频"
     }
   },
+  "viewer": {
+    "close": "关闭",
+    "previous": "上一张",
+    "next": "下一张",
+    "original": "在新标签页打开原图"
+  },
   "skills": {
     "title": "技术栈",
     "description": "按领域整理了项目中用过的技术。"
@@ -74,7 +81,9 @@
     "success": "消息已发送，我会尽快回复。",
     "error": "发送失败，请稍后重试或直接发送电子邮件。",
     "unavailable": "联系表单正在准备中，请先通过电子邮件联系。",
-    "direct": "直接联系"
+    "direct": "直接联系",
+    "copy": "复制",
+    "copied": "已复制"
   },
   "notFound": {
     "title": "找不到页面",

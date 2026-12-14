@@ -262,18 +262,21 @@ flowchart LR
 
 | 컴포넌트 | 역할 |
 |---|---|
-| `Sidebar` | 페이지 목록, 언어 전환기, 테마 버튼, GitHub 프로필 버튼. 좁은 화면에서는 위쪽 막대와 서랍 |
-| `PageBody`, `PageHeader`, `SectionHeading`, `Callout` | 본문 폭, 머리말, 구역 제목, 강조 상자 |
+| `Sidebar` | 페이지 목록, 언어 전환기, 테마 버튼, GitHub 프로필 버튼. 열린 페이지 표시가 항목 사이를 미끄러져 옮겨 간다. 좁은 화면에서는 위쪽 막대와 서랍 |
+| `PageBody`, `PageHeader`, `SectionHeading`, `Callout` | 본문 폭과 페이지 전환 움직임, 머리말, 구역 제목, 강조 상자 |
 | `ProjectDatabase` | 갤러리와 표를 오가는 분야별 목록 |
-| `ProjectCard`, `ProjectThumbnail` | 프로젝트 카드와 대표 그림. 그림이 없으면 분야 색 바탕에 아이콘 |
+| `ProjectCard`, `ProjectThumbnail`, `LockOn` | 프로젝트 카드와 대표 그림, 그림 위의 조준 표시. 그림이 없으면 분야 색 바탕에 아이콘 |
 | `MediaGrid`, `VideoEmbed`, `VideoFile` | 본문 그림과 짧은 영상의 배치, 맨 위 시연 영상 |
+| `ImageViewer` | 본문 그림을 누르면 열리는 그림 보기 창. 화살표 키와 화면 밀기로 넘긴다 |
+| `ProjectKeys` | 프로젝트 상세에서 ←, → 키로 이전·다음 프로젝트 열기 |
 | `RichText` | 글 속 링크를 새 탭 링크로 그림 |
 | `Tag` | 분야와 기술 키워드 라벨 |
-| `ContactForm` | 문의 양식 |
+| `Icon`, `PageIcon`, `GitHubMark` | `src/lib/icons.ts` 의 선 아이콘, 머리말 아이콘 타일, GitHub 마크 |
+| `ContactForm`, `CopyButton` | 문의 양식, 이메일 주소 복사 버튼 |
 | `LanguageSwitcher`, `ThemeToggle`, `ThemeKeeper` | 언어 전환, 테마 전환, 언어를 바꾼 뒤 테마 다시 적용 |
 | `SiteSymbol` | 사이트 심볼 |
 
-`"use client"` 로 표시한 컴포넌트는 `Sidebar`, `LanguageSwitcher`, `ThemeToggle`, `ThemeKeeper`, `ProjectDatabase`, `ContactForm` 여섯 개다.
+`"use client"` 로 표시한 컴포넌트는 `Sidebar`, `LanguageSwitcher`, `ThemeToggle`, `ThemeKeeper`, `ProjectDatabase`, `ContactForm`, `ImageViewer`, `ProjectKeys`, `CopyButton` 아홉 개다.
 
 색은 `src/app/globals.css` 에 CSS 변수로만 정의한다. 밝은 테마 값이 `:root` 에, 어두운 테마 값이 `[data-theme="dark"]` 에 있고, Tailwind 의 `@theme` 이 이 변수를 `bg-surface`, `text-muted` 같은 클래스로 이어 준다. 컴포넌트는 테마를 따로 확인하지 않는다.
 
@@ -281,7 +284,11 @@ flowchart LR
 
 글꼴은 기기 기본 글꼴을 쓴다. 네 언어의 웹폰트를 내려받게 하지 않으려는 선택이다.
 
-색 토큰 목록, 카드와 태그 규칙, 반응형 기준, 심볼 파일을 바꾸는 법은 [디자인 규칙](docs/design-rules.md)에 있다.
+화면 틀(메뉴, 버튼, 속성 이름)의 아이콘은 `src/lib/icons.ts` 에 직접 그린 선 아이콘이다. 일부 아이콘의 관절 점은 사이트 심볼의 점과 같은 뜻이라, 열린 메뉴 항목에서 강조색으로 켜진다. 프로젝트 이모지처럼 글쓴이가 고른 이모지는 내용으로 보고 그대로 둔다.
+
+움직임은 방문자의 행동에 답할 때만 쓴다. 페이지를 옮기면 본문이 겹쳐 바뀌고(React `ViewTransition`), 테마를 바꾸면 화면 전체가 겹쳐 바뀐다(`document.startViewTransition`). 프로젝트 그림에 마우스를 올리거나 키보드로 고르면 네 모서리에 조준 괄호가 맞물린다. 기기에서 움직임 줄이기를 켜면 모든 움직임이 바로 끝난다.
+
+색 토큰 목록, 글꼴, 아이콘, 카드와 태그 규칙, 조준 표시, 움직임, 키보드 동작, 반응형 기준, 심볼 파일을 바꾸는 법은 [디자인 규칙](docs/design-rules.md)에 있다.
 
 ## 9. 문의 폼 백엔드
 
@@ -443,7 +450,8 @@ src/
     content.ts                content/ 를 읽고 검사하고 번역을 입히는 곳
     rich-text.ts              글 속 링크 문법
     site.ts                   사이트 주소, 페이지 메타데이터
-    sectors.ts                분야별 아이콘
+    icons.ts                  화면 틀의 선 아이콘 모양
+    sectors.ts                분야별 아이콘 이름
     theme.ts                  테마 읽기, 적용, 저장
   proxy.ts                    언어 없는 주소와 예전 목록 주소를 옮기는 곳
 docs/                         데이터 형식, 디자인 규칙, README 그림
@@ -463,6 +471,8 @@ vercel.json                   Vercel 설정
 | 목록을 분야별 페이지로 나눔 | 전체 목록 하나와 분야 필터 | 분야마다 메뉴와 주소가 생겨 비중이 같아 보임 | 예전 목록 주소를 옮겨 주는 규칙을 유지해야 함 |
 | 색을 CSS 변수 토큰으로만 씀 | 컴포넌트마다 `dark:` 클래스 | 컴포넌트가 테마를 몰라도 되고 색을 한 파일에서 바꿈 | 토큰에 없는 색은 쓸 수 없음 |
 | 기기 기본 글꼴 | 언어별 웹폰트 | 네 언어의 글꼴 파일을 내려받지 않음 | 기기마다 글자 모양이 다름 |
+| 화면 틀의 아이콘을 직접 그린 선 아이콘으로 씀 | 이모지, 아이콘 패키지 | 패키지가 늘지 않고, 기기마다 모양이 달라지지 않으며, 테마 색과 사이트 심볼의 관절 점을 따름 | 새 아이콘이 필요하면 `icons.ts` 에 직접 그려야 함 |
+| 움직임을 브라우저의 View Transitions 와 CSS 로 만듦 | 애니메이션 라이브러리 | 패키지 없이 페이지 전환과 테마 전환을 겹쳐 보여 줌 | 지원하지 않는 브라우저에서는 움직임 없이 바로 바뀜 |
 | 문의는 메일로 전달만 함 | 데이터베이스에 저장, 메일 SDK | 저장소와 추가 패키지 없이 `fetch` 한 번으로 끝남 | 보낸 기록이 사이트에 남지 않고, Resend 가 멈추면 문의도 멈춤 |
 | 횟수 제한을 메모리에서 셈 | Redis 같은 외부 저장소 | 붙일 서비스가 없음 | 인스턴스마다 따로 세는 느슨한 제한 |
 | 미리보기 이미지는 정적 파일 한 장 | 페이지마다 코드로 그리기 | 실제 프로젝트 그림을 골라 넣음. 빌드가 단순해짐 | 모든 페이지가 같은 그림을 쓰고, 그림 속 글자는 영어뿐 |
@@ -499,14 +509,14 @@ vercel.json                   Vercel 설정
 | 정적 생성 | 언어, 분야, 프로젝트의 모든 조합이 HTML 로 만들어지는지 | `npm run build` |
 | 화면 확인 | 네 언어, 두 테마, 좁은 화면 | PR 의 Vercel 미리보기 주소, 또는 `npm run build` 뒤 `npm run start` |
 
-PR 을 올리기 전에 `npm run lint` 와 `npm run build` 를 통과시킨다. `next build` 는 lint 를 돌리지 않으므로 둘을 따로 실행한다. 이 README 를 고친 시점(2026-12-11)의 `main` 에서 두 명령 모두 오류 없이 끝났다.
+PR 을 올리기 전에 `npm run lint` 와 `npm run build` 를 통과시킨다. `next build` 는 lint 를 돌리지 않으므로 둘을 따로 실행한다. 이 README 를 고친 시점(2026-12-14)에 두 명령 모두 오류 없이 끝났다.
 
 ## 17. 문서 지도
 
 | 문서 | 내용 |
 |---|---|
 | [`docs/content-guide.md`](docs/content-guide.md) | `content/` 의 필드별 형식, 글 속 링크, 대표 그림, 그림과 영상, 번역 파일, 분야를 늘리는 순서 |
-| [`docs/design-rules.md`](docs/design-rules.md) | 화면 구조, 색 토큰과 테마, 카드와 태그, 반응형 기준, 심볼 |
+| [`docs/design-rules.md`](docs/design-rules.md) | 화면 구조, 색 토큰과 테마, 글꼴, 아이콘, 카드와 태그, 조준 표시, 움직임, 키보드 동작, 반응형 기준, 심볼 |
 | [`AGENTS.md`](AGENTS.md) | 이 리포지토리에서 작업할 때 지키는 규칙 |
 | [`.env.example`](.env.example) | 환경 변수 이름과 설명 |
 
