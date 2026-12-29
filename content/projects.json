@@ -1449,9 +1449,9 @@
     "category": "공모전 · 경진대회",
     "role": "개인 참가 · 방향 설정, AI 에이전트 운영, 제출 판단",
     "title": "DACON 인하 AI 챌린지: 로봇 미래 행동 영상 생성 (월드 모델)",
-    "summary": "첫 프레임과 로봇 관절 명령으로 이후 영상을 생성하는 월드 모델 대회에서, 사전학습 영상 생성 모델에 관절 행동 임베더와 LoRA를 붙여 학습했습니다. 평가 장면이 학습 데이터에 없어서 업로더 단위 홀드아웃과 직접 만든 채점기로 후보를 검증했고, 제출 여부는 GPU를 돌리기 전에 적어 둔 기준으로 판정했습니다.",
+    "summary": "첫 프레임과 로봇 관절 명령으로 이후 영상을 생성하는 월드 모델 대회에서, 사전학습 영상 생성 모델에 관절 행동 임베더와 LoRA를 붙여 학습했습니다. 평가 장면이 학습 데이터에 없어서 업로더 단위 홀드아웃과 직접 만든 채점기로 후보를 검증했고, 제출 여부는 GPU를 돌리기 전에 적어 둔 기준으로 판정했습니다. 작업을 재개한 뒤에는 첫 그림의 팔을 명령대로 옮긴 거친 영상을 만들어 더 큰 영상 모델의 입력으로 넣었고, 공개 리더보드 점수를 공식 베이스라인의 삼분의 일 아래로 낮췄습니다.",
     "periodStart": "2026-10",
-    "periodEnd": "2026-10",
+    "periodEnd": "2026-12",
     "softSkills": [
       "의사결정",
       "자원 제약 관리",
@@ -1465,7 +1465,9 @@
       "PyTorch",
       "diffusers",
       "Cosmos-Predict2.5",
+      "Cosmos3-Nano",
       "LoRA",
+      "ConvNeXt",
       "timm",
       "torchvision",
       "Google Colab"
@@ -1478,12 +1480,15 @@
       "업로더 단위 홀드아웃",
       "분포 차이에 대응하는 추론 규칙",
       "사전 등록 판정",
-      "GPU 작업 대기열 운영"
+      "GPU 작업 대기열 운영",
+      "관절값 표기 방식 판별과 변환",
+      "팔 기구학과 카메라 추정으로 만든 거친 영상",
+      "메모리보다 큰 모델의 층 단위 LoRA 학습"
     ],
-    "situation": "이미지 한 장과 관절 명령을 받아 로봇 팔이 움직이는 짧은 영상을 내는 대회였습니다. 점수는 이미지 특징 거리, 영상 특징 거리, 그리고 생성 영상에서 읽어 낸 행동과 명령의 차이를 더한 값이고 낮을수록 좋습니다. 평가 장면은 두 종류였는데 둘 다 학습 데이터에 없었고, 그중 한 로봇은 관절 원점이 학습 로봇들의 범위를 벗어나 있었습니다([데이터 분석](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/docs/DATA_ANALYSIS.md)). 평가 데이터는 학습에 쓸 수 없었고, 주최 측 제출킷의 평가 모델은 영상을 고르는 데 쓸 수 없었습니다([작업 규칙](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/CLAUDE.md)). GPU는 메모리가 작은 노트북 한 대를 다른 프로젝트와 나눠 썼고, 제출 기회는 적었습니다.",
-    "task": "처음 보는 장면에서도 장면을 유지한 채 명령대로 팔을 움직이는 영상을 만들어야 했습니다. 작은 모델을 처음부터 학습한 공식 베이스라인은 첫 프레임을 그대로 반복한 영상보다 점수가 나빴습니다. 그래서 사전학습 영상 생성 모델을 쓰기로 했고, 이 모델을 노트북 GPU 메모리 안에서 학습하고 생성하는 방법을 찾아야 했습니다. 리더보드에 올리기 전에 후보를 채점할 수단도 직접 만들기로 했습니다. 목표 점수는 시작할 때 스스로 정했습니다. 코드 작성과 실험은 역할을 나눈 AI 에이전트 둘에게 맡기고, 방향과 규칙 해석, 제출 판단은 제가 맡았습니다.",
+    "situation": "이미지 한 장과 관절 명령을 받아 로봇 팔이 움직이는 짧은 영상을 내는 대회였습니다. 점수는 이미지 특징 거리, 영상 특징 거리, 그리고 생성 영상에서 읽어 낸 행동과 명령의 차이를 더한 값이고 낮을수록 좋습니다. 평가 장면은 두 종류였는데 둘 다 학습 데이터에 없었고, 그중 한 로봇은 관절 원점이 학습 로봇들의 범위를 벗어나 있었습니다([데이터 분석](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/docs/DATA_ANALYSIS.md)). 평가 데이터는 학습에 쓸 수 없었고, 주최 측 제출킷의 평가 모델은 영상을 고르는 데 쓸 수 없었습니다([작업 규칙](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/CLAUDE.md)). GPU는 메모리가 작은 노트북 한 대를 다른 프로젝트와 나눠 썼고, 제출 기회는 적었습니다. 대회가 마감된 뒤에도 리더보드에 제출할 수 있어서 십이월에 작업을 재개했습니다.",
+    "task": "처음 보는 장면에서도 장면을 유지한 채 명령대로 팔을 움직이는 영상을 만들어야 했습니다. 작은 모델을 처음부터 학습한 공식 베이스라인은 첫 프레임을 그대로 반복한 영상보다 점수가 나빴습니다. 그래서 사전학습 영상 생성 모델을 쓰기로 했고, 이 모델을 노트북 GPU 메모리 안에서 학습하고 생성하는 방법을 찾아야 했습니다. 리더보드에 올리기 전에 후보를 채점할 수단도 직접 만들기로 했습니다. 목표 점수는 시작할 때 스스로 정했고, 재개하면서 공개 리더보드 선두로 높였습니다([목표 문서](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/docs/TARGETS.md)). 코드 작성과 실험은 역할을 나눈 AI 에이전트에게 맡기고, 방향과 규칙 해석, 제출 판단은 제가 맡았습니다.",
     "actions": [
-      "일을 모델과 GPU 작업을 맡는 리드 에이전트와 데이터, 독립 검증을 맡는 [검증 에이전트](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/.claude/roles/verifier.md)에게 나눠 맡기고, 대회 규칙을 어길 수 있는 일은 [작업 규칙](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/CLAUDE.md)으로 막음. 평가 데이터는 추론 입력으로만 쓰게 했고 리더보드 업로드는 직접 함",
+      "일을 모델과 GPU 작업을 맡는 리드 에이전트와 데이터, 독립 검증을 맡는 [검증 에이전트](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/.claude/roles/verifier.md)에게 나눠 맡기고, 대회 규칙을 어길 수 있는 일은 [작업 규칙](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/CLAUDE.md)으로 막음. 평가 데이터는 추론 입력으로만 쓰게 했고, 리더보드 업로드는 처음에는 직접 하다가 재개한 뒤에는 검증을 통과한 파일만 제출 담당 에이전트가 내게 함",
       "에이전트 둘과 같은 노트북의 다른 프로젝트가 GPU 한 장을 나눠 쓰도록 [작업 대기열](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wm_ops/jobs.py)과 GPU 잠금을 만듦. 커밋된 코드만 실행하고, 다른 프로젝트가 [GPU 차례를 요청](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wm_ops/gpu_turn.py)하면 돌던 작업을 멈췄다가 이어 감",
       "학습 데이터의 [인덱스](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/tools/data_index/build_index.py)를 만들어 업로더별 쏠림과 관절값 분포를 분석하고, 평가 장면이 학습 데이터에 없다는 것을 첫 프레임을 전부 대조해 확인",
       "평가가 새 환경을 묻기 때문에 업로더 몇 명의 데이터셋을 통째로 학습에서 빼는 [업로더 단위 홀드아웃](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/configs/splits/holdout_v1.json)을 만들고, 평가와 같은 폴더 구조의 [홀드아웃 세트](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmscore/build_holdout.py)로 고정",
@@ -1497,19 +1502,29 @@
       "홀드아웃에서 좋았던 모델이 리더보드에서 나빠진 뒤, GPU를 돌리기 전에 비교 대상과 임계값, 리더보드 점수를 읽는 법을 [진행 기록](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/docs/STATUS.md)에 적고 [판정 코드](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmgen/c2_gate.py)의 상수로 고정",
       "검증 에이전트가 리드가 보고한 점수를 다른 코드 경로로 다시 계산하고, 제출 후보마다 콘택트 시트로 프레임 수와 첫 프레임, 배경이 고정됐는지를 확인하게 함",
       "홀드아웃과 리더보드가 어긋난 원인을 좁히려고, 홀드아웃 입력의 관절 원점을 옮겨 모델별 손해를 재는 [진단](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmgen/d1_report.py)을 미리 등록해 실행",
-      "더 센 조건 주입, 오프셋 증강 학습, 체크포인트 평균처럼 버렸거나 리더보드에서 진 시도까지 명령과 커밋을 붙여 [실험 기록](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/docs/EXPERIMENTS.md)에 남기고, [단위 테스트](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/tree/main/tests)로 앵커, 라우팅, 판정 함수, 작업 대기열을 확인"
+      "더 센 조건 주입, 오프셋 증강 학습, 체크포인트 평균처럼 버렸거나 리더보드에서 진 시도까지 명령과 커밋을 붙여 [실험 기록](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/docs/EXPERIMENTS.md)에 남기고, [단위 테스트](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/tree/main/tests)로 앵커, 라우팅, 판정 함수, 작업 대기열을 확인",
+      "평가 로봇 하나가 관절값을 새 LeRobot 방식으로 적어서 모델이 어깨를 명령과 반대로 움직이고 있었음을 찾아냄. 입력 명령만 보고 방식을 가려내 학습 로봇들의 옛 방식으로 [바꿔 넣는 규칙](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmgen/conventions.py)을 추론 단계에 추가",
+      "로봇 팔을 강체 부품 위의 캡슐로 나타낸 [팔 모델과 핀홀 카메라](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmgen/arm/body.py)를 만들고, 그림 한 장과 관절값에서 팔의 점들을 찾는 [신경망](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmgen/arm/finder.py)을 학습 영상만으로 학습. 점의 정답 위치는 데이터셋마다 맞춘 카메라와 관절값에서 계산해 사람이 표시하지 않음([학습 코드](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmgen/arm/learn.py))",
+      "찾은 카메라로 첫 그림의 팔 화소를 명령대로 옮기고 팔 뒤의 배경을 메워, 신경망 없이 [거친 영상](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmgen/arm/rough.py)을 만듦. 카메라를 믿기 어려운 클립은 이전 모델의 영상으로 대신함([생성 코드](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmgen/arm/gen.py))",
+      "더 큰 Cosmos 모델을 노트북 GPU에서 학습하려고, 생성 경로의 가중치만 쓰고 층 가중치를 RAM에서 몇 층씩 올려 가며 [층 단위로 학습](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmgen/c3/tower.py)하는 방식을 구현. 계산이 겹치는 역전파는 [손으로 풀어 써서](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmgen/c3/byhand.py) 줄임",
+      "관절 명령을 공개 모델이 배운 집게 움직임 형식으로 [바꿔 넣는 입력](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmgen/c3/pose.py)과 학습률을, 짧은 학습 여러 번을 미리 등록한 규칙으로 비교해 고름([등록한 학습 작업](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmgen/c3/n1.py))",
+      "거친 영상을 큰 모델이 다시 그리는 방식과, 거친 영상을 입력으로 받아 이어서 학습하는 방식을 차례로 후보로 등록해 판정하고 독립 검증을 거침([큰 모델의 판정 기준](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/docs/VERIFY_C3_GATE.md))",
+      "팔이 둘 보이는 그림에서 명령받은 팔을 고르는 [신경망](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/wmgen/arm/match.py)은 등록한 조건을 넘지 못했고, 두 팔을 함께 움직이는 규칙은 결과가 반올림에 흔들려 둘 다 쓰지 않음",
+      "검증을 통과한 CSV만 해시를 확인해 공식 API로 내는 [제출 도구](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/tools/submit_dacon.py), 리더보드 점수를 미리 정한 동점 폭으로 읽는 [판독 도구](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/tools/targets.py), 되풀이되는 절차를 적은 [스킬](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/tree/main/.claude/skills)을 추가"
     ],
     "results": [
-      "최종 제출은 공식 베이스라인과 첫 프레임 반복 기준선보다 공개 점수와 비공개 점수가 모두 좋았음. 이 대회 점수는 낮을수록 좋음([제출 기록](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/README.md#제출-기록))",
-      "오프셋 라우팅은 사전 등록 판정을 통과했고, 리더보드에서도 미리 계산한 동점 폭을 넘어 좋아져 최종 제출이 됨",
+      "가장 좋은 제출의 공개 점수는 공식 베이스라인의 삼분의 일 아래이고, 첫 프레임 반복 기준선보다 공개 점수와 비공개 점수가 모두 좋음. 대회 마감 뒤의 제출까지 넣은 공개 리더보드에서 제출한 날 열 번째 자리에 오름. 이 대회 점수는 낮을수록 좋음([제출 기록](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/README.md#제출-기록))",
+      "관절값 방식을 바꿔 넣는 규칙은 모델을 그대로 둔 채 리더보드 점수를 미리 계산한 동점 폭 밖으로 낮춤",
+      "거친 영상을 입력으로 받는 큰 모델은 판정을 통과했고 리더보드에서도 동점 폭 밖으로 좋아져 지금까지의 최고 점수가 됨. 거친 영상을 다시 그리기만 한 후보는 리더보드에서 동점이어서 비교 기준을 바꾸지 않음",
+      "오프셋 라우팅은 사전 등록 판정을 통과했고 리더보드에서도 동점 폭을 넘어 좋아져 시월의 최고 제출이 됨. 관절값 방식을 바꿔 넣은 뒤로는 라우팅되는 평가 클립이 없음",
       "배경 앵커는 시험한 모든 생성 설정에서 홀드아웃 점수를 낮춤",
       "자체 채점기가 매긴 순서(공식 베이스라인, 첫 프레임 반복, 학습한 모델)가 리더보드와 같았음",
-      "판정 세 건 가운데 한 건은 불통과여서 미리 정한 대로 제출하지 않았고, 통과한 두 건 가운데 한 건은 리더보드에서 나빠짐",
-      "더 오래 학습한 가중치와 증강으로 학습한 가중치는 홀드아웃에서 좋아졌지만 리더보드에서는 나빠짐. 원점 어긋남 진단으로 그 설명을 지웠고, 작은 캐시를 반복 학습한 과적합을 홀드아웃 업로더가 드러내지 못한 것으로 판단([홀드아웃과 리더보드가 어긋난 곳](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/README.md#홀드아웃과-리더보드가-어긋난-곳))",
-      "노트북 GPU 메모리 안에서 학습과 생성이 모두 돌았고, 다른 프로젝트가 GPU를 요청하면 작업을 멈췄다가 멈춘 곳에서 이어 감([운영 문서](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/docs/OPERATIONS.md))",
-      "스스로 정한 목표 점수에는 닿지 못함. 빠르고 큰 움직임을 따라가지 못하는 한계와, 클립 수를 늘려 준비만 해 둔 다음 학습을 문서로 정리([한계와 다음 단계](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/README.md#13-한계와-다음-단계))"
+      "제출 판정 일곱 건 가운데 한 건은 불통과여서 미리 정한 대로 제출하지 않음. 통과해서 낸 후보 가운데 한 건은 리더보드에서 나빠졌고 한 건은 동점이었음",
+      "시월에 더 오래 학습한 가중치와 증강으로 학습한 가중치는 홀드아웃에서 좋아졌지만 리더보드에서는 나빠짐. 원점 어긋남 진단으로 그 설명을 지웠고, 작은 캐시를 반복 학습한 과적합을 홀드아웃 업로더가 드러내지 못한 것으로 판단([홀드아웃과 리더보드가 어긋난 곳](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/README.md#홀드아웃과-리더보드가-어긋난-곳))",
+      "재개한 뒤의 큰 모델은 학습부터 생성까지 노트북 GPU 한 장에서 끝냄. 다른 프로젝트가 GPU를 요청하면 작업을 멈췄다가 멈춘 곳에서 이어 감([운영 문서](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/docs/OPERATIONS.md))",
+      "처음 정한 목표 점수에는 조금 못 미쳤고, 재개하며 높인 목표인 공개 리더보드 선두까지는 거리가 남은 채 작업을 멈춤. 남은 거리와 줄일 방법은 [목표 문서](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/docs/TARGETS.md)에, 모델의 한계는 [한계와 다음 단계](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/README.md#13-한계와-다음-단계)에 정리"
     ],
-    "competency": "대형 생성 모델을 작은 GPU에서 다루려면 무엇을 미리 계산해 캐시로 빼고 무엇만 GPU에 올릴지부터 정해야 한다는 것을 익혔습니다. 변환한 가중치는 학습 전에 진단으로 확인했고, 새 층은 기존 출력을 바꾸지 않는 초기화로 붙였습니다. 홀드아웃에서 이긴 모델이 리더보드에서 진 뒤로는 평균 차이와 함께 그 차이의 구간, 개선이 어느 업로더에 몰렸는지를 확인하고, 판정 기준을 결과를 보기 전에 적어 둡니다. 학습 환경과 비슷한 홀드아웃으로는 과적합을 잡지 못한다는 것도 제출 결과로 확인했습니다. 평가 데이터의 분포 차이는 학습 데이터에서만 상수를 구한 추론 규칙으로 다뤘습니다.",
+    "competency": "대형 생성 모델을 작은 GPU에서 다루려면 무엇을 미리 계산해 캐시로 빼고 무엇만 GPU에 올릴지부터 정해야 한다는 것을 익혔습니다. 변환한 가중치는 학습 전에 진단으로 확인했고, 새 층은 기존 출력을 바꾸지 않는 초기화로 붙였습니다. 홀드아웃에서 이긴 모델이 리더보드에서 진 뒤로는 평균 차이와 함께 그 차이의 구간, 개선이 어느 업로더에 몰렸는지를 확인하고, 판정 기준을 결과를 보기 전에 적어 둡니다. 학습 환경과 비슷한 홀드아웃으로는 과적합을 잡지 못한다는 것도 제출 결과로 확인했습니다. 평가 데이터의 분포 차이는 학습 데이터에서만 상수를 구한 추론 규칙으로 다뤘습니다. 재개한 뒤 점수를 크게 낮춘 두 가지는 평가 로봇이 관절값을 적는 방식을 찾아낸 것과, 팔의 기하를 직접 계산해 영상 모델의 입력으로 준 것이었습니다. 그래서 모델을 바꾸기 전에 입력 데이터가 어떻게 기록됐는지부터 확인하고, 기하로 계산할 수 있는 부분은 계산해서 모델에는 나머지만 맡깁니다. GPU 메모리에 다 올라가지 않는 모델도 가중치를 층 단위로 옮겨 가며 학습할 수 있다는 것을 직접 구현해 확인했습니다.",
     "links": {
       "repo": "https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo"
     },
@@ -1522,7 +1537,7 @@
         "height": 944,
         "section": "situation",
         "wide": true,
-        "caption": "관절별 평균 자세 분포. 입력 행동의 통계만으로 그렸습니다. 평가 장면 가운데 하나는 어깨와 팔꿈치 관절이 학습 데이터셋들의 범위 밖에 있습니다."
+        "caption": "관절별 평균 자세 분포. 입력 행동의 통계만으로 그렸습니다. 평가 장면 가운데 하나는 어깨와 팔꿈치 관절이 학습 데이터셋들의 범위 밖에 있습니다. 이 로봇이 관절값을 다른 방식으로 적는다는 것은 작업을 재개한 뒤에 알아냈습니다."
       },
       {
         "id": "uploader-frames",
@@ -1542,17 +1557,27 @@
         "height": 1552,
         "section": "task",
         "wide": true,
-        "caption": "전체 흐름. 데이터 준비, 생성, 검증은 노트북에서 하고 본 학습만 Colab에서 돌렸습니다. 제출킷은 영상이 확정된 뒤 CSV를 만들 때만 씁니다. 폴더별 역할은 [README의 시스템 구성](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/README.md#3-시스템-구성)에 있습니다."
+        "caption": "시월 제출까지의 전체 흐름. 데이터 준비, 생성, 검증은 노트북에서 하고 본 학습만 Colab에서 돌렸습니다. 제출킷은 영상이 확정된 뒤 CSV를 만들 때만 씁니다. 폴더별 역할은 [README의 시스템 구성](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/blob/main/README.md#3-시스템-구성)에 있습니다."
+      },
+      {
+        "id": "rough-video-pipeline",
+        "type": "image",
+        "src": "/projects/dacon-robot-world-model/diagram-rough-video-pipeline.png",
+        "width": 1800,
+        "height": 1647,
+        "section": "task",
+        "wide": true,
+        "caption": "작업을 재개한 뒤 최고 점수를 낸 방식. 명령의 관절값 방식을 맞추고, 첫 그림에서 카메라를 찾아 팔의 화소를 명령대로 옮긴 거친 영상을 만든 다음, 더 큰 영상 모델이 그 영상을 입력으로 받아 최종 영상을 그립니다. 코드는 [팔 모듈](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/tree/main/wmgen/arm)과 [큰 모델 모듈](https://github.com/jinw00ch01/Dacon_RobotWorldModel_ActionVideo/tree/main/wmgen/c3)에 있습니다."
       },
       {
         "id": "agent-operations",
         "type": "image",
         "src": "/projects/dacon-robot-world-model/diagram-agent-operations.png",
         "width": 1800,
-        "height": 1149,
+        "height": 1276,
         "section": "task",
         "wide": true,
-        "caption": "작업 구조. 에이전트 둘은 각자의 git 복제본에서 일하고 GPU 작업은 대기열로만 띄웁니다. 같은 노트북의 다른 프로젝트가 GPU 차례를 요청하면 실행기가 돌던 작업을 멈췄다가 재개합니다."
+        "caption": "작업 구조. 에이전트는 각자의 git 복제본에서 일하고 GPU 작업은 대기열로만 띄웁니다. 같은 노트북의 다른 프로젝트가 GPU 차례를 요청하면 실행기가 돌던 작업을 멈췄다가 재개합니다. 작업을 재개하면서 제출 담당과 PR 담당 에이전트를 더했습니다."
       },
       {
         "id": "holdout-scenes",
@@ -1662,7 +1687,7 @@
         "height": 752,
         "section": "action",
         "wide": true,
-        "caption": "판정 세 건의 결과. 점은 홀드아웃 점수 변화의 평균, 선은 부트스트랩 구간, 검은 막대는 미리 정한 임계값입니다. 한 건은 불통과여서 제출하지 않았습니다."
+        "caption": "시월에 한 판정 세 건의 결과. 점은 홀드아웃 점수 변화의 평균, 선은 부트스트랩 구간, 검은 막대는 미리 정한 임계값입니다. 한 건은 불통과여서 제출하지 않았습니다. 재개한 뒤 제출 후보에 한 판정 네 건은 모두 통과했습니다."
       },
       {
         "id": "gt-vs-generated",
@@ -1673,17 +1698,27 @@
         "height": 538,
         "section": "result",
         "wide": true,
-        "caption": "홀드아웃 클립 세 개에서 정답 영상(윗줄)과 생성 영상(아랫줄). 모델이 받은 것은 첫 프레임과 관절 명령뿐입니다."
+        "caption": "홀드아웃 클립 세 개에서 정답 영상(윗줄)과 생성 영상(아랫줄). 시월의 최고 제출에 쓴 모델로 만들었고, 모델이 받은 것은 첫 프레임과 관절 명령뿐입니다."
       },
       {
         "id": "leaderboard-progress",
         "type": "image",
         "src": "/projects/dacon-robot-world-model/leaderboard-progress.png",
         "width": 1600,
-        "height": 832,
+        "height": 896,
         "section": "result",
         "wide": true,
-        "caption": "제출별 리더보드 점수. 낮을수록 좋습니다. 오프셋 라우팅을 더한 제출이 최종이고, 더 오래 학습한 두 제출은 점수가 다시 올랐습니다."
+        "caption": "제출별 리더보드 점수. 낮을수록 좋습니다. 시월에는 오프셋 라우팅을 더한 제출이 가장 좋았고 더 오래 학습한 두 제출은 점수가 다시 올랐습니다. 재개한 뒤에는 관절값 방식을 바꿔 넣은 제출과 거친 영상을 입력으로 받는 큰 모델이 점수를 차례로 낮췄습니다."
+      },
+      {
+        "id": "holdout-candidates",
+        "type": "image",
+        "src": "/projects/dacon-robot-world-model/holdout-candidates.png",
+        "width": 1600,
+        "height": 624,
+        "section": "result",
+        "wide": true,
+        "caption": "재개한 뒤 판정에 올린 세 후보의 홀드아웃 점수. 낮을수록 좋습니다. 거친 영상 그대로, 큰 모델이 다시 그린 것, 거친 영상을 입력으로 받는 큰 모델 순으로 총점이 내려갔습니다."
       },
       {
         "id": "baseline-vs-finetuned",
@@ -1693,7 +1728,7 @@
         "height": 1166,
         "section": "result",
         "wide": true,
-        "caption": "홀드아웃 두 클립에서 정답, 공식 베이스라인, 학습한 모델을 비교했습니다. 베이스라인은 장면이 흐려지고, 학습한 모델은 장면을 유지한 채 팔이 움직입니다."
+        "caption": "홀드아웃 두 클립에서 정답, 공식 베이스라인, 시월에 학습한 모델을 비교했습니다. 베이스라인은 장면이 흐려지고, 학습한 모델은 장면을 유지한 채 팔이 움직입니다."
       },
       {
         "id": "holdout-score-by-step",
@@ -1713,7 +1748,7 @@
         "height": 784,
         "section": "result",
         "wide": true,
-        "caption": "모델을 바꾼 네 번에서 홀드아웃 변화와 리더보드 변화를 나란히 놓았습니다. 추론 규칙을 바꾼 경우는 방향이 맞았고, 더 학습한 가중치를 비교한 두 번은 방향이 반대였습니다."
+        "caption": "시월에 모델을 바꾼 네 번에서 홀드아웃 변화와 리더보드 변화를 나란히 놓았습니다. 추론 규칙을 바꾼 경우는 방향이 맞았고, 더 학습한 가중치를 비교한 두 번은 방향이 반대였습니다."
       },
       {
         "id": "offset-robustness",
@@ -1733,7 +1768,7 @@
         "height": 800,
         "section": "result",
         "wide": true,
-        "caption": "최종 제출에 쓴 모델의 추론 옵션별 홀드아웃 점수. 배경 앵커는 모든 설정에서 점수를 낮췄습니다. 표본 여러 개 가운데 하나를 고르는 방식이 가장 낮았지만, 마지막 제출 뒤에 잰 값이라 제출에는 반영하지 못했습니다."
+        "caption": "시월의 최고 제출에 쓴 모델의 추론 옵션별 홀드아웃 점수. 배경 앵커는 모든 설정에서 점수를 낮췄습니다. 표본 여러 개 가운데 하나를 고르는 방식이 가장 낮았지만, 그달의 마지막 제출 뒤에 잰 값이라 제출에는 반영하지 못했습니다."
       },
       {
         "id": "failure-cases",
@@ -1743,7 +1778,7 @@
         "height": 798,
         "section": "result",
         "wide": true,
-        "caption": "홀드아웃에서 고른 실패 사례. 빠르고 큰 움직임은 따라가지 못하고, 화면에 팔이 하나 더 있으면 그 팔의 모양이 흐트러집니다."
+        "caption": "시월 모델의 실패 사례를 홀드아웃에서 골랐습니다. 빠르고 큰 움직임은 따라가지 못하고, 화면에 팔이 하나 더 있으면 그 팔의 모양이 흐트러집니다."
       }
     ]
   },
