@@ -7,6 +7,7 @@
     "pages": "ページ",
     "home": "ホーム",
     "skills": "技術スタック",
+    "certifications": "資格",
     "contact": "連絡先",
     "github": "GitHub プロフィール",
     "language": "言語",
@@ -18,7 +19,6 @@
     "about": "自己紹介",
     "featured": "主なプロジェクト",
     "education": "学歴",
-    "certifications": "資格 · 語学",
     "viewSector": "この分野のプロジェクトをすべて見る"
   },
   "projects": {
@@ -67,7 +67,9 @@
     "next": "次の画像",
     "original": "元の画像を新しいタブで開く"
   },
-  "certificate": {
+  "certifications": {
+    "title": "資格 · 語学",
+    "description": "取得した資格と語学試験の成績です。項目を押すと証明書が表示されます。",
     "hint": "項目を押すと証明書が表示されます。",
     "image": "証明書",
     "note": "資格番号などの番号、QR コード、バーコードは隠しています。",

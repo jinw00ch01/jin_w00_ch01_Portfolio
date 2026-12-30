@@ -98,9 +98,9 @@ export function Certifications({ items, labels }: { items: Certification[]; labe
         <div className="flex max-h-[calc(100dvh-1.5rem)] flex-col">
           <div className="flex shrink-0 gap-1 border-b border-line py-2 pr-2 pl-4">
             <div className="min-w-0 flex-1 py-1">
-              <h3 id={titleId} className="leading-snug font-semibold">
+              <h2 id={titleId} className="leading-snug font-semibold">
                 {item.name}
-              </h3>
+              </h2>
               <Source item={item} />
             </div>
             <a

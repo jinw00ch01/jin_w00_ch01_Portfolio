@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { locales } from "@/i18n/config";
-import { getActiveSectors, getProjectSlugs } from "@/lib/content";
+import { defaultLocale, locales } from "@/i18n/config";
+import { getActiveSectors, getProfile, getProjectSlugs } from "@/lib/content";
 import { getSiteUrl, languageAlternates, localePath } from "@/lib/site";
 
 /** 검색 엔진용 사이트맵. 모든 페이지를 언어별 주소와 함께 싣는다. */
@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     ...sectors,
     "/skills",
+    ...(getProfile(defaultLocale).certifications.length > 0 ? ["/certifications"] : []),
     "/contact",
     ...getProjectSlugs().map((slug) => `/projects/${slug}`),
   ];
