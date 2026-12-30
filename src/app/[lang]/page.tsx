@@ -89,17 +89,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       {profile.certifications.length > 0 && (
         <>
-          <SectionHeading id="certifications">{dict.home.certifications}</SectionHeading>
-          <p className="mb-1.5 text-sm text-muted">{dict.certificate.hint}</p>
-          <Certifications
-            items={profile.certifications}
-            labels={{
-              image: dict.certificate.image,
-              note: dict.certificate.note,
-              original: dict.certificate.original,
-              close: dict.certificate.close,
-            }}
-          />
+          <SectionHeading id="certifications">{dict.certifications.title}</SectionHeading>
+          <p className="mb-1.5 text-sm text-muted">{dict.certifications.hint}</p>
+          <Certifications items={profile.certifications} labels={dict.certifications} />
         </>
       )}
     </PageBody>

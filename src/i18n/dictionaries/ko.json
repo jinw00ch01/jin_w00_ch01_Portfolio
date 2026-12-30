@@ -7,6 +7,7 @@
     "pages": "페이지",
     "home": "홈",
     "skills": "기술 스택",
+    "certifications": "자격증",
     "contact": "연락처",
     "github": "GitHub 프로필",
     "language": "언어",
@@ -18,7 +19,6 @@
     "about": "소개",
     "featured": "주요 프로젝트",
     "education": "학력",
-    "certifications": "자격증 · 어학",
     "viewSector": "이 분야 프로젝트 모두 보기"
   },
   "projects": {
@@ -67,7 +67,9 @@
     "next": "다음 그림",
     "original": "원본 그림 새 탭에서 열기"
   },
-  "certificate": {
+  "certifications": {
+    "title": "자격증 · 어학",
+    "description": "취득한 자격증과 어학 성적입니다. 항목을 누르면 증명서를 볼 수 있습니다.",
     "hint": "항목을 누르면 증명서를 볼 수 있습니다.",
     "image": "증명서",
     "note": "자격번호 등 각종 번호와 QR 코드, 바코드는 가렸습니다.",

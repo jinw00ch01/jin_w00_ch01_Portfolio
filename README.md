@@ -15,7 +15,7 @@
 **바로 가기** · [데이터 형식](docs/content-guide.md) · [디자인 규칙](docs/design-rules.md) · [다국어 규칙](#다국어-규칙) · [실행 방법](#12-개발-환경과-실행) · [작업 규칙](AGENTS.md)
 
 <p align="center">
-  <img src="docs/assets/screen-home-en.jpg" alt="영어 홈 화면. 왼쪽에 홈, 분야 네 곳, 기술 스택, 연락처 메뉴와 언어 전환기가 있고, 오른쪽에 Physical AI · Robotics 분야의 주요 프로젝트 카드가 대표 그림과 함께 놓여 있다" width="900"><br>
+  <img src="docs/assets/screen-home-en.jpg" alt="영어 홈 화면. 왼쪽에 홈, 분야 네 곳, 기술 스택, 자격증, 연락처 메뉴와 언어 전환기가 있고, 오른쪽에 Physical AI · Robotics 분야의 주요 프로젝트 카드가 대표 그림과 함께 놓여 있다" width="900"><br>
   <sub>영어 홈 화면의 주요 프로젝트 구역. 왼쪽 메뉴 아래쪽에서 언어를 바꾸고, 메뉴 위쪽의 달 모양 버튼으로 테마를 바꾼다.</sub>
 </p>
 
@@ -52,7 +52,7 @@
 | 공개 주소 | https://jinw00ch01.com (`www` 와 `jin-w00-ch01-portfolio.vercel.app` 도 같은 사이트로 열림) |
 | 언어 | 영어(기본), 한국어, 중국어 간체, 일본어. 주소가 `/en`, `/ko`, `/zh`, `/ja` 로 시작 |
 | 분야 | Physical AI · Robotics, 데이터 · ML, AI · LLM 서비스, 웹 풀스택 |
-| 페이지 | 홈, 분야별 프로젝트 목록(갤러리·표), 프로젝트 상세, 기술 스택, 연락처 |
+| 페이지 | 홈, 분야별 프로젝트 목록(갤러리·표), 프로젝트 상세, 기술 스택, 자격증, 연락처 |
 | 콘텐츠 원본 | `content/` 의 JSON. 한국어 원본 하나와 언어별 번역 파일 |
 | 소프트웨어 | Next.js 16(App Router), React 19, TypeScript, Tailwind CSS v4 |
 | 서버 API | 문의 양식의 메일 전달(`POST /api/contact`) 하나. 데이터베이스 없음 |
@@ -120,7 +120,7 @@ flowchart LR
 |---|---|---|
 | 콘텐츠 | 프로젝트와 프로필의 원문과 번역 | `content/` |
 | 콘텐츠 로더 | JSON 을 읽어 형식을 검사하고 언어별로 번역을 입힘 | `src/lib/content.ts` |
-| 페이지 | 홈, 분야, 상세, 기술 스택, 연락처 | `src/app/[lang]/` |
+| 페이지 | 홈, 분야, 상세, 기술 스택, 자격증, 연락처 | `src/app/[lang]/` |
 | Proxy | 언어 없는 주소와 예전 목록 주소를 옮겨 줌 | `src/proxy.ts` |
 | 문의 API | 입력을 검사하고 Resend 로 메일을 전달 | `src/app/api/contact/route.ts` |
 | 메타데이터 | 대표 주소, 언어별 대체 주소, 공유 미리보기, 사이트맵 | `src/lib/site.ts`, `src/app/sitemap.ts`, `src/app/robots.ts` |
@@ -152,6 +152,7 @@ flowchart LR
 | `/<언어>/<분야>` | `src/app/[lang]/[sector]/page.tsx` | 한 분야의 프로젝트 목록. 갤러리가 기본이고 `?view=table` 이면 표 |
 | `/<언어>/projects/<slug>` | `src/app/[lang]/projects/[slug]/page.tsx` | 프로젝트 상세. 영상, 속성, STAR 본문과 그림, 같은 분야 안의 이전·다음 |
 | `/<언어>/skills` | `src/app/[lang]/skills/page.tsx` | 기술 스택 |
+| `/<언어>/certifications` | `src/app/[lang]/certifications/page.tsx` | 자격증과 어학 성적. 홈의 목록과 같은 내용 |
 | `/<언어>/contact` | `src/app/[lang]/contact/page.tsx` | 연락처와 문의 양식 |
 | `/api/contact` | `src/app/api/contact/route.ts` | 문의 양식이 호출하는 주소. 요청이 올 때 실행 |
 | `/sitemap.xml`, `/robots.txt` | `src/app/sitemap.ts`, `src/app/robots.ts` | 검색 엔진용 |
@@ -195,7 +196,7 @@ flowchart LR
   TR --> CHECK
   CHECK -- 어긋남 --> FAIL["오류를 던져 빌드 중단"]
   CHECK -- 통과 --> LOCALIZE
-  LOCALIZE --> PAGES["홈 · 분야 · 상세 · 기술 스택 페이지"]
+  LOCALIZE --> PAGES["홈 · 분야 · 상세 · 기술 스택 · 자격증 페이지"]
 ```
 
 `content.ts` 는 모듈이 처음 읽힐 때 `content/projects.json`, `content/profile.json` 의 자격증, 번역 파일을 검사한다. 페이지가 모두 이 모듈을 거치므로 `next build` 를 돌리면 데이터 검사도 함께 된다. 오류 문구에는 파일 이름, 배열에서 몇 번째 항목인지, slug 가 함께 나온다. 사이트맵도 이 모듈에서 분야와 slug 목록을 받는다.
@@ -261,7 +262,7 @@ flowchart LR
   </tr>
 </table>
 
-화면 틀은 `src/app/[lang]/layout.tsx` 하나다. 왼쪽에 `Sidebar`, 오른쪽에 페이지 본문을 놓고, 메뉴 항목은 프로젝트가 있는 분야만 골라 만든다.
+화면 틀은 `src/app/[lang]/layout.tsx` 하나다. 왼쪽에 `Sidebar`, 오른쪽에 페이지 본문을 놓는다. 메뉴에는 프로젝트가 있는 분야만 넣고, 자격증 목록이 비어 있으면 자격증 항목도 뺀다.
 
 | 컴포넌트 | 역할 |
 |---|---|
@@ -272,7 +273,7 @@ flowchart LR
 | `MediaGrid`, `CoverFigure`, `VideoEmbed`, `VideoFile` | 본문 그림과 짧은 영상의 배치, 맨 위 대표 화면과 시연 영상 |
 | `ImageViewer` | 본문 그림을 누르면 열리는 그림 보기 창. 화살표 키와 화면 밀기로 넘긴다 |
 | `ProjectKeys` | 프로젝트 상세에서 ←, → 키로 이전·다음 프로젝트 열기 |
-| `Certifications` | 홈의 자격증 목록과, 이름을 누르면 열리는 증명서 상자 |
+| `Certifications` | 홈과 자격증 페이지의 목록, 이름을 누르면 열리는 증명서 상자 |
 | `RichText` | 글 속 링크를 새 탭 링크로 그림 |
 | `Tag` | 분야와 기술 키워드 라벨 |
 | `Icon`, `PageIcon`, `GitHubMark` | `src/lib/icons.ts` 의 선 아이콘, 머리말 아이콘 타일, GitHub 마크 |
@@ -440,6 +441,7 @@ src/
       [sector]/page.tsx       분야별 프로젝트 목록
       projects/[slug]/page.tsx  프로젝트 상세
       skills/page.tsx         기술 스택
+      certifications/page.tsx 자격증과 어학 성적
       contact/page.tsx        연락처와 문의 양식
       not-found.tsx           404
     api/contact/route.ts      문의 양식이 호출하는 주소

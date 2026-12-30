@@ -7,6 +7,7 @@
     "pages": "Pages",
     "home": "Home",
     "skills": "Tech Stack",
+    "certifications": "Certifications",
     "contact": "Contact",
     "github": "GitHub Profile",
     "language": "Language",
@@ -18,7 +19,6 @@
     "about": "About",
     "featured": "Featured projects",
     "education": "Education",
-    "certifications": "Certifications",
     "viewSector": "View all projects in this area"
   },
   "projects": {
@@ -67,7 +67,9 @@
     "next": "Next image",
     "original": "Open the original in a new tab"
   },
-  "certificate": {
+  "certifications": {
+    "title": "Certifications",
+    "description": "My certifications and language test results. Select an item to view its certificate.",
     "hint": "Select an item to view its certificate.",
     "image": "certificate",
     "note": "Certificate numbers, QR codes, and barcodes are hidden.",

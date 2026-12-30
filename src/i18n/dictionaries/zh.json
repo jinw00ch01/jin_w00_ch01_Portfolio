@@ -7,6 +7,7 @@
     "pages": "页面",
     "home": "首页",
     "skills": "技术栈",
+    "certifications": "证书",
     "contact": "联系方式",
     "github": "GitHub 主页",
     "language": "语言",
@@ -18,7 +19,6 @@
     "about": "简介",
     "featured": "重点项目",
     "education": "学历",
-    "certifications": "证书 · 语言",
     "viewSector": "查看该领域的全部项目"
   },
   "projects": {
@@ -67,7 +67,9 @@
     "next": "下一张",
     "original": "在新标签页打开原图"
   },
-  "certificate": {
+  "certifications": {
+    "title": "证书 · 语言",
+    "description": "已取得的资格证书和语言考试成绩。点击任一项即可查看证书。",
     "hint": "点击任一项即可查看证书。",
     "image": "证书",
     "note": "证书编号、二维码和条形码等已遮盖。",

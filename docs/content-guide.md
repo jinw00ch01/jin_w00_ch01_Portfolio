@@ -128,7 +128,7 @@ slug 를 키로 하고, 번역할 필드만 적는다. 적지 않은 필드는 �
 
 ## 자격증: `certifications`
 
-홈 맨 아래의 자격증 목록이다. 이름을 누르면 증명서 그림이 상자로 열린다. 최근에 받은 것부터 적고, 적은 순서대로 나온다. 타입 정의는 `src/lib/types.ts` 의 `Certification` 이다.
+홈 맨 아래와 자격증 페이지(`/<언어>/certifications`)에 나오는 목록이다. 항목이 하나도 없으면 홈의 목록과 왼쪽 메뉴의 자격증 항목이 함께 빠진다. 이름을 누르면 증명서 그림이 상자로 열린다. 최근에 받은 것부터 적고, 적은 순서대로 나온다. 타입 정의는 `src/lib/types.ts` 의 `Certification` 이다.
 
 ```json
 {
@@ -168,4 +168,4 @@ slug 를 키로 하고, 번역할 필드만 적는다. 적지 않은 필드는 �
 3. `src/components/tag.tsx` 의 `sectorColors`.
 4. `src/lib/sectors.ts` 의 `sectorIcons`. 값은 `src/lib/icons.ts` 의 아이콘 이름이다. 맞는 아이콘이 없으면 같은 파일에 24 격자 선 아이콘을 하나 더 그린다([디자인 규칙](design-rules.md#아이콘)).
 
-분야 id 는 `/en/<id>` 주소가 되므로 `projects`, `skills`, `contact` 와 겹치지 않게 짓는다.
+분야 id 는 `/en/<id>` 주소가 되므로 `projects`, `skills`, `certifications`, `contact` 와 겹치지 않게 짓는다.

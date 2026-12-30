@@ -51,6 +51,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       children: getSectorProjects(locale, id).map((project) => `/${locale}/projects/${project.slug}`),
     })),
     { href: `/${locale}/skills`, icon: "layers", label: dict.nav.skills },
+    ...(profile.certifications.length > 0
+      ? [{ href: `/${locale}/certifications`, icon: "certificate" as const, label: dict.nav.certifications }]
+      : []),
     { href: `/${locale}/contact`, icon: "mail", label: dict.nav.contact },
   ];
 
