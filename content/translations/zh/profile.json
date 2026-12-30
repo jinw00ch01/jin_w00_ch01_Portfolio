@@ -10,6 +10,20 @@
   "education": [
     "汉城大学 计算机工程系"
   ],
+  "certifications": {
+    "engineer-information-processing": {
+      "name": "信息处理技师（韩国国家技术资格）",
+      "issuer": "韩国产业人力公团"
+    },
+    "toeic-speaking": {
+      "name": "TOEIC Speaking IM2",
+      "issuer": "YBM 韩国 TOEIC 委员会"
+    },
+    "adsp": {
+      "name": "数据分析准专家（ADsP）",
+      "issuer": "韩国数据产业振兴院"
+    }
+  },
   "skills": {
     "robotics": {
       "title": "机器人 · 仿真"

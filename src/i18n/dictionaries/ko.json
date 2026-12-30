@@ -18,6 +18,7 @@
     "about": "소개",
     "featured": "주요 프로젝트",
     "education": "학력",
+    "certifications": "자격증 · 어학",
     "viewSector": "이 분야 프로젝트 모두 보기"
   },
   "projects": {
@@ -65,6 +66,13 @@
     "previous": "이전 그림",
     "next": "다음 그림",
     "original": "원본 그림 새 탭에서 열기"
+  },
+  "certificate": {
+    "hint": "항목을 누르면 증명서를 볼 수 있습니다.",
+    "image": "증명서",
+    "note": "이름, 생년월일, 사진, 자격번호 등 개인정보는 가렸습니다.",
+    "original": "증명서 새 탭에서 열기",
+    "close": "닫기"
   },
   "skills": {
     "title": "기술 스택",

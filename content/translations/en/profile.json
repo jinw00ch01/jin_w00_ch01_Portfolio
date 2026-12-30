@@ -10,6 +10,20 @@
   "education": [
     "Computer Engineering, Hansung University"
   ],
+  "certifications": {
+    "engineer-information-processing": {
+      "name": "Engineer Information Processing",
+      "issuer": "Human Resources Development Service of Korea"
+    },
+    "toeic-speaking": {
+      "name": "TOEIC Speaking, Intermediate Mid 2",
+      "issuer": "YBM Korea TOEIC Committee"
+    },
+    "adsp": {
+      "name": "ADsP (Advanced Data Analytics Semi-Professional)",
+      "issuer": "Korea Data Agency (K-DATA)"
+    }
+  },
   "skills": {
     "robotics": {
       "title": "Robotics · Simulation"
