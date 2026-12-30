@@ -1015,7 +1015,10 @@
       "All results come from simulation and have not been checked with a real glove or robot hand",
       "The code is kept in a private repository, and I can show it on screen on request"
     ],
-    "competency": "I learned to measure errors one type at a time and use the results to decide what to fix first. I also exported models trained in PyTorch to ONNX and ran them in a C++ node myself."
+    "competency": "I learned to measure errors one type at a time and use the results to decide what to fix first. I also exported models trained in PyTorch to ONNX and ran them in a C++ node myself.",
+    "media": {
+      "box-lift": "ROBOTIS's HX5-D20 robot hand lifting a box on the MuJoCo test bench. The hand motion was made separately for this shot and does not come from the SDK samples."
+    }
   },
   "mars-rover-isaac-sim": {
     "category": "Doosan Robotics ROKEY Bootcamp",

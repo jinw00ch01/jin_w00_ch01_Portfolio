@@ -17,8 +17,8 @@ export type ProjectLinks = {
   videoPoster?: string;
 };
 
-/** 그림을 놓을 수 있는 본문 구역. 그 구역의 글 바로 아래에 나온다. */
-export const mediaSections = ["situation", "task", "action", "result"] as const;
+/** 그림을 놓을 수 있는 자리. cover 는 제목과 속성 표 사이, 나머지는 그 구역의 글 바로 아래다. */
+export const mediaSections = ["cover", "situation", "task", "action", "result"] as const;
 export type MediaSection = (typeof mediaSections)[number];
 
 /** image 는 사진이나 도식, clip 은 소리 없이 되풀이해 재생하는 짧은 영상(mp4) */

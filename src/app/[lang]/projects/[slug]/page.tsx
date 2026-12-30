@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GitHubMark, Icon } from "@/components/icon";
 import { ImageViewer } from "@/components/image-viewer";
-import { MediaGrid, VideoEmbed, VideoFile } from "@/components/media";
+import { CoverFigure, MediaGrid, VideoEmbed, VideoFile } from "@/components/media";
 import { Callout, PageBody, PageHeader, SectionHeading } from "@/components/page";
 import { ProjectKeys } from "@/components/project-keys";
 import { RichText } from "@/components/rich-text";
@@ -134,6 +134,9 @@ export default async function ProjectPage({ params }: Props) {
 
       {videoId && <VideoEmbed id={videoId} title={videoTitle} />}
       {videoSrc && <VideoFile src={videoSrc} poster={project.links.videoPoster} title={videoTitle} />}
+      {mediaIn("cover").map((item) => (
+        <CoverFigure key={item.id} item={item} />
+      ))}
 
       <dl className="border-y border-line py-2">
         <Property icon="select" label={labels.properties.sector}>

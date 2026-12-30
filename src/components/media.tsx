@@ -70,7 +70,7 @@ function place(items: ProjectMedia[]): Placement[] {
   return placements;
 }
 
-function Figure({ item, placement }: { item: ProjectMedia; placement: Placement }) {
+function Figure({ item, placement, eager }: { item: ProjectMedia; placement: Placement; eager?: boolean }) {
   const wide = placement === "wide";
   // 대체 텍스트에는 링크를 걸 수 없으므로 보이는 글만 넣는다.
   const label = plainText(item.caption);
@@ -110,6 +110,7 @@ function Figure({ item, placement }: { item: ProjectMedia; placement: Placement 
             width={item.width}
             height={item.height}
             sizes={wide ? "(min-width: 768px) 688px, 100vw" : "(min-width: 640px) 336px, 100vw"}
+            loading={eager ? "eager" : "lazy"}
             className="lock-zoom block h-auto w-full"
           />
           <LockOn small />
@@ -119,6 +120,15 @@ function Figure({ item, placement }: { item: ProjectMedia; placement: Placement 
         <RichText text={item.caption} />
       </figcaption>
     </figure>
+  );
+}
+
+/** 상세 페이지 맨 위, 제목과 속성 표 사이에 놓는 대표 화면. 첫 화면에 보이므로 바로 불러온다. */
+export function CoverFigure({ item }: { item: ProjectMedia }) {
+  return (
+    <div className="mb-8">
+      <Figure item={item} placement="wide" eager />
+    </div>
   );
 }
 
