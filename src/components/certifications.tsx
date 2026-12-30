@@ -8,7 +8,7 @@ import { Icon } from "./icon";
 type Labels = {
   /** 그림의 대체 텍스트에서 자격증 이름 뒤에 붙는 말 */
   image: string;
-  /** 상자 아래에 적는 개인정보 안내 */
+  /** 상자 아래에 적는, 가린 항목 안내 */
   note: string;
   original: string;
   close: string;

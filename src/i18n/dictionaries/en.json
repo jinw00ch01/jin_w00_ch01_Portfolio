@@ -70,7 +70,7 @@
   "certificate": {
     "hint": "Select an item to view its certificate.",
     "image": "certificate",
-    "note": "Personal details such as name, date of birth, photo, and certificate numbers are hidden.",
+    "note": "Certificate numbers, QR codes, and barcodes are hidden.",
     "original": "Open the certificate in a new tab",
     "close": "Close"
   },

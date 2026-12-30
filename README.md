@@ -78,7 +78,7 @@
 | 품질 | 형식이 틀린 데이터는 공개되기 전에 걸린다 | `src/lib/content.ts` 의 검사가 빌드를 멈춤 ([6장](#6-콘텐츠-파이프라인)) |
 | 품질 | 링크를 공유하면 언어에 맞는 제목과 설명이 뜬다 | `pageMetadata`, 사이트맵 ([10장](#10-검색과-공유-미리보기)) |
 | 품질 | 다른 사람의 얼굴과 이름이 그림에 나오지 않는다 | 그림 규칙 ([데이터 형식](docs/content-guide.md#대표-그림-thumbnail)) |
-| 품질 | 증명서는 개인정보를 가린 그림만 싣는다 | 가리는 범위와 방법 ([데이터 형식](docs/content-guide.md#자격증-certifications)) |
+| 품질 | 증명서는 번호와 QR 코드, 바코드를 가린 그림만 싣는다 | 가리는 범위와 방법 ([데이터 형식](docs/content-guide.md#자격증-certifications)) |
 | 품질 | 키와 수신 주소 같은 비밀값은 리포지토리에 올리지 않는다 | 환경 변수, `.env.example` 에는 이름만 ([11장](#환경-변수)) |
 
 ## 3. 시스템 구성
@@ -416,7 +416,7 @@ npm run start   # 빌드한 결과를 로컬에서 실행
 | 프로젝트 글 수정 | `content/projects.json` 과 `content/translations/{en,zh,ja}/projects.json` |
 | 프로젝트 추가 | 위 네 파일에 항목 추가, 그림은 `public/projects/<slug>/` |
 | 소개, 기술 스택 수정 | `content/profile.json` 과 번역 파일 |
-| 자격증 추가 | `content/profile.json` 의 `certifications` 와 번역 파일. 개인정보를 가린 증명서 그림은 `public/certificates/` ([가리는 방법](docs/content-guide.md#자격증-certifications)) |
+| 자격증 추가 | `content/profile.json` 의 `certifications` 와 번역 파일. 번호와 QR 코드를 가린 증명서 그림은 `public/certificates/` ([가리는 방법](docs/content-guide.md#자격증-certifications)) |
 | 메뉴, 버튼 같은 화면 문구 수정 | `src/i18n/dictionaries/` 의 네 파일 |
 | 분야 추가 | [데이터 형식의 "분야를 늘릴 때"](docs/content-guide.md#분야를-늘릴-때) |
 | 색 수정 | `src/app/globals.css` 의 토큰 |
@@ -429,7 +429,7 @@ content/                      사이트에 실리는 내용
   profile.json                소개, 학력, 자격증, 링크, 기술 스택. 한국어 원본
   translations/{en,zh,ja}/    언어별 번역. 원본과 같은 파일 이름
 public/
-  certificates/               개인정보를 가린 증명서 그림
+  certificates/               번호와 QR 코드를 가린 증명서 그림
   og/                         링크를 공유할 때 미리보기에 뜨는 이미지
   projects/<slug>/            대표 그림(thumbnail.jpg), 상세 페이지의 그림과 영상
 src/

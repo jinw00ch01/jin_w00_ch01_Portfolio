@@ -134,7 +134,7 @@ export type Certification = {
   issuer: string;
   /** 합격일이나 시험일. "YYYY-MM-DD" */
   date: string;
-  /** 개인정보를 가린 증명서 그림. "/certificates/파일이름.jpg" 형태 */
+  /** 번호와 QR 코드를 가린 증명서 그림. "/certificates/파일이름.jpg" 형태 */
   image: string;
   /** 그림의 가로·세로 픽셀 수 */
   width: number;
