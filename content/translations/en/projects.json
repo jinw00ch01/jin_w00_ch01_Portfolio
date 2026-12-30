@@ -981,6 +981,42 @@
     ],
     "competency": "I worked through the preprocessing and labeling it takes to combine text sentiment with time-series data, and got into the habit of organizing results so that others can read them."
   },
+  "glove-teleop-bench": {
+    "category": "Personal project",
+    "role": "Solo developer",
+    "title": "Glove-Teleoperated Robot Hand Test Bench",
+    "summary": "A test bench that checks, in simulation and without real hardware, how a robot hand driven by glove signals picks up objects.",
+    "softSkills": [
+      "Measurement-based judgment",
+      "Root-cause analysis"
+    ],
+    "competencies": [
+      "Jitter filtering for glove signals",
+      "Hand motion retargeting",
+      "Glove calibration error estimation",
+      "Imitation-learned picking policy",
+      "VLA fine-tuning",
+      "C++ inference node deployment"
+    ],
+    "situation": "A robot hand drops the object when the teleoperation glove misreads the hand pose even slightly. I had neither a real glove nor a robot hand, so I connected the AirGlove SDK v1.0.0 ([ROS 2](https://github.com/whats-lab/Ros2_AirGlove_SDK), [Python](https://github.com/whats-lab/Py_AirGlove_SDK)) by WHATs LAB Corp (주식회사 왓츠랩) to the simulators and replayed its sample hand motions as the glove signal. The SDK and its samples are used unmodified under the [WHATs LAB Corp Source Code License](https://github.com/whats-lab/Py_AirGlove_SDK/blob/v1.0.0/LICENSE), and this project is not affiliated with WHATs LAB Corp.",
+    "task": "I set out to measure how much jitter or calibration error makes the hand drop the object, fix the cause, and check again under the same conditions. I also wanted to train a policy that lets the hand pick up objects on its own, without the glove.",
+    "actions": [
+      "Injected jitter, calibration error, delay, and dropouts into the glove signal one type at a time, and compared success rates over repeated picks under the same conditions",
+      "Implemented a C++ ROS 2 node that filters out jitter and retargets the human hand pose to the robot hand's joint angles",
+      "Implemented a node that learns the glove's calibration error on its own from readings taken when the thumb and index finger touch",
+      "Trained a policy that picks from depth images, using demonstrations generated in simulation, and deployed it as a C++ node that runs inference with ONNX Runtime and TensorRT",
+      "Fine-tuned SmolVLA, an open vision-language-action (VLA) model, on a laptop GPU so that the hand picks up the box named in a sentence"
+    ],
+    "results": [
+      "Under heavy jitter most picks failed, and with the filter in place nearly all succeeded",
+      "With a miscalibrated glove fewer than half of the picks succeeded, and after the node learned the error most did",
+      "When an object was pushed during the approach, replaying a demonstration almost always missed it, while the learned policy picked it up most of the time",
+      "The fine-tuned SmolVLA picked up the named box in most trials and never picked up the other one",
+      "All results come from simulation and have not been checked with a real glove or robot hand",
+      "The code is kept in a private repository, and I can show it on screen on request"
+    ],
+    "competency": "I learned to measure errors one type at a time and use the results to decide what to fix first. I also exported models trained in PyTorch to ONNX and ran them in a C++ node myself."
+  },
   "mars-rover-isaac-sim": {
     "category": "Doosan Robotics ROKEY Bootcamp",
     "title": "Mars Exploration Rover Resource Collection in Isaac Sim",

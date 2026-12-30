@@ -3311,6 +3311,59 @@
   },
   {
     "no": 19,
+    "slug": "glove-teleop-bench",
+    "sector": "physical-ai",
+    "icon": "🧤",
+    "category": "개인 프로젝트",
+    "role": "단독 개발",
+    "title": "장갑 원격조작 로봇 손 시험대",
+    "summary": "장갑 신호로 로봇 손을 움직여 물건을 집는 과정을 실제 장비 없이 시뮬레이션으로 검증했습니다.",
+    "periodStart": "2026-12",
+    "periodEnd": "2026-12",
+    "softSkills": [
+      "측정 기반 판단",
+      "원인 분석"
+    ],
+    "hardSkills": [
+      "ROS 2 Jazzy",
+      "C++17",
+      "Python",
+      "PyTorch",
+      "MuJoCo",
+      "NVIDIA Isaac Sim",
+      "ONNX Runtime",
+      "TensorRT"
+    ],
+    "competencies": [
+      "장갑 신호 떨림 필터",
+      "손동작 리타게팅",
+      "장갑 보정 오차 추정",
+      "모방학습 집기 정책",
+      "VLA 미세조정",
+      "C++ 추론 노드 배포"
+    ],
+    "situation": "원격조작 장갑이 손 모양을 조금만 잘못 재도 로봇 손은 물건을 놓칩니다. 실제 장갑과 로봇 손이 없어서, 주식회사 왓츠랩(WHATs LAB Corp)의 AirGlove SDK v1.0.0([ROS 2](https://github.com/whats-lab/Ros2_AirGlove_SDK), [Python](https://github.com/whats-lab/Py_AirGlove_SDK))을 시뮬레이터에 연결하고 SDK의 샘플 손동작을 장갑 신호로 재생했습니다. SDK와 샘플은 [왓츠랩 소스 코드 라이선스](https://github.com/whats-lab/Py_AirGlove_SDK/blob/v1.0.0/LICENSE)에 따라 수정 없이 사용했으며, 이 프로젝트는 왓츠랩과 제휴 관계가 없습니다.",
+    "task": "떨림이나 보정 오차가 얼마나 커지면 물건을 놓치는지 측정하고, 원인을 고친 뒤 같은 조건에서 다시 확인하기로 했습니다. 장갑 없이 로봇 손이 스스로 집는 정책도 학습하려 했습니다.",
+    "actions": [
+      "장갑 신호에 떨림, 보정 오차, 지연, 끊김을 종류별로 넣고, 같은 조건에서 집기를 반복해 성공률을 비교",
+      "떨림을 걸러 내는 필터와 사람 손 모양을 로봇 손 관절각으로 바꾸는 리타게팅을 C++ ROS 2 노드로 구현",
+      "엄지와 검지를 맞대는 순간의 측정값에서 장갑의 보정 오차를 스스로 배우는 노드 구현",
+      "깊이 영상을 보고 집는 정책을 시뮬레이션에서 만든 시연으로 학습하고, ONNX Runtime과 TensorRT로 추론하는 C++ 노드로 배포",
+      "공개 VLA 모델 SmolVLA를 노트북 GPU에서 미세조정해, 문장으로 지시한 상자를 집게 함"
+    ],
+    "results": [
+      "떨림이 심할 때 대부분 실패하던 집기가 필터를 넣은 뒤에는 거의 다 성공",
+      "보정이 틀어진 장갑으로는 절반도 집지 못했으나, 오차를 배운 뒤 대부분 성공",
+      "손이 다가가는 동안 물건이 밀렸을 때, 시연을 그대로 재생하면 거의 놓쳤지만 학습한 정책은 대부분 집음",
+      "미세조정한 SmolVLA는 지시한 상자를 대체로 집었고, 다른 상자를 집은 적은 없음",
+      "모두 시뮬레이션 결과이며, 실제 장갑과 로봇 손으로는 확인하지 않음",
+      "코드는 비공개 저장소에 있고, 요청 시 화면으로 시연"
+    ],
+    "competency": "오차를 종류별로 나눠 측정하고, 그 결과로 무엇부터 고칠지 정하는 방식을 익혔습니다. PyTorch로 학습한 모델을 ONNX로 내보내 C++ 노드에서 돌리는 과정도 직접 해 보았습니다.",
+    "links": {}
+  },
+  {
+    "no": 20,
     "slug": "mars-rover-isaac-sim",
     "sector": "physical-ai",
     "icon": "🛰️",
@@ -3367,7 +3420,7 @@
     }
   },
   {
-    "no": 20,
+    "no": 21,
     "slug": "ai-text-detection",
     "sector": "data-ml",
     "icon": "🕵️",
@@ -3414,7 +3467,7 @@
     }
   },
   {
-    "no": 21,
+    "no": 22,
     "slug": "dr-pendant-studio",
     "sector": "physical-ai",
     "icon": "🎛️",
@@ -3458,7 +3511,7 @@
     }
   },
   {
-    "no": 22,
+    "no": 23,
     "slug": "hidden-letters",
     "sector": "data-ml",
     "icon": "🔤",
@@ -3502,7 +3555,7 @@
     }
   },
   {
-    "no": 23,
+    "no": 24,
     "slug": "robot-sw-practical-python",
     "sector": "physical-ai",
     "icon": "📐",
@@ -3549,7 +3602,7 @@
     }
   },
   {
-    "no": 24,
+    "no": 25,
     "slug": "dl-computer-vision",
     "sector": "data-ml",
     "icon": "👁️",
@@ -3595,7 +3648,7 @@
     }
   },
   {
-    "no": 25,
+    "no": 26,
     "slug": "turtlebot-guide-kiosk",
     "sector": "physical-ai",
     "icon": "🗺️",
@@ -3644,7 +3697,7 @@
     }
   },
   {
-    "no": 26,
+    "no": 27,
     "slug": "deep-learning-basic",
     "sector": "data-ml",
     "icon": "🧩",
@@ -3688,7 +3741,7 @@
     }
   },
   {
-    "no": 27,
+    "no": 28,
     "slug": "turtlebot4-mini-project",
     "sector": "physical-ai",
     "icon": "🐢",
@@ -3738,7 +3791,7 @@
     }
   },
   {
-    "no": 28,
+    "no": 29,
     "slug": "ml-basic",
     "sector": "data-ml",
     "icon": "📓",
