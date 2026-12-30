@@ -20,7 +20,7 @@
       "name": "정보처리기사",
       "issuer": "한국산업인력공단",
       "date": "2026-12-18",
-      "image": "/certificates/engineer-information-processing.jpg",
+      "image": "/certificates/engineer-information-processing-v2.jpg",
       "width": 1240,
       "height": 1754
     },
@@ -29,7 +29,7 @@
       "name": "TOEIC Speaking IM2",
       "issuer": "YBM 한국TOEIC위원회",
       "date": "2026-10-04",
-      "image": "/certificates/toeic-speaking.jpg",
+      "image": "/certificates/toeic-speaking-v2.jpg",
       "width": 1240,
       "height": 1754
     },
@@ -38,7 +38,7 @@
       "name": "데이터분석준전문가(ADsP)",
       "issuer": "한국데이터산업진흥원",
       "date": "2024-09-06",
-      "image": "/certificates/adsp.jpg",
+      "image": "/certificates/adsp-v2.jpg",
       "width": 1240,
       "height": 1754
     }
