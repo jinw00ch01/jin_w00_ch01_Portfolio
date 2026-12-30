@@ -266,7 +266,7 @@ flowchart LR
 | `PageBody`, `PageHeader`, `SectionHeading`, `Callout` | 본문 폭과 페이지 전환 움직임, 머리말, 구역 제목, 강조 상자 |
 | `ProjectDatabase` | 갤러리와 표를 오가는 분야별 목록 |
 | `ProjectCard`, `ProjectThumbnail`, `LockOn` | 프로젝트 카드와 대표 그림, 그림 위의 조준 표시. 그림이 없으면 분야 색 바탕에 아이콘 |
-| `MediaGrid`, `VideoEmbed`, `VideoFile` | 본문 그림과 짧은 영상의 배치, 맨 위 시연 영상 |
+| `MediaGrid`, `CoverFigure`, `VideoEmbed`, `VideoFile` | 본문 그림과 짧은 영상의 배치, 맨 위 대표 화면과 시연 영상 |
 | `ImageViewer` | 본문 그림을 누르면 열리는 그림 보기 창. 화살표 키와 화면 밀기로 넘긴다 |
 | `ProjectKeys` | 프로젝트 상세에서 ←, → 키로 이전·다음 프로젝트 열기 |
 | `RichText` | 글 속 링크를 새 탭 링크로 그림 |

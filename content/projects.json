@@ -3313,7 +3313,9 @@
     "no": 19,
     "slug": "glove-teleop-bench",
     "sector": "physical-ai",
+    "featured": true,
     "icon": "🧤",
+    "thumbnail": "/projects/glove-teleop-bench/thumbnail.jpg",
     "category": "개인 프로젝트",
     "role": "단독 개발",
     "title": "장갑 원격조작 로봇 손 시험대",
@@ -3360,7 +3362,19 @@
       "코드는 비공개 저장소에 있고, 요청 시 화면으로 시연"
     ],
     "competency": "오차를 종류별로 나눠 측정하고, 그 결과로 무엇부터 고칠지 정하는 방식을 익혔습니다. PyTorch로 학습한 모델을 ONNX로 내보내 C++ 노드에서 돌리는 과정도 직접 해 보았습니다.",
-    "links": {}
+    "links": {},
+    "media": [
+      {
+        "id": "box-lift",
+        "type": "image",
+        "src": "/projects/glove-teleop-bench/box-lift.jpg",
+        "width": 1600,
+        "height": 900,
+        "section": "cover",
+        "wide": true,
+        "caption": "MuJoCo 시험대에서 로보티즈(ROBOTIS)의 로봇 손 HX5-D20이 상자를 집어 든 화면입니다. SDK 샘플이 아니라 따로 만든 손동작으로 찍었습니다."
+      }
+    ]
   },
   {
     "no": 20,
