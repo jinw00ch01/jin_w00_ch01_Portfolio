@@ -125,6 +125,22 @@ export type SkillGroup = {
   items: string[];
 };
 
+/** 자격증이나 어학 성적 한 건. 홈에서 이름을 누르면 증명서 그림이 상자로 열린다. */
+export type Certification = {
+  /** 번역 파일에서 이름을 찾는 키. 영문 소문자, 숫자, 하이픈 */
+  id: string;
+  name: string;
+  /** 시험을 시행하고 증명서를 내준 기관 */
+  issuer: string;
+  /** 합격일이나 시험일. "YYYY-MM-DD" */
+  date: string;
+  /** 개인정보를 가린 증명서 그림. "/certificates/파일이름.jpg" 형태 */
+  image: string;
+  /** 그림의 가로·세로 픽셀 수 */
+  width: number;
+  height: number;
+};
+
 export type Profile = {
   name: string;
   handle: string;
@@ -133,6 +149,8 @@ export type Profile = {
   tagline: string;
   about: string[];
   education: string[];
+  /** 최근에 받은 것부터 적는다. 적은 순서대로 화면에 나온다. */
+  certifications: Certification[];
   links: {
     github?: string;
     email?: string;
@@ -144,6 +162,8 @@ export type Profile = {
 export type ProfileTranslation = Partial<
   Pick<Profile, "name" | "headline" | "tagline" | "about" | "education">
 > & {
+  /** 자격증은 id 로 찾아 이름이나 기관을 덮어쓴다. */
+  certifications?: Record<string, Partial<Pick<Certification, "name" | "issuer">>>;
   /** 기술 묶음은 id 로 찾아 제목이나 항목을 덮어쓴다. */
   skills?: Record<string, Partial<Pick<SkillGroup, "title" | "items">>>;
 };

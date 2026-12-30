@@ -69,6 +69,7 @@
 | 기능 | Notion 처럼 왼쪽에 페이지 목록, 오른쪽에 본문을 둔다 | `Sidebar`, `PageBody`, `PageHeader` ([8장](#8-화면-구성과-디자인-시스템)) |
 | 기능 | 프로젝트 목록을 갤러리와 표로 바꿔 본다 | `ProjectDatabase`, 주소의 `?view=table` ([5장](#5-페이지와-라우팅)) |
 | 기능 | 프로젝트마다 STAR 본문, 그림, 영상, 코드 링크를 싣는다 | `content/projects.json`, 상세 페이지 ([6장](#6-콘텐츠-파이프라인)) |
+| 기능 | 자격증 이름을 누르면 증명서가 상자로 열린다 | `Certifications`, `content/profile.json` ([데이터 형식](docs/content-guide.md#자격증-certifications)) |
 | 기능 | 네 언어로 볼 수 있고, 기본은 영어다. 순서는 영어, 한국어, 중국어, 일본어 | `src/i18n/`, 주소의 언어 접두사 ([7장](#7-다국어i18n-구조)) |
 | 기능 | Physical AI 외의 분야도 같은 비중으로 보인다 | 분야별 페이지와 홈의 분야별 묶음 ([5장](#5-페이지와-라우팅)) |
 | 기능 | 방문자가 사이트에서 바로 문의를 보낸다. 백엔드는 이 기능 하나만 둔다 | `/api/contact`, Resend ([9장](#9-문의-폼-백엔드)) |
@@ -77,6 +78,7 @@
 | 품질 | 형식이 틀린 데이터는 공개되기 전에 걸린다 | `src/lib/content.ts` 의 검사가 빌드를 멈춤 ([6장](#6-콘텐츠-파이프라인)) |
 | 품질 | 링크를 공유하면 언어에 맞는 제목과 설명이 뜬다 | `pageMetadata`, 사이트맵 ([10장](#10-검색과-공유-미리보기)) |
 | 품질 | 다른 사람의 얼굴과 이름이 그림에 나오지 않는다 | 그림 규칙 ([데이터 형식](docs/content-guide.md#대표-그림-thumbnail)) |
+| 품질 | 증명서는 개인정보를 가린 그림만 싣는다 | 가리는 범위와 방법 ([데이터 형식](docs/content-guide.md#자격증-certifications)) |
 | 품질 | 키와 수신 주소 같은 비밀값은 리포지토리에 올리지 않는다 | 환경 변수, `.env.example` 에는 이름만 ([11장](#환경-변수)) |
 
 ## 3. 시스템 구성
@@ -125,7 +127,7 @@ flowchart LR
 | 호스팅 | 빌드, 정적 파일 제공, 서버 함수 실행, PR 미리보기 | Vercel (`vercel.json`) |
 | 도메인 | 도메인 등록과 DNS | Cloudflare |
 
-브라우저에서 상태를 갖고 도는 코드는 메뉴 서랍, 언어 전환기, 테마 전환, 갤러리·표 전환, 문의 양식에만 있다. 나머지 화면은 빌드할 때 HTML 로 만들어진다.
+브라우저에서 상태를 갖고 도는 코드는 메뉴 서랍, 언어 전환기, 테마 전환, 갤러리·표 전환, 그림 보기 창, 증명서 상자, 문의 양식에만 있다. 나머지 화면은 빌드할 때 HTML 로 만들어진다.
 
 ## 4. 기술 스택
 
@@ -146,7 +148,7 @@ flowchart LR
 
 | 주소 | 파일 | 내용 |
 |---|---|---|
-| `/<언어>` | `src/app/[lang]/page.tsx` | 홈. 소개, 분야별 주요 프로젝트, 학력 |
+| `/<언어>` | `src/app/[lang]/page.tsx` | 홈. 소개, 분야별 주요 프로젝트, 학력, 자격증(`#certifications`) |
 | `/<언어>/<분야>` | `src/app/[lang]/[sector]/page.tsx` | 한 분야의 프로젝트 목록. 갤러리가 기본이고 `?view=table` 이면 표 |
 | `/<언어>/projects/<slug>` | `src/app/[lang]/projects/[slug]/page.tsx` | 프로젝트 상세. 영상, 속성, STAR 본문과 그림, 같은 분야 안의 이전·다음 |
 | `/<언어>/skills` | `src/app/[lang]/skills/page.tsx` | 기술 스택 |
@@ -186,7 +188,7 @@ flowchart LR
     TR["translations/en, zh, ja<br/>필드별 번역"]
   end
   subgraph LOADER["src/lib/content.ts"]
-    CHECK["loadProjects<br/>형식 검사"]
+    CHECK["loadProjects · loadProfile<br/>형식 검사"]
     LOCALIZE["localizeProject · getProfile<br/>번역 덮어쓰기"]
   end
   KO --> CHECK
@@ -196,7 +198,7 @@ flowchart LR
   LOCALIZE --> PAGES["홈 · 분야 · 상세 · 기술 스택 페이지"]
 ```
 
-`content.ts` 는 모듈이 처음 읽힐 때 `content/projects.json` 과 번역 파일을 검사한다. 페이지가 모두 이 모듈을 거치므로 `next build` 를 돌리면 데이터 검사도 함께 된다. 오류 문구에는 파일 이름, 배열에서 몇 번째 항목인지, slug 가 함께 나온다. 사이트맵도 이 모듈에서 분야와 slug 목록을 받는다.
+`content.ts` 는 모듈이 처음 읽힐 때 `content/projects.json`, `content/profile.json` 의 자격증, 번역 파일을 검사한다. 페이지가 모두 이 모듈을 거치므로 `next build` 를 돌리면 데이터 검사도 함께 된다. 오류 문구에는 파일 이름, 배열에서 몇 번째 항목인지, slug 가 함께 나온다. 사이트맵도 이 모듈에서 분야와 slug 목록을 받는다.
 
 | 검사 대상 | 규칙 |
 |---|---|
@@ -208,13 +210,14 @@ flowchart LR
 | `links.video`, `links.videoPoster` | YouTube 주소이거나 `public` 안의 mp4 경로. 재생 전 그림은 mp4 일 때만 |
 | `media` | id 형식과 중복, 종류, 놓일 구역, 파일 경로와 확장자, 가로세로 크기, 설명 유무 |
 | 글 속 링크 | `[보이는 글](https://주소)` 형태만. `title` 과 `summary` 에는 금지 |
-| 번역 파일 | 원본에 없는 slug 나 그림 id 를 가리키면 안 됨. 글 속 링크 규칙은 원본과 같음 |
+| `certifications` | id 형식과 중복, 이름과 기관 유무, 날짜 `YYYY-MM-DD`, `/certificates/파일이름` 형태의 그림 경로, 가로세로 크기 |
+| 번역 파일 | 원본에 없는 slug, 그림 id, 자격증 id 를 가리키면 안 됨. 글 속 링크 규칙은 원본과 같음 |
 
 번역은 필드 단위로 덮어쓴다. 번역 파일에 없는 필드는 한국어 원문이 그대로 나오고, 기간, 링크, 그림 경로처럼 언어와 무관한 값은 원본 한 곳에만 있다. 그림 설명은 그림 id 로 찾아 바꾼다.
 
 상세 페이지의 본문과 그림 설명에는 `[보이는 글](https://주소)` 로 링크를 넣을 수 있다. 설명한 기능을 해당 코드나 문서로 바로 잇는 데 쓴다. `src/lib/rich-text.ts` 가 이 문법 하나만 읽는다.
 
-필드별 형식, 그림과 영상 넣는 법, 번역 파일 쓰는 법, 분야를 늘리는 순서는 [데이터 형식](docs/content-guide.md)에 있다.
+필드별 형식, 그림과 영상 넣는 법, 번역 파일 쓰는 법, 증명서를 가려서 올리는 법, 분야를 늘리는 순서는 [데이터 형식](docs/content-guide.md)에 있다.
 
 ## 7. 다국어(i18n) 구조
 
@@ -269,6 +272,7 @@ flowchart LR
 | `MediaGrid`, `CoverFigure`, `VideoEmbed`, `VideoFile` | 본문 그림과 짧은 영상의 배치, 맨 위 대표 화면과 시연 영상 |
 | `ImageViewer` | 본문 그림을 누르면 열리는 그림 보기 창. 화살표 키와 화면 밀기로 넘긴다 |
 | `ProjectKeys` | 프로젝트 상세에서 ←, → 키로 이전·다음 프로젝트 열기 |
+| `Certifications` | 홈의 자격증 목록과, 이름을 누르면 열리는 증명서 상자 |
 | `RichText` | 글 속 링크를 새 탭 링크로 그림 |
 | `Tag` | 분야와 기술 키워드 라벨 |
 | `Icon`, `PageIcon`, `GitHubMark` | `src/lib/icons.ts` 의 선 아이콘, 머리말 아이콘 타일, GitHub 마크 |
@@ -276,7 +280,7 @@ flowchart LR
 | `LanguageSwitcher`, `ThemeToggle`, `ThemeKeeper` | 언어 전환, 테마 전환, 언어를 바꾼 뒤 테마 다시 적용 |
 | `SiteSymbol` | 사이트 심볼 |
 
-`"use client"` 로 표시한 컴포넌트는 `Sidebar`, `LanguageSwitcher`, `ThemeToggle`, `ThemeKeeper`, `ProjectDatabase`, `ContactForm`, `ImageViewer`, `ProjectKeys`, `CopyButton` 아홉 개다.
+`"use client"` 로 표시한 컴포넌트는 `Sidebar`, `LanguageSwitcher`, `ThemeToggle`, `ThemeKeeper`, `ProjectDatabase`, `ContactForm`, `ImageViewer`, `ProjectKeys`, `Certifications`, `CopyButton` 열 개다.
 
 색은 `src/app/globals.css` 에 CSS 변수로만 정의한다. 밝은 테마 값이 `:root` 에, 어두운 테마 값이 `[data-theme="dark"]` 에 있고, Tailwind 의 `@theme` 이 이 변수를 `bg-surface`, `text-muted` 같은 클래스로 이어 준다. 컴포넌트는 테마를 따로 확인하지 않는다.
 
@@ -412,6 +416,7 @@ npm run start   # 빌드한 결과를 로컬에서 실행
 | 프로젝트 글 수정 | `content/projects.json` 과 `content/translations/{en,zh,ja}/projects.json` |
 | 프로젝트 추가 | 위 네 파일에 항목 추가, 그림은 `public/projects/<slug>/` |
 | 소개, 기술 스택 수정 | `content/profile.json` 과 번역 파일 |
+| 자격증 추가 | `content/profile.json` 의 `certifications` 와 번역 파일. 개인정보를 가린 증명서 그림은 `public/certificates/` ([가리는 방법](docs/content-guide.md#자격증-certifications)) |
 | 메뉴, 버튼 같은 화면 문구 수정 | `src/i18n/dictionaries/` 의 네 파일 |
 | 분야 추가 | [데이터 형식의 "분야를 늘릴 때"](docs/content-guide.md#분야를-늘릴-때) |
 | 색 수정 | `src/app/globals.css` 의 토큰 |
@@ -421,9 +426,10 @@ npm run start   # 빌드한 결과를 로컬에서 실행
 ```
 content/                      사이트에 실리는 내용
   projects.json               프로젝트 목록. 한국어 원본
-  profile.json                소개, 학력, 링크, 기술 스택. 한국어 원본
+  profile.json                소개, 학력, 자격증, 링크, 기술 스택. 한국어 원본
   translations/{en,zh,ja}/    언어별 번역. 원본과 같은 파일 이름
 public/
+  certificates/               개인정보를 가린 증명서 그림
   og/                         링크를 공유할 때 미리보기에 뜨는 이미지
   projects/<slug>/            대표 그림(thumbnail.jpg), 상세 페이지의 그림과 영상
 src/
@@ -509,13 +515,13 @@ vercel.json                   Vercel 설정
 | 정적 생성 | 언어, 분야, 프로젝트의 모든 조합이 HTML 로 만들어지는지 | `npm run build` |
 | 화면 확인 | 네 언어, 두 테마, 좁은 화면 | PR 의 Vercel 미리보기 주소, 또는 `npm run build` 뒤 `npm run start` |
 
-PR 을 올리기 전에 `npm run lint` 와 `npm run build` 를 통과시킨다. `next build` 는 lint 를 돌리지 않으므로 둘을 따로 실행한다. 이 README 를 고친 시점(2026-12-14)에 두 명령 모두 오류 없이 끝났다.
+PR 을 올리기 전에 `npm run lint` 와 `npm run build` 를 통과시킨다. `next build` 는 lint 를 돌리지 않으므로 둘을 따로 실행한다. 이 README 를 고친 시점(2026-12-30)에 두 명령 모두 오류 없이 끝났다.
 
 ## 17. 문서 지도
 
 | 문서 | 내용 |
 |---|---|
-| [`docs/content-guide.md`](docs/content-guide.md) | `content/` 의 필드별 형식, 글 속 링크, 대표 그림, 그림과 영상, 번역 파일, 분야를 늘리는 순서 |
+| [`docs/content-guide.md`](docs/content-guide.md) | `content/` 의 필드별 형식, 글 속 링크, 대표 그림, 그림과 영상, 번역 파일, 자격증과 증명서 가리는 방법, 분야를 늘리는 순서 |
 | [`docs/design-rules.md`](docs/design-rules.md) | 화면 구조, 색 토큰과 테마, 글꼴, 아이콘, 카드와 태그, 조준 표시, 움직임, 키보드 동작, 반응형 기준, 심볼 |
 | [`AGENTS.md`](AGENTS.md) | 이 리포지토리에서 작업할 때 지키는 규칙 |
 | [`.env.example`](.env.example) | 환경 변수 이름과 설명 |

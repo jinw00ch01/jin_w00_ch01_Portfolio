@@ -9,6 +9,7 @@
 - [그림과 영상: `media`](#그림과-영상-media)
 - [번역: `content/translations/{en,zh,ja}/projects.json`](#번역-contenttranslationsenzhjaprojectsjson)
 - [프로필: `content/profile.json`](#프로필-contentprofilejson)
+- [자격증: `certifications`](#자격증-certifications)
 - [분야를 늘릴 때](#분야를-늘릴-때)
 
 ## 프로젝트: `content/projects.json`
@@ -123,7 +124,39 @@ slug 를 키로 하고, 번역할 필드만 적는다. 적지 않은 필드는 �
 
 ## 프로필: `content/profile.json`
 
-소개, 학력, 링크, 기술 스택 묶음이다. 번역 파일에서는 `name`, `headline`, `tagline`, `about`, `education` 을 덮어쓸 수 있고, 기술 묶음은 `skills.<id>.title` 과 `skills.<id>.items` 로 덮어쓴다.
+소개, 학력, 자격증, 링크, 기술 스택 묶음이다. 번역 파일에서는 `name`, `headline`, `tagline`, `about`, `education` 을 덮어쓸 수 있고, 자격증은 `certifications.<id>.name` 과 `certifications.<id>.issuer`, 기술 묶음은 `skills.<id>.title` 과 `skills.<id>.items` 로 덮어쓴다.
+
+## 자격증: `certifications`
+
+홈 맨 아래의 자격증 목록이다. 이름을 누르면 증명서 그림이 상자로 열린다. 최근에 받은 것부터 적고, 적은 순서대로 나온다. 타입 정의는 `src/lib/types.ts` 의 `Certification` 이다.
+
+```json
+{
+  "id": "adsp",
+  "name": "데이터분석준전문가(ADsP)",
+  "issuer": "한국데이터산업진흥원",
+  "date": "2024-09-06",
+  "image": "/certificates/adsp.jpg",
+  "width": 1240,
+  "height": 1754
+}
+```
+
+| 필드 | 형식 |
+| --- | --- |
+| `id` | 영문 소문자, 숫자, 하이픈. 중복 금지. 번역 파일이 이 값으로 이름을 찾음 |
+| `name` | 자격증 이름. 어학은 등급까지만 적고 점수는 적지 않음 |
+| `issuer` | 시행 기관 |
+| `date` | 합격일이나 시험일. `"YYYY-MM-DD"` |
+| `image` | `/certificates/파일이름.jpg`. 파일 이름도 영문 소문자, 숫자, 하이픈 |
+| `width`, `height` | 그림의 픽셀 수. 지금 있는 그림은 모두 1240×1754(A4)다 |
+
+증명서는 개인정보를 가린 그림만 올린다. 리포지토리에 한 번 올라간 파일은 지워도 기록에 남으므로, 원본은 작업 브랜치에도 커밋하지 않는다.
+
+- 이름, 생년월일, 증명사진, 자격번호, 관리번호, 수험번호, 발급번호를 가린다.
+- QR 코드와 바코드도 모두 가린다. 진위 확인 화면으로 이어져 가린 정보가 다시 나올 수 있다.
+- 자격 종목, 등급, 합격일과 발급일, 발급 기관과 직인은 남긴다.
+- PDF 위에 상자를 얹으면 아래 글자가 파일에 그대로 남는다. 그림으로 바꾼 뒤 픽셀을 덮어 칠하고, 위치나 문서 정보 같은 메타데이터 없이 저장한다. 흐림이나 모자이크 대신 한 가지 색으로 채운다.
 
 ## 분야를 늘릴 때
 

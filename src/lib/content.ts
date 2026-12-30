@@ -36,7 +36,9 @@ const profileTranslations: Record<TranslatedLocale, ProfileTranslation> = {
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const periodPattern = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;
+const datePattern = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const mediaPathPattern = /^\/projects\/[a-z0-9-]+\/[a-z0-9-]+\.(jpg|png|webp|mp4)$/;
+const certificatePathPattern = /^\/certificates\/[a-z0-9-]+\.(jpg|png|webp)$/;
 
 /** 글 속 링크(`[보이는 글](https://주소)`)를 쓸 수 있는 필드. 카드와 미리보기에 나오는 title, summary 는 뺀다. */
 const linkableKeys = ["situation", "task", "actions", "results", "competency"] as const;
@@ -165,8 +167,44 @@ function loadProjects(): Project[] {
   return projects.sort((a, b) => a.no - b.no);
 }
 
+/** content/profile.json 을 읽으면서 자격증 항목의 형식을 검사한다. 어긋나면 빌드가 멈춘다. */
+function loadProfile(): Profile {
+  const profile = profileSource as Profile;
+  const ids = new Set<string>();
+  profile.certifications.forEach((item, index) => {
+    const where = `content/profile.json certifications[${index}] (${item.id ?? "id 없음"})`;
+    if (!item.id || !slugPattern.test(item.id)) {
+      throw new Error(`${where}: id 는 영문 소문자, 숫자, 하이픈만 쓸 수 있습니다.`);
+    }
+    if (ids.has(item.id)) {
+      throw new Error(`${where}: id 가 중복되었습니다.`);
+    }
+    ids.add(item.id);
+    if (!item.name || !item.issuer) {
+      throw new Error(`${where}: name 과 issuer 는 비워 둘 수 없습니다.`);
+    }
+    if (!datePattern.test(item.date)) {
+      throw new Error(`${where}: date 는 "YYYY-MM-DD" 형식이어야 합니다.`);
+    }
+    if (!certificatePathPattern.test(item.image)) {
+      throw new Error(`${where}: image 는 "/certificates/파일이름.jpg" 같은 그림 경로여야 합니다.`);
+    }
+    if (!(item.width > 0) || !(item.height > 0)) {
+      throw new Error(`${where}: width 와 height 는 그림의 픽셀 수여야 합니다.`);
+    }
+  });
+  for (const [locale, translation] of Object.entries(profileTranslations)) {
+    for (const id of Object.keys(translation.certifications ?? {})) {
+      if (!ids.has(id)) {
+        throw new Error(`content/translations/${locale}/profile.json: certifications 에 "${id}" 가 없습니다.`);
+      }
+    }
+  }
+  return profile;
+}
+
 const projects = loadProjects();
-const profile = profileSource as Profile;
+const profile = loadProfile();
 
 function hasValue(value: unknown): boolean {
   return Array.isArray(value) ? value.length > 0 : Boolean(value);
@@ -219,13 +257,14 @@ export function getActiveSectors(): SectorId[] {
 
 export function getProfile(locale: Locale): Profile {
   if (locale === sourceLocale) return profile;
-  const { skills, ...fields } = profileTranslations[locale];
+  const { certifications, skills, ...fields } = profileTranslations[locale];
   const overrides = Object.fromEntries(
     Object.entries(fields).filter(([, value]) => hasValue(value)),
   );
   return {
     ...profile,
     ...overrides,
+    certifications: profile.certifications.map((item) => ({ ...item, ...certifications?.[item.id] })),
     skills: profile.skills.map((group) => ({ ...group, ...skills?.[group.id] })),
   };
 }

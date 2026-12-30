@@ -14,6 +14,35 @@
   "education": [
     "한성대학교 컴퓨터공학과"
   ],
+  "certifications": [
+    {
+      "id": "engineer-information-processing",
+      "name": "정보처리기사",
+      "issuer": "한국산업인력공단",
+      "date": "2026-12-18",
+      "image": "/certificates/engineer-information-processing.jpg",
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "id": "toeic-speaking",
+      "name": "TOEIC Speaking IM2",
+      "issuer": "YBM 한국TOEIC위원회",
+      "date": "2026-10-04",
+      "image": "/certificates/toeic-speaking.jpg",
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "id": "adsp",
+      "name": "데이터분석준전문가(ADsP)",
+      "issuer": "한국데이터산업진흥원",
+      "date": "2024-09-06",
+      "image": "/certificates/adsp.jpg",
+      "width": 1240,
+      "height": 1754
+    }
+  ],
   "links": {
     "github": "https://github.com/jinw00ch01",
     "email": "herofactorycjw1998@gmail.com"

@@ -26,7 +26,7 @@
   /* 흰 글자를 얹는 버튼 바탕. 강조색보다 조금 짙게 해서 글자가 또렷하다 */
   --accent-fill: #1f6fc5;
   --on-accent: #ffffff;
-  /* 그림 보기 창과 서랍 뒤를 덮는 막. 그 위의 글자와 버튼은 두 테마 모두 밝은 색이다. */
+  /* 그림 보기 창의 바탕. 서랍과 증명서 상자 뒤에는 절반만 진하게 깐다. 그 위의 글자와 버튼은 두 테마 모두 밝은 색이다. */
   --overlay: rgba(15, 15, 15, 0.94);
   --on-overlay: rgba(255, 255, 255, 0.92);
   --on-overlay-muted: rgba(255, 255, 255, 0.62);
@@ -156,9 +156,14 @@
     outline-offset: 2px;
   }
 
-  /* 그림 보기 창이나 좁은 화면의 메뉴 서랍이 열려 있으면 뒤 페이지가 스크롤되지 않게 한다. */
+  /* 그림 보기 창, 증명서 상자, 좁은 화면의 메뉴 서랍이 열려 있으면 뒤 페이지가 스크롤되지 않게 한다. */
   html:has(dialog[open]) {
     overflow: hidden;
+  }
+
+  /* 증명서 상자 뒤로는 페이지가 비치므로, 사라진 스크롤 막대만큼 채워서 본문이 옆으로 밀리지 않게 한다. */
+  html:has(.certificate-box[open]) {
+    padding-right: var(--scrollbar-width, 0px);
   }
 
   @media (max-width: 767.98px) {
@@ -216,12 +221,16 @@
       opacity 150ms ease;
   }
 
-  /* 메뉴 아이콘의 관절 점. 열린 페이지에서는 강조색으로 켜지고, 머리말 타일에서는 늘 켜져 있다. */
+  /*
+   * 메뉴 아이콘의 관절 점. 열린 페이지에서는 강조색으로 켜지고, 머리말 타일에서는 늘 켜져 있다.
+   * 자격증 줄에서는 마우스를 올리거나 키보드로 고르면 아이콘의 직인이 켜진다.
+   */
   .icon-joint {
     transition: fill 200ms ease;
   }
 
   .nav-link[aria-current="page"] .icon-joint,
+  .certificate-row:is(:hover, :has(:focus-visible)) .icon-joint,
   .page-icon .icon-joint {
     fill: var(--accent);
   }
@@ -354,6 +363,58 @@
   .viewer::backdrop {
     background: transparent;
   }
+
+  /*
+   * 증명서 상자. 옅은 막 너머로 페이지가 비치고, 그 위에 상자가 조금 떠오르며 열린다.
+   * 폭은 증명서 한 장이 화면 높이에 다 들어오게 정한다(--certificate-ratio 는 그림의 가로÷세로).
+   * 화면이 낮으면 글자를 알아볼 수 있는 폭에서 멈추고, 상자 안에서 스크롤한다.
+   */
+  .certificate-box {
+    width: min(
+      100vw - 1.5rem,
+      clamp(24rem, (100dvh - 11.5rem) * var(--certificate-ratio), 46rem) + 2rem
+    );
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity 150ms ease-in,
+      translate 150ms ease-in,
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+
+  .certificate-box[open] {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 180ms ease-out,
+      translate 360ms var(--ease-glide);
+  }
+
+  .certificate-box::backdrop {
+    background: color-mix(in oklab, var(--overlay) 50%, transparent);
+    opacity: 0;
+    transition:
+      opacity 150ms ease-in,
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+
+  .certificate-box[open]::backdrop {
+    opacity: 1;
+    transition: opacity 180ms ease-out;
+  }
+
+  @starting-style {
+    .certificate-box[open] {
+      opacity: 0;
+      translate: 0 12px;
+    }
+
+    .certificate-box[open]::backdrop {
+      opacity: 0;
+    }
+  }
 }
 
 @keyframes view-enter {
@@ -414,6 +475,7 @@ html[data-theme-switch]::view-transition-new(root) {
 
 @media (prefers-reduced-motion: reduce) {
   *,
+  ::backdrop,
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {

@@ -18,6 +18,7 @@
     "about": "About",
     "featured": "Featured projects",
     "education": "Education",
+    "certifications": "Certifications",
     "viewSector": "View all projects in this area"
   },
   "projects": {
@@ -65,6 +66,13 @@
     "previous": "Previous image",
     "next": "Next image",
     "original": "Open the original in a new tab"
+  },
+  "certificate": {
+    "hint": "Select an item to view its certificate.",
+    "image": "certificate",
+    "note": "Personal details such as name, date of birth, photo, and certificate numbers are hidden.",
+    "original": "Open the certificate in a new tab",
+    "close": "Close"
   },
   "skills": {
     "title": "Tech Stack",

@@ -10,6 +10,20 @@
   "education": [
     "漢城大学 コンピュータ工学科"
   ],
+  "certifications": {
+    "engineer-information-processing": {
+      "name": "情報処理技師（韓国国家技術資格）",
+      "issuer": "韓国産業人力公団"
+    },
+    "toeic-speaking": {
+      "name": "TOEIC Speaking IM2",
+      "issuer": "YBM 韓国 TOEIC 委員会"
+    },
+    "adsp": {
+      "name": "データ分析準専門家（ADsP）",
+      "issuer": "韓国データ産業振興院"
+    }
+  },
   "skills": {
     "robotics": {
       "title": "ロボティクス · シミュレーション"
